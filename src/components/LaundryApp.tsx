@@ -32,6 +32,8 @@ import {
   Navigation,
   CheckCircle2,
   MessageSquare,
+  Menu,
+  X,
 } from "lucide-react";
 import { useAuth } from "./AuthProvider";
 import PaymentGatewayModal from "./PaymentGatewayModal";
@@ -177,6 +179,7 @@ function getServiceImage(name: string, categoryName?: string): string {
 export default function LaundryApp() {
   const { user, token, addresses, login, register, logout } = useAuth();
   const [view, setView] = useState<ViewMode>("landing");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Master Data from DB
   const [services, setServices] = useState<ServiceItem[]>([]);
@@ -878,11 +881,12 @@ export default function LaundryApp() {
       {/* TOP HEADER BAR (ROLE-AWARE NAVIGATION)                         */}
       {/* ============================================================== */}
       <header className="sticky top-0 z-40 bg-[#fbfbfa]/90 backdrop-blur-md border-b border-[#e6e6e2]" suppressHydrationWarning>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4" suppressHydrationWarning>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4" suppressHydrationWarning>
           {/* Brand */}
           <div
-            className="flex items-center gap-2.5 cursor-pointer"
+            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0"
             onClick={() => {
+              setMobileMenuOpen(false);
               if (isAdmin) setView("admin");
               else if (isKasir) setView("kasir");
               else if (isKurir) setView("kurir");
@@ -893,17 +897,17 @@ export default function LaundryApp() {
               LH
             </span>
             <div className="flex flex-col">
-              <span className="font-bold text-base tracking-tight text-[#0f172a] leading-none">
+              <span className="font-bold text-sm sm:text-base tracking-tight text-[#0f172a] leading-none">
                 LaundryHub
               </span>
-              <span className="font-mono text-[10px] text-[#64748b] leading-tight">
+              <span className="font-mono text-[9px] sm:text-[10px] text-[#64748b] leading-tight">
                 {isAdmin ? "Admin Console" : isKasir ? "Terminal Kasir" : isKurir ? "Armada Kurir" : "Bandar Lampung"}
               </span>
             </div>
           </div>
 
-          {/* DYNAMIC ROLE-BASED NAVIGATION */}
-          <nav className="flex items-center gap-1 p-1 rounded-lg bg-[#f0f0ec] border border-[#e2e2dc] text-xs font-medium">
+          {/* DYNAMIC ROLE-BASED NAVIGATION (DESKTOP) */}
+          <nav className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#f0f0ec] border border-[#e2e2dc] text-xs font-medium">
             {/* 1. PELANGGAN / GUEST MENU */}
             {isGuestOrCustomer && (
               <>
@@ -1059,16 +1063,19 @@ export default function LaundryApp() {
             )}
           </nav>
 
-          {/* User Profile / Auth Area */}
-          <div className="flex items-center gap-2">
+          {/* User Profile / Auth Area & Mobile Menu Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {user ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <div className="hidden sm:flex flex-col text-right">
                   <span className="text-xs font-semibold text-[#0f172a] leading-none">{user.name}</span>
                   <span className="font-mono text-[10px] text-emerald-700 uppercase tracking-wider font-bold">
                     PERAN: {user.role}
                   </span>
                 </div>
+                <span className="sm:hidden text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  {user.role}
+                </span>
                 <button
                   onClick={() => {
                     logout();
@@ -1080,6 +1087,7 @@ export default function LaundryApp() {
                     setCourierTasks([]);
                     setAdminReport(null);
                     setView("landing");
+                    setMobileMenuOpen(false);
                   }}
                   title="Logout"
                   className="p-2 rounded-lg bg-white border border-[#e2e2dc] hover:bg-[#f4f4f0] text-[#64748b] hover:text-rose-600 transition-all text-xs"
@@ -1090,14 +1098,166 @@ export default function LaundryApp() {
             ) : (
               <button
                 onClick={() => setShowAuthModal(true)}
-                className="btn-press px-3.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs"
+                className="btn-press px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs"
               >
                 <User className="w-3.5 h-3.5" />
-                <span>Masuk Akun</span>
+                <span>Masuk</span>
               </button>
             )}
+
+            {/* Mobile Hamburger Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg bg-white border border-[#e2e2dc] text-[#0f172a] hover:bg-[#f4f4f0] transition-colors"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+
+        {/* MOBILE SLIDE-DOWN DRAWER */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-[#fbfbfa] border-t border-[#e2e2dc] px-4 py-3 space-y-1 shadow-lg animate-in slide-in-from-top duration-200">
+            {isGuestOrCustomer && (
+              <>
+                <button
+                  onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "landing" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Katalog Layanan & Tarif</span>
+                </button>
+                <button
+                  onClick={() => { setView("order"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "order" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Scale className="w-4 h-4" />
+                  <span>Pesan Laundry (Jemput / Drop-off)</span>
+                </button>
+                <button
+                  onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Search className="w-4 h-4" />
+                  <span>{user ? "Pesanan Saya & Lacak Status" : "Lacak Status Nota Cucian"}</span>
+                </button>
+              </>
+            )}
+
+            {isKasir && (
+              <>
+                <button
+                  onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "kasir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Scale className="w-4 h-4" />
+                  <span>Kasir POS & Walk-in</span>
+                </button>
+                <button
+                  onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Cek Manifest Nota</span>
+                </button>
+                <button
+                  onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "landing" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Katalog Tarif</span>
+                </button>
+              </>
+            )}
+
+            {isKurir && (
+              <>
+                <button
+                  onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "kurir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Truck className="w-4 h-4" />
+                  <span>Tugas Antar-Jemput Kurir</span>
+                </button>
+                <button
+                  onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Search className="w-4 h-4" />
+                  <span>Lacak Status Nota</span>
+                </button>
+              </>
+            )}
+
+            {isAdmin && (
+              <>
+                <button
+                  onClick={() => { setView("admin"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "admin" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Sliders className="w-4 h-4" />
+                  <span>Dashboard & Laporan</span>
+                </button>
+                <button
+                  onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "kasir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Scale className="w-4 h-4" />
+                  <span>Kasir POS</span>
+                </button>
+                <button
+                  onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "kurir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Truck className="w-4 h-4" />
+                  <span>Armada Kurir</span>
+                </button>
+                <button
+                  onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Manifest Nota</span>
+                </button>
+                <button
+                  onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                    view === "landing" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                  }`}
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Katalog</span>
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </header>
 
       {/* ============================================================== */}
@@ -1195,7 +1355,7 @@ export default function LaundryApp() {
       {/* ============================================================== */}
       {/* MAIN CONTAINER                                                 */}
       {/* ============================================================== */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12" suppressHydrationWarning>
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 md:py-12 pb-24 md:pb-12" suppressHydrationWarning>
         {/* VIEW 1: KATALOG & TIMBANGAN (Pelanggan / Guest) */}
         {view === "landing" && (
           <div className="space-y-16">
@@ -1219,32 +1379,32 @@ export default function LaundryApp() {
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     onClick={() => setView("order")}
-                    className="btn-press px-5 py-3 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs"
+                    className="btn-press w-full sm:w-auto justify-center px-5 py-3 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs"
                   >
                     <span>Buat Pesanan Jemput di Lampung</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setView("tracking")}
-                    className="btn-press px-4 py-3 rounded-lg bg-white border border-[#dcdcd6] hover:bg-[#f4f4f0] text-[#0f172a] text-xs font-medium"
+                    className="btn-press w-full sm:w-auto justify-center px-4 py-3 rounded-lg bg-white border border-[#dcdcd6] hover:bg-[#f4f4f0] text-[#0f172a] text-xs font-medium"
                   >
                     Lacak Status Cucian
                   </button>
                 </div>
 
                 {/* Proof specs */}
-                <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#e6e6e2]">
+                <div className="grid grid-cols-3 gap-2 sm:gap-6 pt-6 border-t border-[#e6e6e2] text-center sm:text-left">
                   <div>
-                    <span className="font-mono text-xs text-[#94a3b8] uppercase block">Durasi Express</span>
-                    <strong className="text-base font-semibold text-[#0f172a] mt-0.5 block">6 Jam Siap</strong>
+                    <span className="font-mono text-[10px] sm:text-xs text-[#94a3b8] uppercase block">Durasi Express</span>
+                    <strong className="text-xs sm:text-base font-semibold text-[#0f172a] mt-0.5 block">6 Jam Siap</strong>
                   </div>
                   <div>
-                    <span className="font-mono text-xs text-[#94a3b8] uppercase block">Metode Cuci</span>
-                    <strong className="text-base font-semibold text-[#0f172a] mt-0.5 block">1 Mesin 1 Klien</strong>
+                    <span className="font-mono text-[10px] sm:text-xs text-[#94a3b8] uppercase block">Metode Cuci</span>
+                    <strong className="text-xs sm:text-base font-semibold text-[#0f172a] mt-0.5 block">1 Mesin 1 Klien</strong>
                   </div>
                   <div>
-                    <span className="font-mono text-xs text-[#94a3b8] uppercase block">Standar Setrika</span>
-                    <strong className="text-base font-semibold text-[#0f172a] mt-0.5 block">Uap Boiler 3 Bar</strong>
+                    <span className="font-mono text-[10px] sm:text-xs text-[#94a3b8] uppercase block">Standar Setrika</span>
+                    <strong className="text-xs sm:text-base font-semibold text-[#0f172a] mt-0.5 block">Uap Boiler 3 Bar</strong>
                   </div>
                 </div>
               </div>
@@ -1473,7 +1633,7 @@ export default function LaundryApp() {
               {/* Step 2: Penyerahan & Alamat */}
               <div className="space-y-3 text-xs pt-4 border-t border-[#e6e6e2]">
                 <label className="font-semibold text-[#0f172a] block">2. Metode Penyerahan & Outlet Tujuan</label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setOrderFulfillment("pickup_delivery")}
@@ -1552,7 +1712,7 @@ export default function LaundryApp() {
                       </div>
                     ) : (
                       <div className="space-y-2">
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <div>
                             <label className="text-[11px] text-[#64748b] mb-1 block">Nama Pelanggan:</label>
                             <input
@@ -1589,7 +1749,7 @@ export default function LaundryApp() {
                       </div>
                     )}
 
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div>
                         <label className="text-[11px] text-[#64748b] mb-1 block">Slot Waktu:</label>
                         <select
@@ -1790,7 +1950,7 @@ export default function LaundryApp() {
                 </div>
 
                 {/* Top Summary */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] text-xs font-mono">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] text-xs font-mono">
                   <div>
                     <span className="text-[#94a3b8] uppercase text-[10px] block">PELANGGAN</span>
                     <strong className="text-[#0f172a] text-xs block">{trackedOrder.customer.name}</strong>
@@ -1887,7 +2047,8 @@ export default function LaundryApp() {
                     const currentIdx = activeSteps.findIndex((st) => st.id === trackedOrder.status);
 
                     return (
-                      <div className={`grid gap-2 pt-2 text-center text-xs ${activeSteps.length === 6 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-4 sm:grid-cols-8"}`}>
+                      <div className="overflow-x-auto pb-2 -mx-1 px-1">
+                        <div className={`grid gap-2 pt-2 text-center text-xs min-w-[300px] ${activeSteps.length === 6 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-4 sm:grid-cols-8"}`}>
                         {activeSteps.map((s, idx) => {
                           const isDone = currentIdx >= 0 && idx <= currentIdx;
                           const isCurrent = s.id === trackedOrder.status;
@@ -1912,7 +2073,8 @@ export default function LaundryApp() {
                           );
                         })}
                       </div>
-                    );
+                    </div>
+                  );
                   })()}
                 </div>
 
@@ -2843,6 +3005,170 @@ export default function LaundryApp() {
           </div>
         )}
       </main>
+
+      {/* ============================================================== */}
+      {/* MOBILE BOTTOM NAVIGATION BAR (FIXED)                           */}
+      {/* ============================================================== */}
+      <nav aria-label="Mobile Navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e2e2dc] px-2 py-1.5 shadow-lg flex justify-around items-center">
+        {isGuestOrCustomer && (
+          <>
+            <button
+              onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "landing" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Sparkles className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Katalog</span>
+            </button>
+            <button
+              onClick={() => { setView("order"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "order" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Scale className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Pesan</span>
+            </button>
+            <button
+              onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Search className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Lacak</span>
+            </button>
+            <button
+              onClick={() => {
+                if (!user) setShowAuthModal(true);
+                else setMobileMenuOpen(!mobileMenuOpen);
+              }}
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+            >
+              <User className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">{user ? user.name.split(" ")[0] : "Masuk"}</span>
+            </button>
+          </>
+        )}
+
+        {isKasir && (
+          <>
+            <button
+              onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "kasir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Scale className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Kasir POS</span>
+            </button>
+            <button
+              onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <FileText className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Manifest</span>
+            </button>
+            <button
+              onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "landing" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Sparkles className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Tarif</span>
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+            >
+              <Menu className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Menu</span>
+            </button>
+          </>
+        )}
+
+        {isKurir && (
+          <>
+            <button
+              onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "kurir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Truck className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Tugas Kurir</span>
+            </button>
+            <button
+              onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Search className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Lacak</span>
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+            >
+              <Menu className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Menu</span>
+            </button>
+          </>
+        )}
+
+        {isAdmin && (
+          <>
+            <button
+              onClick={() => { setView("admin"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "admin" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Sliders className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Laporan</span>
+            </button>
+            <button
+              onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "kasir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Scale className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Kasir</span>
+            </button>
+            <button
+              onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "kurir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <Truck className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Kurir</span>
+            </button>
+            <button
+              onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
+              className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+              }`}
+            >
+              <FileText className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Manifest</span>
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+            >
+              <Menu className="w-5 h-5 mb-0.5" />
+              <span className="text-[10px] leading-tight">Menu</span>
+            </button>
+          </>
+        )}
+      </nav>
 
       {/* ============================================================== */}
       {/* AUTH MODAL (LOGIN & REGISTER)                                  */}
