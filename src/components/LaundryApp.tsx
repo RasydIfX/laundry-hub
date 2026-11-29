@@ -680,7 +680,7 @@ export default function LaundryApp() {
       const data = await res.json();
       if (data.success && data.data) {
         alert(
-          `✓ Penimbangan aktual berhasil dicatat!\nTotal Baru: Rp ${data.data.total.toLocaleString("id-ID")}\nPesan notifikasi penyesuaian otomatis dikirim ke WhatsApp pelanggan.`
+          `✓ Penimbangan aktual berhasil dicatat!\nTotal Baru: Rp ${data.data.total.toLocaleString("id-ID")}\nTotal tagihan diperbarui di sistem.`
         );
         loadKasirData();
         if (activeOrderNo === kasirSelectedOrder.order_no) {
@@ -2318,7 +2318,7 @@ export default function LaundryApp() {
                     disabled={isReweighing || !kasirSelectedOrder}
                     className="btn-press w-full py-2.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] disabled:bg-[#94a3b8] text-white font-semibold text-xs transition-all"
                   >
-                    {isReweighing ? "Memperbarui..." : "Simpan Berat Aktual & Kirim Notifikasi WhatsApp"}
+                    {isReweighing ? "Memperbarui..." : "Simpan Berat Aktual & Update Total"}
                   </button>
                 </div>
               </div>

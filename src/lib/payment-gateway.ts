@@ -282,26 +282,6 @@ export async function verifyPayment(orderId: number, paymentId?: number, changed
     return finalPayment;
   });
 
-  // Send WhatsApp notification
-  try {
-    const msg = formatOrderMessage("status_changed", {
-      customerName: order.customer.name,
-      orderNo: order.order_no,
-      statusLabel: "Pembayaran Lunas Terverifikasi",
-      note: `Pembayaran sebesar Rp ${order.total.toLocaleString("id-ID")} melalui ${updatedResult.method.toUpperCase()} telah diverifikasi oleh Payment Gateway. Pakaian Anda diproses di workshop.`,
-      trackingUrl: `${process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}?order=${order.order_no}`,
-    });
-
-    await sendNotification({
-      userId: order.customer_id,
-      orderId: order.id,
-      channel: "whatsapp",
-      message: msg,
-    });
-  } catch (err) {
-    console.error("Failed to send payment verification notification:", err);
-  }
-
   return {
     success: true,
     message: "Pembayaran berhasil diverifikasi dan pesanan telah LUNAS.",

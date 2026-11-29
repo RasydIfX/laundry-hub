@@ -335,40 +335,41 @@ export async function transitionOrderStatus(params: {
     return res;
   });
 
-  // Trigger Notification to Customer
+  // Trigger Notification to Customer (Hanya dikirim saat status pesanan selesai: 'ready' / 'completed')
   let notifResult = null;
-  try {
-    const trackingUrl = `${process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}?order=${order.order_no}`;
-    const statusLabel = STATUS_LABELS[newStatus] || newStatus;
+  const isFinishedStatus = newStatus === "ready" || newStatus === "completed";
 
-    let event = "status_changed";
-    if (newStatus === "ready") event = "ready";
-    else if (newStatus === "completed") event = "completed";
+  if (isFinishedStatus) {
+    try {
+      const trackingUrl = `${process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}?order=${order.order_no}`;
+      const statusLabel = STATUS_LABELS[newStatus] || newStatus;
 
-    const isPaid = updatedOrder.payments?.some((p) => p.status === "paid");
-    const serviceNames = updatedOrder.items?.map((i) => i.service.name).join(", ");
+      const event = newStatus === "ready" ? "ready" : "completed";
+      const isPaid = updatedOrder.payments?.some((p) => p.status === "paid");
+      const serviceNames = updatedOrder.items?.map((i) => i.service.name).join(", ");
 
-    const msg = formatOrderMessage(event, {
-      customerName: updatedOrder.customer.name,
-      orderNo: updatedOrder.order_no,
-      statusLabel,
-      note: note || "",
-      fulfillmentType: updatedOrder.fulfillment_type,
-      trackingUrl,
-      total: updatedOrder.total,
-      isPaid,
-      services: serviceNames,
-    });
+      const msg = formatOrderMessage(event, {
+        customerName: updatedOrder.customer.name,
+        orderNo: updatedOrder.order_no,
+        statusLabel,
+        note: note || "",
+        fulfillmentType: updatedOrder.fulfillment_type,
+        trackingUrl,
+        total: updatedOrder.total,
+        isPaid,
+        services: serviceNames,
+      });
 
-    notifResult = await sendNotification({
-      userId: updatedOrder.customer_id,
-      orderId: updatedOrder.id,
-      phone: updatedOrder.customer.phone,
-      channel: "whatsapp",
-      message: msg,
-    });
-  } catch (err) {
-    console.error("Gagal mengirim notifikasi perubahan status:", err);
+      notifResult = await sendNotification({
+        userId: updatedOrder.customer_id,
+        orderId: updatedOrder.id,
+        phone: updatedOrder.customer.phone,
+        channel: "whatsapp",
+        message: msg,
+      });
+    } catch (err) {
+      console.error("Gagal mengirim notifikasi status selesai:", err);
+    }
   }
 
   return {
@@ -475,25 +476,6 @@ export async function reweighOrder(params: {
 
     return { updated, actualWeightSummary };
   });
-
-  // Notify customer about weight adjustment
-  try {
-    const msg = formatOrderMessage("reweighed", {
-      customerName: updatedOrder.updated.customer.name,
-      orderNo: updatedOrder.updated.order_no,
-      actualWeight: updatedOrder.actualWeightSummary.join(", "),
-      newTotal: updatedOrder.updated.total,
-    });
-
-    await sendNotification({
-      userId: updatedOrder.updated.customer_id,
-      orderId: updatedOrder.updated.id,
-      channel: "whatsapp",
-      message: msg,
-    });
-  } catch (err) {
-    console.error("Gagal mengirim notifikasi penimbangan aktual:", err);
-  }
 
   return updatedOrder.updated;
 }
