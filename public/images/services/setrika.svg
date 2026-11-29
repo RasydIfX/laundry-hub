@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" fill="#FFFBEB"/>
+  <circle cx="90" cy="60" r="50" fill="#FEF3C7"/>
+  <circle cx="320" cy="185" r="45" fill="#FDE68A" opacity="0.5"/>
+  <!-- Ironing board / cloth -->
+  <rect x="75" y="168" width="250" height="16" rx="8" fill="#E2E8F0"/>
+  <rect x="95" y="156" width="210" height="14" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Steam Iron -->
+  <path d="M130 154H270C270 154 265 112 225 112H165C142 112 130 154 130 154Z" fill="#0F172A"/>
+  <path d="M168 112L178 88H236C244 88 250 95 250 104V112" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+  <rect x="132" y="148" width="136" height="6" rx="2" fill="#94A3B8"/>
+  <!-- Steam puffs -->
+  <path d="M150 96C150 86 162 84 162 74" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 78C180 68 192 66 192 56" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M210 72C210 62 222 60 222 50" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="290" cy="80" r="5" fill="#F59E0B" opacity="0.6"/>
+</svg>

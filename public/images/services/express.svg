@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" fill="#F0F9FF"/>
+  <circle cx="200" cy="120" r="85" fill="#E0F2FE"/>
+  <!-- Washing Machine Drum / Express Lightning -->
+  <rect x="130" y="42" width="140" height="156" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <line x1="130" y1="74" x2="270" y2="74" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="154" cy="58" r="5" fill="#0EA5E9"/>
+  <circle cx="170" cy="58" r="5" fill="#94A3B8"/>
+  <rect x="218" y="53" width="34" height="10" rx="5" fill="#E2E8F0"/>
+  <!-- Drum Window -->
+  <circle cx="200" cy="134" r="44" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <circle cx="200" cy="134" r="32" fill="#BAE6FD"/>
+  <!-- Express Bolt -->
+  <path d="M206 108L184 136H200L194 160L216 132H200L206 108Z" fill="#0284C7"/>
+  <!-- Speed lines -->
+  <line x1="78" y1="98" x2="112" y2="98" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="64" y1="120" x2="108" y2="120" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/>
+  <line x1="84" y1="142" x2="114" y2="142" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
+</svg>

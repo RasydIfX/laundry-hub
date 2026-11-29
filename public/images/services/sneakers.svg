@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" fill="#EFF6FF"/>
+  <circle cx="315" cy="65" r="52" fill="#DBEAFE"/>
+  <circle cx="85" cy="185" r="42" fill="#BFDBFE" opacity="0.6"/>
+  <!-- Sneaker Silhouette -->
+  <path d="M95 162H305C312 162 316 156 314 148C310 132 285 128 258 122C232 116 212 92 192 84C178 78 164 88 152 98C136 110 116 104 104 104C94 104 90 120 90 142C90 155 92 162 95 162Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+  <!-- Sole -->
+  <rect x="88" y="158" width="228" height="16" rx="7" fill="#0F172A"/>
+  <rect x="96" y="162" width="212" height="5" rx="2.5" fill="#38BDF8"/>
+  <!-- Laces & Stripes -->
+  <line x1="184" y1="96" x2="206" y2="108" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="198" y1="106" x2="220" y2="118" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="212" y1="116" x2="234" y2="128" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
+  <!-- Clean Sparkles & Bubbles -->
+  <circle cx="128" cy="76" r="8" fill="#60A5FA" opacity="0.5"/>
+  <circle cx="145" cy="62" r="5" fill="#38BDF8" opacity="0.7"/>
+  <path d="M276 74L279 82L287 85L279 88L276 96L273 88L265 85L273 82L276 74Z" fill="#0284C7"/>
+</svg>

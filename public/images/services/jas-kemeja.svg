@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" fill="#F8FAFC"/>
+  <circle cx="310" cy="60" r="60" fill="#E2E8F0" opacity="0.5"/>
+  <!-- Hanger -->
+  <path d="M200 42C200 34 206 28 214 28C222 28 226 36 218 42L200 54" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M200 54L120 92H280L200 54Z" stroke="#94A3B8" stroke-width="5" stroke-linejoin="round" fill="none"/>
+  <!-- Suit / Blazer -->
+  <path d="M138 88L200 74L262 88L284 185H246L240 130V200H160V130L154 185H116L138 88Z" fill="#0F172A"/>
+  <!-- White shirt collar & tie -->
+  <path d="M178 79L200 128L222 79L200 74L178 79Z" fill="#FFFFFF"/>
+  <path d="M196 86L204 86L207 118L200 126L193 118L196 86Z" fill="#3B82F6"/>
+  <!-- Lapels -->
+  <path d="M178 79L196 128L168 118L178 79Z" fill="#1E293B"/>
+  <path d="M222 79L204 128L232 118L222 79Z" fill="#1E293B"/>
+  <!-- Pocket square -->
+  <path d="M214 142H230L226 135H218L214 142Z" fill="#FFFFFF"/>
+</svg>

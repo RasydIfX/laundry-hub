@@ -161,6 +161,19 @@ const STATUS_LABELS: Record<string, string> = {
   cancelled: "Dibatalkan",
 };
 
+function getServiceImage(name: string, categoryName?: string): string {
+  const n = name.toLowerCase();
+  const c = (categoryName || "").toLowerCase();
+  if (n.includes("sepatu") || n.includes("sneakers")) return "/images/services/sneakers.svg";
+  if (n.includes("bed cover") || n.includes("selimut")) return "/images/services/bedcover.svg";
+  if (n.includes("setrika saja")) return "/images/services/setrika.svg";
+  if (n.includes("express") || c.includes("express")) return "/images/services/express.svg";
+  if (n.includes("jas") || n.includes("blazer") || n.includes("kemeja") || n.includes("dry clean") || c.includes("dry")) {
+    return "/images/services/jas-kemeja.svg";
+  }
+  return "/images/services/kiloan.svg";
+}
+
 export default function LaundryApp() {
   const { user, token, addresses, login, register, logout } = useAuth();
   const [view, setView] = useState<ViewMode>("landing");
@@ -1353,19 +1366,31 @@ export default function LaundryApp() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {services.map((svc) => (
-                  <div key={svc.id} className="p-5 rounded-xl bg-white border border-[#e2e2dc] flex flex-col justify-between space-y-4">
-                    <div className="space-y-2">
-                      <span className="font-mono text-[10px] text-[#475569] uppercase tracking-wider bg-[#f0f0ec] px-2 py-0.5 rounded">
-                        {svc.category?.name || "Layanan"}
-                      </span>
-                      <h3 className="font-semibold text-sm text-[#0f172a]">{svc.name}</h3>
-                      <p className="text-xs text-[#64748b] leading-relaxed">
-                        Estimasi pengerjaan: {svc.est_duration_hours} jam. Standar setrika boiler uap higienis.
-                      </p>
+                  <div
+                    key={svc.id}
+                    className="group rounded-xl bg-white border border-[#e2e2dc] overflow-hidden flex flex-col justify-between hover:border-[#94a3b8] hover:shadow-md transition-all"
+                  >
+                    <div>
+                      <div className="relative h-40 w-full bg-[#f4f4f0] overflow-hidden border-b border-[#e6e6e2]">
+                        <img
+                          src={getServiceImage(svc.name, svc.category?.name)}
+                          alt={svc.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <span className="absolute top-2.5 left-2.5 font-mono text-[10px] font-semibold text-[#0f172a] uppercase tracking-wider bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded shadow-xs border border-[#e2e2dc]">
+                          {svc.category?.name || "Layanan"}
+                        </span>
+                      </div>
+                      <div className="p-4 space-y-1.5">
+                        <h3 className="font-semibold text-sm text-[#0f172a]">{svc.name}</h3>
+                        <p className="text-xs text-[#64748b] leading-relaxed">
+                          Estimasi pengerjaan: {svc.est_duration_hours} jam. Standar setrika boiler uap higienis.
+                        </p>
+                      </div>
                     </div>
-                    <div className="pt-3 border-t border-[#e6e6e2] flex items-baseline justify-between">
+                    <div className="px-4 pb-4 pt-3 border-t border-[#f0f0ec] flex items-baseline justify-between">
                       <div>
                         <strong className="text-base font-semibold text-[#0f172a]">Rp {svc.price.toLocaleString("id-ID")}</strong>
                         <span className="text-xs text-[#64748b]"> /{svc.unit}</span>
