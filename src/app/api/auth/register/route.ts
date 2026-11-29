@@ -19,7 +19,9 @@ export async function POST(req: NextRequest) {
       where: { phone: phone.trim() },
     });
 
-    if (existingPhone) {
+    const isGuestAccount = existingPhone?.password_hash === "$2a$10$temporaryGuestPasswordHash123456789";
+
+    if (existingPhone && !isGuestAccount) {
       return NextResponse.json(
         { success: false, error: "Nomor WhatsApp/HP sudah terdaftar." },
         { status: 409 }
@@ -30,7 +32,7 @@ export async function POST(req: NextRequest) {
       const existingEmail = await prisma.user.findUnique({
         where: { email: email.trim().toLowerCase() },
       });
-      if (existingEmail) {
+      if (existingEmail && existingEmail.id !== existingPhone?.id) {
         return NextResponse.json(
           { success: false, error: "Email sudah terdaftar." },
           { status: 409 }
@@ -40,23 +42,40 @@ export async function POST(req: NextRequest) {
 
     const passwordHash = await hashPassword(password);
 
-    const user = await prisma.user.create({
-      data: {
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email ? email.trim().toLowerCase() : null,
-        password_hash: passwordHash,
-        role: "customer",
-      },
-      select: {
-        id: true,
-        name: true,
-        phone: true,
-        email: true,
-        role: true,
-        created_at: true,
-      },
-    });
+    const user = isGuestAccount && existingPhone
+      ? await prisma.user.update({
+          where: { id: existingPhone.id },
+          data: {
+            name: name.trim(),
+            email: email ? email.trim().toLowerCase() : existingPhone.email,
+            password_hash: passwordHash,
+          },
+          select: {
+            id: true,
+            name: true,
+            phone: true,
+            email: true,
+            role: true,
+            created_at: true,
+          },
+        })
+      : await prisma.user.create({
+          data: {
+            name: name.trim(),
+            phone: phone.trim(),
+            email: email ? email.trim().toLowerCase() : null,
+            password_hash: passwordHash,
+            role: "customer",
+          },
+          select: {
+            id: true,
+            name: true,
+            phone: true,
+            email: true,
+            role: true,
+            created_at: true,
+          },
+        });
 
     const token = signToken({
       id: user.id,
