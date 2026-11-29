@@ -771,16 +771,23 @@ export default function LaundryApp() {
         if (isAdmin) loadAdminData();
         if (activeOrderNo) fetchTrackedOrder(activeOrderNo);
 
-        // Jika status ready (selesai cuci) atau completed, tampilkan konfirmasi notifikasi WhatsApp
+        // Jika status ready (selesai cuci) atau completed, tampilkan info notifikasi WhatsApp
         if (newStatus === "ready" || newStatus === "completed") {
           const waNotif = data.data?.whatsapp_notification;
           const phone = waNotif?.phone || "pelanggan";
           const label = STATUS_LABELS[newStatus] || newStatus;
-          const confirmOpen = confirm(
-            `✓ Status pesanan #${data.data?.order_no || orderId} berhasil diubah ke: "${label}"!\n\n📲 Notifikasi WhatsApp otomatis telah dikirim ke nomor pelanggan (+${phone}).\n\nApakah Anda ingin membuka chat WhatsApp sekarang?`
-          );
-          if (confirmOpen && waNotif?.wa_link) {
-            window.open(waNotif.wa_link, "_blank");
+
+          if (waNotif?.provider === "fonnte" && waNotif?.status === "sent") {
+            alert(
+              `✓ Status pesanan #${data.data?.order_no || orderId} berhasil diubah ke: "${label}"!\n\n📲 Notifikasi WhatsApp OTOMATIS telah berhasil dikirim ke nomor +${phone}.`
+            );
+          } else {
+            const confirmOpen = confirm(
+              `✓ Status pesanan #${data.data?.order_no || orderId} berhasil diubah ke: "${label}"!\n\nℹ️ Notifikasi tersimpan (Mode Simulasi karena FONNTE_TOKEN belum dipasang).\n\nApakah Anda ingin membuka chat WhatsApp (+${phone}) secara manual sekarang?`
+            );
+            if (confirmOpen && waNotif?.wa_link) {
+              window.open(waNotif.wa_link, "_blank");
+            }
           }
         }
       } else {

@@ -11,6 +11,7 @@ export interface SendNotificationParams {
 export interface NotificationResult {
   id: number;
   status: string;
+  provider: "fonnte" | "simulation";
   channel: string;
   phone?: string;
   wa_link?: string;
@@ -139,10 +140,12 @@ export async function sendNotification({
     });
 
     let isSuccess = true;
+    let provider: "fonnte" | "simulation" = "simulation";
 
     // 3. Dispatch to WhatsApp Gateway (Fonnte API) if token is configured in .env
-    const fonnteToken = process.env.FONNTE_TOKEN || process.env.WHATSAPP_API_TOKEN;
+    const fonnteToken = (process.env.FONNTE_TOKEN || process.env.WHATSAPP_API_TOKEN || "").trim();
     if (channel === "whatsapp" && waPhone && fonnteToken) {
+      provider = "fonnte";
       try {
         const fonnteRes = await fetch("https://api.fonnte.com/send", {
           method: "POST",
@@ -153,6 +156,7 @@ export async function sendNotification({
           body: JSON.stringify({
             target: waPhone,
             message: message,
+            countryCode: "62",
           }),
         });
         const fonnteData = await fonnteRes.json();
@@ -181,6 +185,7 @@ export async function sendNotification({
     return {
       id: updated.id,
       status: updated.status,
+      provider,
       channel: updated.channel,
       phone: waPhone,
       wa_link: waLink,
