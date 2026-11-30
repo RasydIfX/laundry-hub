@@ -7,6 +7,7 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const orderNo = searchParams.get("order_no");
+    const phone = searchParams.get("phone");
     const status = searchParams.get("status");
     const outletId = searchParams.get("outlet_id");
     const search = searchParams.get("q");
@@ -35,6 +36,21 @@ export async function GET(req: NextRequest) {
           { success: false, error: "Pesanan dengan nomor tersebut tidak ditemukan." },
           { status: 404 }
         );
+      }
+
+      // Verifikasi nomor WhatsApp jika parameter phone diberikan
+      if (phone) {
+        const cleanReqPhone = phone.replace(/\D/g, "");
+        const cleanCustPhone = order.customer.phone.replace(/\D/g, "");
+        const match =
+          cleanCustPhone.endsWith(cleanReqPhone.slice(-8)) ||
+          cleanReqPhone.endsWith(cleanCustPhone.slice(-8));
+        if (!match) {
+          return NextResponse.json(
+            { success: false, error: "Nomor WhatsApp tidak cocok dengan data pemesan nota ini." },
+            { status: 403 }
+          );
+        }
       }
 
       return NextResponse.json({ success: true, data: order });
@@ -231,6 +247,20 @@ export async function POST(req: NextRequest) {
       changed_by: authUser?.id || customerId,
       scheduled_at,
     });
+
+    // Inisialisasi record pembayaran jika metode pembayaran disertakan
+    if (body.payment_method) {
+      await prisma.payment.create({
+        data: {
+          order_id: order.id,
+          method: String(body.payment_method),
+          amount: order.total,
+          status: "pending",
+          proof_url: body.proof_url ? String(body.proof_url) : null,
+          gateway_ref: body.gateway_ref ? String(body.gateway_ref) : null,
+        },
+      });
+    }
 
     return NextResponse.json(
       {

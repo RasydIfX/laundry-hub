@@ -37,6 +37,8 @@ import {
 } from "lucide-react";
 import { useAuth } from "./AuthProvider";
 import PaymentGatewayModal from "./PaymentGatewayModal";
+import { OrderWizardProvider, useOrderWizard } from "./order/OrderWizardContext";
+import OrderWizard from "./order/OrderWizard";
 
 type ViewMode = "landing" | "order" | "tracking" | "kasir" | "admin" | "kurir";
 
@@ -141,24 +143,24 @@ interface DeliveryTask {
 }
 
 const ORDER_STEPS = [
-  { id: "pending", label: "Dipesan" },
+  { id: "pending", label: "Menunggu Konfirmasi" },
+  { id: "confirmed", label: "Dikonfirmasi" },
   { id: "picked_up", label: "Dijemput" },
-  { id: "received", label: "Ditimbang" },
-  { id: "washing", label: "Dicuci" },
-  { id: "ironing", label: "Disetrika" },
-  { id: "ready", label: "Siap" },
-  { id: "delivering", label: "Diantar" },
+  { id: "received", label: "Diterima & Ditimbang" },
+  { id: "washing", label: "Sedang Dicuci" },
+  { id: "ironing", label: "Disetrika/Dikemas" },
+  { id: "ready", label: "Siap Diantar/Ambil" },
   { id: "completed", label: "Selesai" },
 ];
 
 const STATUS_LABELS: Record<string, string> = {
-  pending: "Menunggu Penjemputan",
+  pending: "Menunggu Konfirmasi",
+  confirmed: "Dikonfirmasi",
   picked_up: "Dijemput Kurir",
-  received: "Diterima Workshop",
+  received: "Diterima & Ditimbang",
   washing: "Sedang Dicuci",
-  ironing: "Sedang Disetrika",
-  ready: "Selesai & Siap",
-  delivering: "Sedang Diantar",
+  ironing: "Sedang Disetrika / Dikemas",
+  ready: "Siap Diantar / Siap Diambil",
   completed: "Selesai",
   cancelled: "Dibatalkan",
 };
@@ -174,6 +176,23 @@ function getServiceImage(name: string, categoryName?: string): string {
     return "/images/services/jas-kemeja.svg";
   }
   return "/images/services/kiloan.svg";
+}
+
+function RepeatOrderButton({ order, onTrigger }: { order: OrderDetail; onTrigger: () => void }) {
+  const { loadRepeatOrder } = useOrderWizard();
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        loadRepeatOrder(order);
+        onTrigger();
+      }}
+      className="btn-press px-5 py-2.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm shrink-0"
+    >
+      <RotateCcw className="w-4 h-4" />
+      <span>Pesan Lagi (Gunakan Data Ini)</span>
+    </button>
+  );
 }
 
 export default function LaundryApp() {
@@ -219,6 +238,7 @@ export default function LaundryApp() {
   // State Tracking Detail
   const [activeOrderNo, setActiveOrderNo] = useState("");
   const [orderSearchInput, setOrderSearchInput] = useState("");
+  const [trackPhoneInput, setTrackPhoneInput] = useState("");
   const [trackedOrder, setTrackedOrder] = useState<OrderDetail | null>(null);
   const [myOrdersList, setMyOrdersList] = useState<OrderDetail[]>([]);
   const [isLoadingTrack, setIsLoadingTrack] = useState(false);
@@ -308,13 +328,18 @@ export default function LaundryApp() {
     loadMasterData();
   }, [loadMasterData]);
 
-  // 2. Fetch Tracked Order by order_no
-  const fetchTrackedOrder = useCallback(async (no: string) => {
+  // 2. Fetch Tracked Order by order_no and phone verification
+  const fetchTrackedOrder = useCallback(async (no: string, phoneVerification?: string) => {
     if (!no) return;
     setIsLoadingTrack(true);
     setTrackError(null);
     try {
-      const res = await fetch(`/api/orders?order_no=${encodeURIComponent(no.trim())}`);
+      let url = `/api/orders?order_no=${encodeURIComponent(no.trim())}`;
+      const phoneParam = phoneVerification !== undefined ? phoneVerification : trackPhoneInput;
+      if (phoneParam) {
+        url += `&phone=${encodeURIComponent(phoneParam.trim())}`;
+      }
+      const res = await fetch(url);
       const data = await res.json();
       if (data.success && data.data) {
         setTrackedOrder(data.data);
@@ -328,7 +353,7 @@ export default function LaundryApp() {
     } finally {
       setIsLoadingTrack(false);
     }
-  }, []);
+  }, [trackPhoneInput]);
 
   useEffect(() => {
     if (activeOrderNo) {
@@ -698,22 +723,20 @@ export default function LaundryApp() {
 
   // Submit Review
   const handleSubmitReview = async () => {
-    if (!trackedOrder || !token) {
-      alert("Silakan login sebagai pelanggan terlebih dahulu untuk mengirim ulasan.");
-      return;
-    }
+    if (!trackedOrder) return;
     setIsSubmittingReview(true);
     try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+
       const res = await fetch("/api/reviews", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
         body: JSON.stringify({
           order_id: trackedOrder.id,
           rating: reviewRating,
           comment: reviewComment,
+          phone: trackPhoneInput || trackedOrder.customer.phone,
         }),
       });
       const data = await res.json();
@@ -876,7 +899,16 @@ export default function LaundryApp() {
   const isKurir = user?.role === "kurir";
 
   return (
-    <div className="min-h-screen bg-[#fbfbfa] text-[#141619] font-sans selection:bg-[#0f172a] selection:text-white" suppressHydrationWarning>
+    <OrderWizardProvider
+      services={services}
+      outlets={outlets}
+      onOrderSuccess={(orderNo) => {
+        setActiveOrderNo(orderNo);
+        setOrderSearchInput(orderNo);
+        fetchTrackedOrder(orderNo);
+      }}
+    >
+      <div className="min-h-screen bg-[#fbfbfa] text-[#141619] font-sans selection:bg-[#0f172a] selection:text-white" suppressHydrationWarning>
       {/* ============================================================== */}
       {/* TOP HEADER BAR (ROLE-AWARE NAVIGATION)                         */}
       {/* ============================================================== */}
@@ -1572,302 +1604,99 @@ export default function LaundryApp() {
           </div>
         )}
 
-        {/* VIEW 2: WIZARD PEMESANAN (Pelanggan) */}
+        {/* VIEW 2: WIZARD PEMESANAN (Step 1 - 7) */}
         {view === "order" && (
-          <div className="max-w-2xl mx-auto space-y-6">
-            <div className="space-y-1">
-              <span className="font-mono text-xs text-[#64748b] uppercase tracking-wider">FORMULIR PENJEMPUTAN LAMPUNG</span>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#0f172a]">
-                Buat Pesanan Laundry di Bandar Lampung
+          <div className="space-y-6">
+            <div className="text-center max-w-lg mx-auto space-y-1 mb-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">
+                ALUR PEMESANAN RESMI
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a]">
+                Pesan Laundry di Bandar Lampung
               </h2>
+              <p className="text-xs text-[#64748b]">
+                Sistem 1 mesin 1 pelanggan dengan pengerjaan higienis dan timbangan presisi.
+              </p>
             </div>
 
-            <form onSubmit={handleCreateOrder} className="p-6 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-6">
-              {/* Step 1: Layanan */}
-              <div className="space-y-3 text-xs">
-                <label className="font-semibold text-[#0f172a] block">1. Pilih Jenis Layanan</label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {services.map((svc) => (
-                    <button
-                      key={svc.id}
-                      type="button"
-                      onClick={() => setOrderServiceId(svc.id)}
-                      className={`p-3.5 rounded-lg border text-left transition-all ${
-                        orderServiceId === svc.id
-                          ? "border-[#0f172a] bg-[#f8fafc] font-semibold text-[#0f172a]"
-                          : "border-[#e2e2dc] hover:border-[#cbd5e1] text-[#475569]"
-                      }`}
-                    >
-                      <div className="flex justify-between items-center">
-                        <strong className="text-sm truncate">{svc.name}</strong>
-                        <span className="font-mono text-xs">Rp {svc.price.toLocaleString("id-ID")}</span>
-                      </div>
-                      <span className="text-[11px] text-[#64748b] block mt-1 font-normal">
-                        Estimasi {svc.est_duration_hours} jam. Satuan per {svc.unit}.
-                      </span>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Input Estimasi Berat */}
-                <div className="p-4 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] space-y-2 mt-2">
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="font-medium text-[#0f172a]">Perkiraan Berat / Jumlah</span>
-                    <span className="font-mono text-[11px] text-[#64748b]">*Ditimbang ulang fisik saat pakaian tiba di outlet</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="number"
-                      step="0.5"
-                      min="1"
-                      max="50"
-                      value={orderQty}
-                      onChange={(e) => setOrderQty(Math.max(1, parseFloat(e.target.value) || 1))}
-                      className="w-24 p-2 rounded-md bg-white border border-[#cbd5e1] font-mono font-bold text-center text-sm"
-                    />
-                    <span className="text-xs text-[#64748b]">{currentOrderService?.unit || "kg"}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 2: Penyerahan & Alamat */}
-              <div className="space-y-3 text-xs pt-4 border-t border-[#e6e6e2]">
-                <label className="font-semibold text-[#0f172a] block">2. Metode Penyerahan & Outlet Tujuan</label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setOrderFulfillment("pickup_delivery")}
-                    className={`p-3 rounded-lg border text-left transition-all ${
-                      orderFulfillment === "pickup_delivery"
-                        ? "border-[#0f172a] bg-[#f8fafc] font-semibold text-[#0f172a]"
-                        : "border-[#e2e2dc] hover:border-[#cbd5e1] text-[#475569]"
-                    }`}
-                  >
-                    <span className="block font-medium">Jemput & Antar Kurir Lampung</span>
-                    <span className="font-mono text-[11px] text-[#64748b] mt-0.5 block">
-                      {orderSubtotal >= 50000 ? "GRATIS ONGKIR" : "Ongkir Rp 10.000"}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setOrderFulfillment("drop_off")}
-                    className={`p-3 rounded-lg border text-left transition-all ${
-                      orderFulfillment === "drop_off"
-                        ? "border-[#0f172a] bg-[#f8fafc] font-semibold text-[#0f172a]"
-                        : "border-[#e2e2dc] hover:border-[#cbd5e1] text-[#475569]"
-                    }`}
-                  >
-                    <span className="block font-medium">Drop-Off Langsung</span>
-                    <span className="font-mono text-[11px] text-[#64748b] mt-0.5 block">Ke Outlet Kedaton / Way Halim</span>
-                  </button>
-                </div>
-
-                {/* Pilih Outlet */}
-                <div>
-                  <label className="text-[11px] text-[#64748b] mb-1 block">Pilih Workshop Pemrosesan:</label>
-                  <select
-                    value={orderOutletId}
-                    onChange={(e) => setOrderOutletId(Number(e.target.value))}
-                    className="w-full p-2.5 rounded-lg bg-white border border-[#cbd5e1] text-xs font-medium"
-                  >
-                    {outlets.map((o) => (
-                      <option key={o.id} value={o.id}>
-                        {o.name} — {o.address}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {orderFulfillment === "pickup_delivery" && (
-                  <div className="space-y-3 pt-2">
-                    {user && (
-                      <div className="p-2.5 bg-blue-50/80 border border-blue-200 rounded-lg flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                          <span className="text-[11px] text-[#334155]">
-                            Pemesanan terhubung ke akun: <strong className="text-[#0f172a]">{user.name}</strong> ({user.phone})
-                          </span>
-                        </div>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono font-bold uppercase">
-                          {user.role}
-                        </span>
-                      </div>
-                    )}
-
-                    {user && addresses.length > 0 ? (
-                      <div>
-                        <label className="text-[11px] text-[#64748b] mb-1 block">Pilih Alamat Tersimpan:</label>
-                        <select
-                          value={orderAddressId}
-                          onChange={(e) => setOrderAddressId(e.target.value ? Number(e.target.value) : "")}
-                          className="w-full p-2.5 rounded-lg bg-white border border-[#cbd5e1] text-xs"
-                        >
-                          {addresses.map((a) => (
-                            <option key={a.id} value={a.id}>
-                              {a.label}: {a.full_address}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    ) : (
-                      <div className="space-y-2">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          <div>
-                            <label className="text-[11px] text-[#64748b] mb-1 block">Nama Pelanggan:</label>
-                            <input
-                              type="text"
-                              required
-                              value={orderGuestName}
-                              onChange={(e) => setOrderGuestName(e.target.value)}
-                              placeholder="Nama Anda"
-                              className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1]"
-                            />
-                          </div>
-                          <div>
-                            <label className="text-[11px] text-[#64748b] mb-1 block">Nomor WhatsApp:</label>
-                            <input
-                              type="text"
-                              required
-                              value={orderGuestPhone}
-                              onChange={(e) => setOrderGuestPhone(e.target.value)}
-                              placeholder="0812xxxxxxx"
-                              className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] font-mono"
-                            />
-                          </div>
-                        </div>
-                        <div>
-                          <label className="text-[11px] text-[#64748b] mb-1 block">Alamat Penjemputan di Bandar Lampung:</label>
-                          <textarea
-                            rows={2}
-                            required
-                            value={orderGuestAddress}
-                            onChange={(e) => setOrderGuestAddress(e.target.value)}
-                            className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] text-xs"
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <div>
-                        <label className="text-[11px] text-[#64748b] mb-1 block">Slot Waktu:</label>
-                        <select
-                          value={orderSlot}
-                          onChange={(e) => setOrderSlot(e.target.value)}
-                          className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] text-xs"
-                        >
-                          <option>09:00 - 11:00 WIB (Pagi)</option>
-                          <option>13:00 - 15:00 WIB (Siang)</option>
-                          <option>16:00 - 18:30 WIB (Sore)</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label className="text-[11px] text-[#64748b] mb-1 block">Catatan Tambahan:</label>
-                        <input
-                          type="text"
-                          value={orderNotes}
-                          onChange={(e) => setOrderNotes(e.target.value)}
-                          placeholder="Pakaian putih dipisah / parfum sakura"
-                          className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] text-xs"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Step 3: Promo & Total */}
-              <div className="space-y-3 text-xs pt-4 border-t border-[#e6e6e2]">
-                <label className="font-semibold text-[#0f172a] block">3. Kode Voucher & Rincian Biaya</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={promoCodeInput}
-                    onChange={(e) => setPromoCodeInput(e.target.value)}
-                    placeholder="Contoh: BERSIHHEMAT"
-                    className="flex-1 p-2 rounded-lg bg-white border border-[#cbd5e1] font-mono uppercase font-semibold text-xs"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleValidatePromo}
-                    className="btn-press px-4 py-2 rounded-lg bg-[#0f172a] text-white font-semibold text-xs"
-                  >
-                    Terapkan
-                  </button>
-                </div>
-                {promoFeedback && (
-                  <p className="font-mono text-[11px] text-emerald-700">{promoFeedback}</p>
-                )}
-
-                {/* Bill Breakdown */}
-                <div className="p-4 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] space-y-1.5 font-mono text-xs">
-                  <div className="flex justify-between text-[#64748b]">
-                    <span>Biaya Cucian ({orderQty} {currentOrderService?.unit || "kg"}):</span>
-                    <span>Rp {orderSubtotal.toLocaleString("id-ID")}</span>
-                  </div>
-                  <div className="flex justify-between text-emerald-700">
-                    <span>Potongan Diskon:</span>
-                    <span>-Rp {promoDiscountVal.toLocaleString("id-ID")}</span>
-                  </div>
-                  <div className="flex justify-between text-[#64748b]">
-                    <span>Ongkos Antar-Jemput:</span>
-                    <span>{orderDeliveryFee === 0 ? "GRATIS" : `Rp ${orderDeliveryFee.toLocaleString("id-ID")}`}</span>
-                  </div>
-                  <div className="flex justify-between text-sm font-bold text-[#0f172a] pt-2 border-t border-[#e2e2dc]">
-                    <span>Total Estimasi Bayar:</span>
-                    <span>Rp {orderGrandTotal.toLocaleString("id-ID")}</span>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmittingOrder}
-                  className="btn-press w-full py-3 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] disabled:bg-[#94a3b8] text-white text-xs font-semibold tracking-wide flex items-center justify-center gap-2 shadow-xs transition-all"
-                >
-                  {isSubmittingOrder ? (
-                    <span>Mendaftarkan Pesanan...</span>
-                  ) : (
-                    <>
-                      <span>Konfirmasi Pesanan Laundry</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
+            <OrderWizard
+              onViewTracking={(orderNo, phone) => {
+                setActiveOrderNo(orderNo);
+                setOrderSearchInput(orderNo);
+                setTrackPhoneInput(phone);
+                fetchTrackedOrder(orderNo, phone);
+                setView("tracking");
+              }}
+            />
           </div>
         )}
 
         {/* VIEW 3: LIVE TRACKING MANIFEST (Pelanggan / Kasir / Admin) */}
         {view === "tracking" && (
           <div className="max-w-4xl mx-auto space-y-6">
-            {/* Search Input Bar */}
-            <div className="p-4 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex-1 min-w-[260px]">
-                  <span className="font-mono text-xs uppercase text-[#64748b] block">MASUKKAN NOMOR NOTA PESANAN</span>
-                  <div className="flex gap-2 mt-1">
-                    <input
-                      type="text"
-                      value={orderSearchInput}
-                      onChange={(e) => setOrderSearchInput(e.target.value)}
-                      placeholder="Contoh: LDR-20261109-002"
-                      className="flex-1 p-2 rounded-lg bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs font-bold"
-                    />
-                    <button
-                      onClick={() => {
-                        setActiveOrderNo(orderSearchInput);
-                        fetchTrackedOrder(orderSearchInput);
-                      }}
-                      className="btn-press px-4 py-2 rounded-lg bg-[#0f172a] text-white font-semibold text-xs flex items-center gap-1.5"
-                    >
-                      <Search className="w-3.5 h-3.5" />
-                      <span>Lacak</span>
-                    </button>
-                  </div>
+            {/* Search Input Bar (Nomor Nota + Nomor WhatsApp) */}
+            <div className="p-5 rounded-2xl bg-white border border-[#e2e2dc] shadow-xs space-y-3">
+              <div className="space-y-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">
+                  PELACAKAN MANIFEST STATUS NOTA
+                </span>
+                <h3 className="font-bold text-base text-[#0f172a]">
+                  Cek Progres Cucian & Timbangan Fisik
+                </h3>
+                <p className="text-xs text-[#64748b]">
+                  Pelanggan dapat melacak status hanya dengan Nomor Nota + Nomor WhatsApp untuk verifikasi keamanan.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+                <div className="sm:col-span-6">
+                  <label className="text-[11px] font-semibold text-[#475569] block mb-1">
+                    Nomor Nota Pesanan:
+                  </label>
+                  <input
+                    type="text"
+                    value={orderSearchInput}
+                    onChange={(e) => setOrderSearchInput(e.target.value)}
+                    placeholder="Contoh: LDR-20261130-1428"
+                    className="w-full p-2.5 rounded-xl bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs font-bold text-[#0f172a] uppercase"
+                  />
+                </div>
+                <div className="sm:col-span-4">
+                  <label className="text-[11px] font-semibold text-[#475569] block mb-1">
+                    Nomor WhatsApp:
+                  </label>
+                  <input
+                    type="text"
+                    value={trackPhoneInput}
+                    onChange={(e) => setTrackPhoneInput(e.target.value)}
+                    placeholder="0812xxxxxxxx"
+                    className="w-full p-2.5 rounded-xl bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs font-medium text-[#0f172a]"
+                  />
+                </div>
+                <div className="sm:col-span-2 flex items-end">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!orderSearchInput.trim()) {
+                        alert("Harap masukkan nomor nota pesanan.");
+                        return;
+                      }
+                      setActiveOrderNo(orderSearchInput.trim());
+                      fetchTrackedOrder(orderSearchInput.trim(), trackPhoneInput.trim());
+                    }}
+                    className="btn-press w-full py-2.5 px-4 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs"
+                  >
+                    <Search className="w-4 h-4" />
+                    <span>Lacak</span>
+                  </button>
                 </div>
               </div>
+
+              {trackError && (
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                  {trackError}
+                </div>
+              )}
 
               {/* Jika customer login, tampilkan daftar pesanan miliknya */}
               {user?.role === "customer" && myOrdersList.length > 0 && (
@@ -2028,18 +1857,19 @@ export default function LaundryApp() {
                       TAHAPAN OPERASIONAL LAUNDRY
                     </span>
                     <span className="text-[11px] font-mono text-[#0f172a] font-semibold bg-[#f1f5f9] px-2 py-0.5 rounded">
-                      {trackedOrder.fulfillment_type === "pickup_delivery" ? "🛵 Antar-Jemput (8 Tahap)" : "🏪 Drop-off Outlet (6 Tahap)"}
+                      {trackedOrder.fulfillment_type === "pickup_delivery" ? "🛵 Antar-Jemput (8 Tahap)" : "🏪 Drop-off Outlet (7 Tahap)"}
                     </span>
                   </div>
                   {(() => {
                     const activeSteps =
                       trackedOrder.fulfillment_type === "drop_off"
                         ? [
-                            { id: "pending", label: "Dipesan" },
-                            { id: "received", label: "Di Outlet" },
-                            { id: "washing", label: "Dicuci" },
-                            { id: "ironing", label: "Disetrika" },
-                            { id: "ready", label: "Siap Ambil" },
+                            { id: "pending", label: "Menunggu Konfirmasi" },
+                            { id: "confirmed", label: "Dikonfirmasi" },
+                            { id: "received", label: "Diterima di Outlet" },
+                            { id: "washing", label: "Sedang Dicuci" },
+                            { id: "ironing", label: "Disetrika/Kemas" },
+                            { id: "ready", label: "Siap Diambil" },
                             { id: "completed", label: "Selesai" },
                           ]
                         : ORDER_STEPS;
@@ -2048,7 +1878,7 @@ export default function LaundryApp() {
 
                     return (
                       <div className="overflow-x-auto pb-2 -mx-1 px-1">
-                        <div className={`grid gap-2 pt-2 text-center text-xs min-w-[300px] ${activeSteps.length === 6 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-4 sm:grid-cols-8"}`}>
+                        <div className={`grid gap-2 pt-2 text-center text-xs min-w-[320px] ${activeSteps.length === 7 ? "grid-cols-4 sm:grid-cols-7" : "grid-cols-4 sm:grid-cols-8"}`}>
                         {activeSteps.map((s, idx) => {
                           const isDone = currentIdx >= 0 && idx <= currentIdx;
                           const isCurrent = s.id === trackedOrder.status;
@@ -2077,6 +1907,20 @@ export default function LaundryApp() {
                   );
                   })()}
                 </div>
+
+                {/* Banner Status Khusus: Diterima & Ditimbang (Tampilkan Harga Final) */}
+                {trackedOrder.status === "received" && (
+                  <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-2.5">
+                    <Scale className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="space-y-0.5">
+                      <strong className="block font-bold">Tahap Diterima & Ditimbang di Workshop:</strong>
+                      <p>
+                        Pakaian telah ditimbang secara fisik di workshop kami. Total tagihan final pesanan ini adalah{" "}
+                        <strong className="font-mono text-blue-950 font-bold">Rp {trackedOrder.total.toLocaleString("id-ID")}</strong>.
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 {/* Items Breakdown Table */}
                 <div className="space-y-2">
@@ -2150,6 +1994,57 @@ export default function LaundryApp() {
                       ))}
                     </div>
                   </div>
+
+                  {/* Step 9 - Setelah Selesai: Pelunasan, Pesan Lagi & Ulasan */}
+                  {trackedOrder.status === "completed" && (
+                    <div className="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <CheckCircle2 className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <strong className="text-xs font-bold text-emerald-950 block">
+                              Pesanan Selesai & Diserahterimakan!
+                            </strong>
+                            <span className="text-[11px] text-emerald-800">
+                              Pakaian Anda telah bersih, rapi, dan siap digunakan kembali.
+                            </span>
+                          </div>
+                        </div>
+                        <RepeatOrderButton order={trackedOrder} onTrigger={() => setView("order")} />
+                      </div>
+
+                      {/* Status Tagihan / Pelunasan jika ada selisih */}
+                      <div className="p-3 bg-white/90 rounded-lg border border-emerald-200/80 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[#475569] font-sans font-medium">Status Pembayaran:</span>
+                          {trackedOrder.payments && trackedOrder.payments.some((p) => p.status === "paid") ? (
+                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[11px]">
+                              LUNAS (Tidak ada selisih biaya)
+                            </span>
+                          ) : (
+                            <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[11px]">
+                              MENUNGGU PELUNASAN: Rp {trackedOrder.total.toLocaleString("id-ID")}
+                            </span>
+                          )}
+                        </div>
+                        {(!trackedOrder.payments || !trackedOrder.payments.some((p) => p.status === "paid")) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPaymentTargetOrder(trackedOrder);
+                              setIsPaymentModalOpen(true);
+                            }}
+                            className="btn-press px-3 py-1.5 rounded-lg bg-[#0f172a] text-white text-[11px] font-sans font-semibold flex items-center gap-1.5 self-start sm:self-auto"
+                          >
+                            <CreditCard className="w-3.5 h-3.5" />
+                            <span>Pelunasan Sekarang</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Review & Feedback Section */}
                   <div className="p-4 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] space-y-3">
@@ -3371,5 +3266,6 @@ export default function LaundryApp() {
         token={token}
       />
     </div>
+  </OrderWizardProvider>
   );
 }

@@ -22,13 +22,13 @@ export interface CreateOrderParams {
 
 export const STATUS_LABELS: Record<string, string> = {
   pending: "Menunggu Konfirmasi",
-  picked_up: "Pakaian Dijemput Kurir",
-  received: "Diterima di Workshop",
-  washing: "Sedang Dicuci Higienis",
-  ironing: "Proses Setrika & Finishing",
-  ready: "Siap Dikirim / Diambil",
-  delivering: "Sedang Diantar Kurir",
-  completed: "Pesanan Selesai",
+  confirmed: "Dikonfirmasi",
+  picked_up: "Dijemput Kurir",
+  received: "Diterima & Ditimbang",
+  washing: "Sedang Dicuci",
+  ironing: "Sedang Disetrika / Dikemas",
+  ready: "Siap Diantar / Siap Diambil",
+  completed: "Selesai",
   cancelled: "Dibatalkan",
 };
 
