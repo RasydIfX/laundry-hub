@@ -39,6 +39,8 @@ import { useAuth } from "./AuthProvider";
 import PaymentGatewayModal from "./PaymentGatewayModal";
 import { OrderWizardProvider, useOrderWizard } from "./order/OrderWizardContext";
 import OrderWizard from "./order/OrderWizard";
+import AdminRevenueSection from "./admin/AdminRevenueSection";
+import type { AdminReportData } from "@/lib/report-export";
 
 type ViewMode = "landing" | "order" | "tracking" | "kasir" | "admin" | "kurir";
 
@@ -269,13 +271,18 @@ export default function LaundryApp() {
   const [walkInPayCash, setWalkInPayCash] = useState(true);
 
   // State Admin Report
-  const [adminReport, setAdminReport] = useState<{
-    revenue: { total: number; order_count: number };
-    top_services: { name: string; total_quantity: number; total_revenue: number }[];
-    customers: { total: number };
-    reviews: { average_rating: number; total_reviews: number };
-  } | null>(null);
+  const [adminReport, setAdminReport] = useState<AdminReportData | null>(null);
   const [adminOrders, setAdminOrders] = useState<OrderDetail[]>([]);
+  const [adminPreset, setAdminPreset] = useState<"day" | "7d" | "month" | "30d" | "custom">("month");
+  const [adminStartDate, setAdminStartDate] = useState<string>(() => {
+    const now = new Date(Date.now() + 7 * 60 * 60 * 1000);
+    return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-01`;
+  });
+  const [adminEndDate, setAdminEndDate] = useState<string>(() => {
+    const now = new Date(Date.now() + 7 * 60 * 60 * 1000);
+    return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-${String(now.getUTCDate()).padStart(2, "0")}`;
+  });
+  const [isLoadingAdminReport, setIsLoadingAdminReport] = useState(false);
 
   // State Kurir Task View
   const [courierTasks, setCourierTasks] = useState<DeliveryTask[]>([]);
@@ -434,17 +441,51 @@ export default function LaundryApp() {
   }, [token, kasirSelectedOrder]);
 
   // 5. Load Admin Data
+  const fetchAdminReport = useCallback(
+    async (opts?: { preset?: "day" | "7d" | "month" | "30d"; start?: string; end?: string }) => {
+      if (!token) return;
+      setIsLoadingAdminReport(true);
+      try {
+        const params = new URLSearchParams();
+        if (opts?.start && opts?.end) {
+          params.set("startDate", opts.start);
+          params.set("endDate", opts.end);
+        } else if (opts?.preset) {
+          params.set("period", opts.preset);
+        } else if (adminPreset === "custom" && adminStartDate && adminEndDate) {
+          params.set("startDate", adminStartDate);
+          params.set("endDate", adminEndDate);
+        } else {
+          params.set("period", adminPreset === "custom" ? "month" : adminPreset);
+        }
+
+        const repRes = await fetch(`/api/reports?${params.toString()}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (repRes.ok) {
+          const r = await repRes.json();
+          if (r.success && r.data) {
+            setAdminReport(r.data);
+            if (r.data.period_start) setAdminStartDate(r.data.period_start);
+            if (r.data.period_end) setAdminEndDate(r.data.period_end);
+          }
+        }
+      } catch (e) {
+        console.error("Load admin report error:", e);
+      } finally {
+        setIsLoadingAdminReport(false);
+      }
+    },
+    [token, adminPreset, adminStartDate, adminEndDate]
+  );
+
   const loadAdminData = useCallback(async () => {
     if (!token) return;
     try {
-      const [repRes, ordRes] = await Promise.all([
-        fetch("/api/reports", { headers: { Authorization: `Bearer ${token}` } }),
+      const [, ordRes] = await Promise.all([
+        fetchAdminReport(),
         fetch("/api/orders", { headers: { Authorization: `Bearer ${token}` } }),
       ]);
-      if (repRes.ok) {
-        const r = await repRes.json();
-        if (r.success) setAdminReport(r.data);
-      }
       if (ordRes.ok) {
         const o = await ordRes.json();
         if (o.success) setAdminOrders(o.data);
@@ -452,7 +493,7 @@ export default function LaundryApp() {
     } catch (e) {
       console.error("Load admin data error:", e);
     }
-  }, [token]);
+  }, [token, fetchAdminReport]);
 
   // 6. Load Kurir Tasks
   const loadCourierTasks = useCallback(async () => {
@@ -2637,37 +2678,58 @@ export default function LaundryApp() {
             {/* Metrics Row from Live Reports API */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
-                <span className="font-mono text-xs text-[#64748b] uppercase block">PENDAPATAN BULAN INI</span>
+                <span className="font-mono text-xs text-[#64748b] uppercase block">
+                  {adminPreset === "month" ? "PENDAPATAN BULAN INI" : "PENDAPATAN PERIODE"}
+                </span>
                 <p className="text-2xl font-bold font-mono text-[#0f172a]">
-                  Rp {(adminReport?.revenue?.total || 155700).toLocaleString("id-ID")}
+                  Rp {(adminReport?.revenue?.total ?? 0).toLocaleString("id-ID")}
                 </p>
                 <span className="text-[11px] text-[#64748b] block font-mono">
-                  {adminReport?.revenue?.order_count || 3} transaksi tercatat
+                  {adminReport?.revenue?.order_count ?? 0} transaksi tercatat
                 </span>
               </div>
 
               <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
                 <span className="font-mono text-xs text-[#64748b] uppercase block">PESANAN TERDAFTAR</span>
-                <p className="text-2xl font-bold font-mono text-[#0f172a]">{adminOrders.length || 4}</p>
+                <p className="text-2xl font-bold font-mono text-[#0f172a]">{adminOrders.length}</p>
                 <span className="text-[11px] text-[#64748b] block font-mono">Pusat Kedaton & Way Halim</span>
               </div>
 
               <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
                 <span className="font-mono text-xs text-[#64748b] uppercase block">TOTAL PELANGGAN</span>
-                <p className="text-2xl font-bold font-mono text-[#0f172a]">{adminReport?.customers?.total || 5}</p>
+                <p className="text-2xl font-bold font-mono text-[#0f172a]">{adminReport?.customers?.total ?? 0}</p>
                 <span className="text-[11px] text-[#64748b] block font-mono">Rajabasa, Way Halim, Kedaton</span>
               </div>
 
               <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
                 <span className="font-mono text-xs text-[#64748b] uppercase block">KEPUASAN PELANGGAN</span>
                 <p className="text-2xl font-bold font-mono text-[#0f172a]">
-                  {adminReport?.reviews?.average_rating || 5.0} <span className="text-sm font-normal text-[#94a3b8]">/5</span>
+                  {adminReport?.reviews?.average_rating ?? 0} <span className="text-sm font-normal text-[#94a3b8]">/5</span>
                 </p>
                 <span className="text-[11px] text-[#64748b] block font-mono">
-                  {adminReport?.reviews?.total_reviews || 1} ulasan terverifikasi
+                  {adminReport?.reviews?.total_reviews ?? 0} ulasan terverifikasi
                 </span>
               </div>
             </div>
+
+            {/* Filter Tanggal, Grafik Pendapatan, & Export PDF/Excel */}
+            <AdminRevenueSection
+              report={adminReport}
+              startDate={adminStartDate}
+              endDate={adminEndDate}
+              activePreset={adminPreset}
+              isLoading={isLoadingAdminReport}
+              onApplyPreset={(preset) => {
+                setAdminPreset(preset);
+                fetchAdminReport({ preset });
+              }}
+              onApplyCustomRange={(start, end) => {
+                setAdminPreset("custom");
+                setAdminStartDate(start);
+                setAdminEndDate(end);
+                fetchAdminReport({ start, end });
+              }}
+            />
 
             {/* Table Manajemen Pesanan & Transisi Status */}
             <div className="p-6 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-4">
