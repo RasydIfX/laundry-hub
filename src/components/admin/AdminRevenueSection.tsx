@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Calendar,
   Download,
@@ -42,9 +42,17 @@ export default function AdminRevenueSection({
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [exportStatus, setExportStatus] = useState<string | null>(null);
 
-  // Keep local date inputs synced when presets change
-  const effectiveStart = draftStart !== startDate && activePreset !== "custom" ? startDate : draftStart;
-  const effectiveEnd = draftEnd !== endDate && activePreset !== "custom" ? endDate : draftEnd;
+  // Keep local date inputs synced when server/preset updates startDate or endDate
+  useEffect(() => {
+    setDraftStart(startDate);
+  }, [startDate]);
+
+  useEffect(() => {
+    setDraftEnd(endDate);
+  }, [endDate]);
+
+  const hasUnappliedChanges =
+    Boolean(draftStart && draftEnd) && (draftStart !== startDate || draftEnd !== endDate);
 
   const series = useMemo(() => report?.chart_series ?? [], [report]);
 
@@ -175,9 +183,12 @@ export default function AdminRevenueSection({
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (draftStart && draftEnd) {
-                onApplyCustomRange(draftStart, draftEnd);
-              }
+              if (!draftStart || !draftEnd) return;
+              const s = draftStart <= draftEnd ? draftStart : draftEnd;
+              const end = draftStart <= draftEnd ? draftEnd : draftStart;
+              setDraftStart(s);
+              setDraftEnd(end);
+              onApplyCustomRange(s, end);
             }}
             className="flex flex-wrap items-end gap-2"
           >
@@ -187,13 +198,8 @@ export default function AdminRevenueSection({
               </label>
               <input
                 type="date"
-                value={effectiveStart}
-                onChange={(e) => {
-                  setDraftStart(e.target.value);
-                  if (effectiveEnd && e.target.value) {
-                    onApplyCustomRange(e.target.value, effectiveEnd);
-                  }
-                }}
+                value={draftStart}
+                onChange={(e) => setDraftStart(e.target.value)}
                 className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#0f172a]"
               />
             </div>
@@ -203,20 +209,19 @@ export default function AdminRevenueSection({
               </label>
               <input
                 type="date"
-                value={effectiveEnd}
-                onChange={(e) => {
-                  setDraftEnd(e.target.value);
-                  if (effectiveStart && e.target.value) {
-                    onApplyCustomRange(effectiveStart, e.target.value);
-                  }
-                }}
+                value={draftEnd}
+                onChange={(e) => setDraftEnd(e.target.value)}
                 className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#0f172a]"
               />
             </div>
             <button
               type="submit"
-              disabled={isLoading}
-              className="btn-press px-3.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold flex items-center gap-1.5 h-[34px]"
+              disabled={isLoading || !draftStart || !draftEnd}
+              className={`btn-press px-3.5 py-1.5 rounded-lg text-white text-xs font-semibold flex items-center gap-1.5 h-[34px] disabled:opacity-50 transition-all ${
+                hasUnappliedChanges
+                  ? "bg-sky-700 hover:bg-sky-800 ring-2 ring-sky-300"
+                  : "bg-[#0f172a] hover:bg-[#1e293b]"
+              }`}
             >
               {isLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : null}
               <span>Terapkan</span>

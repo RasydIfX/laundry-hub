@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   Scale,
   Clock,
@@ -283,6 +283,16 @@ export default function LaundryApp() {
     return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-${String(now.getUTCDate()).padStart(2, "0")}`;
   });
   const [isLoadingAdminReport, setIsLoadingAdminReport] = useState(false);
+  const adminFilterRef = useRef<{
+    preset: "day" | "7d" | "month" | "30d" | "custom";
+    start: string;
+    end: string;
+  }>({
+    preset: "month",
+    start: adminStartDate,
+    end: adminEndDate,
+  });
+  const adminReportSeqRef = useRef(0);
 
   // State Kurir Task View
   const [courierTasks, setCourierTasks] = useState<DeliveryTask[]>([]);
@@ -444,19 +454,25 @@ export default function LaundryApp() {
   const fetchAdminReport = useCallback(
     async (opts?: { preset?: "day" | "7d" | "month" | "30d"; start?: string; end?: string }) => {
       if (!token) return;
+      const reqSeq = ++adminReportSeqRef.current;
       setIsLoadingAdminReport(true);
       try {
         const params = new URLSearchParams();
         if (opts?.start && opts?.end) {
           params.set("startDate", opts.start);
           params.set("endDate", opts.end);
+          adminFilterRef.current = { preset: "custom", start: opts.start, end: opts.end };
         } else if (opts?.preset) {
           params.set("period", opts.preset);
-        } else if (adminPreset === "custom" && adminStartDate && adminEndDate) {
-          params.set("startDate", adminStartDate);
-          params.set("endDate", adminEndDate);
+          adminFilterRef.current = { ...adminFilterRef.current, preset: opts.preset };
         } else {
-          params.set("period", adminPreset === "custom" ? "month" : adminPreset);
+          const cur = adminFilterRef.current;
+          if (cur.preset === "custom" && cur.start && cur.end) {
+            params.set("startDate", cur.start);
+            params.set("endDate", cur.end);
+          } else {
+            params.set("period", cur.preset === "custom" ? "month" : cur.preset);
+          }
         }
 
         const repRes = await fetch(`/api/reports?${params.toString()}`, {
@@ -464,19 +480,28 @@ export default function LaundryApp() {
         });
         if (repRes.ok) {
           const r = await repRes.json();
+          if (reqSeq !== adminReportSeqRef.current) return;
           if (r.success && r.data) {
             setAdminReport(r.data);
-            if (r.data.period_start) setAdminStartDate(r.data.period_start);
-            if (r.data.period_end) setAdminEndDate(r.data.period_end);
+            if (r.data.period_start) {
+              setAdminStartDate(r.data.period_start);
+              adminFilterRef.current.start = r.data.period_start;
+            }
+            if (r.data.period_end) {
+              setAdminEndDate(r.data.period_end);
+              adminFilterRef.current.end = r.data.period_end;
+            }
           }
         }
       } catch (e) {
         console.error("Load admin report error:", e);
       } finally {
-        setIsLoadingAdminReport(false);
+        if (reqSeq === adminReportSeqRef.current) {
+          setIsLoadingAdminReport(false);
+        }
       }
     },
-    [token, adminPreset, adminStartDate, adminEndDate]
+    [token]
   );
 
   const loadAdminData = useCallback(async () => {
