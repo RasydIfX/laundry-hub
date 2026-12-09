@@ -47,12 +47,41 @@ export async function GET(req: NextRequest) {
           cleanCustPhone.endsWith(cleanReqPhone.slice(-8)) ||
           cleanReqPhone.endsWith(cleanCustPhone.slice(-8));
         if (!match) {
+          await logActivity({
+            actorName: phone,
+            actorRole: "guest",
+            action: "ORDER_TRACK_DENIED",
+            category: "order",
+            entityType: "order",
+            entityId: order.order_no,
+            description: `Percobaan pelacakan nota #${order.order_no} ditolak (No. WhatsApp "${phone}" tidak cocok).`,
+            metadata: { order_no: order.order_no, input_phone: phone },
+            req,
+          });
           return NextResponse.json(
             { success: false, error: "Nomor WhatsApp tidak cocok dengan data pemesan nota ini." },
             { status: 403 }
           );
         }
       }
+
+      const authTracker = await getAuthUser(req);
+      await logActivity({
+        userId: authTracker?.id || null,
+        actorName: authTracker?.name || order.customer.name,
+        actorRole: authTracker?.role || (phone ? "guest" : "customer"),
+        action: "ORDER_TRACKED",
+        category: "order",
+        entityType: "order",
+        entityId: order.order_no,
+        description: `Halaman pelacakan nota #${order.order_no} dibuka (status saat ini: ${order.status}).`,
+        metadata: {
+          order_no: order.order_no,
+          status: order.status,
+          via_phone_verification: Boolean(phone),
+        },
+        req,
+      });
 
       return NextResponse.json({ success: true, data: order });
     }
@@ -272,7 +301,22 @@ export async function POST(req: NextRequest) {
       entityType: "order",
       entityId: order.order_no,
       description: `Pesanan baru #${order.order_no} (${order_source === "walk_in" ? "Walk-in Kasir" : "Online"}) untuk ${order.customer.name} senilai Rp ${order.total.toLocaleString("id-ID")}.`,
-      metadata: { order_id: order.id, total: order.total, fulfillment_type },
+      metadata: {
+        order_id: order.id,
+        order_no: order.order_no,
+        sumber: order_source,
+        metode_pengambilan: fulfillment_type,
+        pelanggan: order.customer.name,
+        whatsapp: order.customer.phone,
+        outlet: order.outlet.name,
+        promo: promo_code || null,
+        metode_bayar: body.payment_method || "belum dipilih",
+        subtotal: order.subtotal,
+        diskon: order.discount_amount,
+        ongkir: order.delivery_fee,
+        total: order.total,
+        item: order.items.map((it) => `${it.service.name} (${it.quantity} ${it.service.unit})`),
+      },
       req,
     });
 

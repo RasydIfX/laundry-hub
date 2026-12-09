@@ -23,6 +23,8 @@ interface AdminRevenueSectionProps {
   endDate: string;
   activePreset: "day" | "7d" | "month" | "30d" | "custom";
   isLoading: boolean;
+  token?: string | null;
+  onExportLogged?: () => void;
   onApplyPreset: (preset: "day" | "7d" | "month" | "30d") => void;
   onApplyCustomRange: (start: string, end: string) => void;
 }
@@ -33,6 +35,8 @@ export default function AdminRevenueSection({
   endDate,
   activePreset,
   isLoading,
+  token,
+  onExportLogged,
   onApplyPreset,
   onApplyCustomRange,
 }: AdminRevenueSectionProps) {
@@ -74,9 +78,36 @@ export default function AdminRevenueSection({
     return Math.round(report.revenue.total / series.length);
   }, [report, series.length]);
 
+  const logClientExport = (action: "REPORT_EXPORT_EXCEL" | "REPORT_EXPORT_PDF", formatLabel: string) => {
+    if (!token || !report) return;
+    fetch("/api/activity-logs", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        action,
+        entity_type: "report",
+        entity_id: `${report.period_start}_${report.period_end}`,
+        description: `Admin mengunduh laporan pendapatan format ${formatLabel} untuk periode ${report.period_start} s/d ${report.period_end} (Total: Rp ${report.revenue.total.toLocaleString("id-ID")}, ${report.revenue.order_count} transaksi).`,
+        metadata: {
+          format: formatLabel,
+          periode_mulai: report.period_start,
+          periode_selesai: report.period_end,
+          total_pendapatan: report.revenue.total,
+          jumlah_transaksi: report.revenue.order_count,
+        },
+      }),
+    })
+      .then(() => onExportLogged?.())
+      .catch(() => {});
+  };
+
   const handleExportExcel = () => {
     if (!report) return;
     exportRevenueToExcel(report);
+    logClientExport("REPORT_EXPORT_EXCEL", "Excel (.xlsx)");
     setExportStatus("Excel (.xlsx) berhasil diunduh");
     setTimeout(() => setExportStatus(null), 2500);
   };
@@ -84,6 +115,7 @@ export default function AdminRevenueSection({
   const handleExportPdf = () => {
     if (!report) return;
     exportRevenueToPdf(report);
+    logClientExport("REPORT_EXPORT_PDF", "PDF (.pdf)");
     setExportStatus("PDF (.pdf) berhasil diunduh");
     setTimeout(() => setExportStatus(null), 2500);
   };

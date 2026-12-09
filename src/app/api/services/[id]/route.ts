@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function PUT(
   req: NextRequest,
@@ -30,6 +31,19 @@ export async function PUT(
       where: { id: serviceId },
       data,
       include: { category: true },
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "SERVICE_UPDATED",
+      category: "catalog",
+      entityType: "service",
+      entityId: String(updated.id),
+      description: `Memperbarui layanan "${updated.name}" (Rp ${updated.price.toLocaleString("id-ID")}/${updated.unit}).`,
+      metadata: { service_id: updated.id, changes: data },
+      req,
     });
 
     return NextResponse.json({
@@ -64,6 +78,19 @@ export async function DELETE(
     const updated = await prisma.service.update({
       where: { id: serviceId },
       data: { is_active: false },
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "SERVICE_DEACTIVATED",
+      category: "catalog",
+      entityType: "service",
+      entityId: String(updated.id),
+      description: `Menonaktifkan layanan "${updated.name}" (ID: ${updated.id}).`,
+      metadata: { service_id: updated.id, name: updated.name },
+      req,
     });
 
     return NextResponse.json({

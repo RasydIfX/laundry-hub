@@ -70,6 +70,11 @@ export async function PATCH(
       return NextResponse.json({ success: false, error: "Status baru harus dicantumkan." }, { status: 400 });
     }
 
+    const prevOrder = await prisma.order.findUnique({
+      where: { id: orderId },
+      select: { status: true },
+    });
+
     const updated = await transitionOrderStatus({
       orderId,
       newStatus: status,
@@ -85,8 +90,16 @@ export async function PATCH(
       category: "order",
       entityType: "order",
       entityId: updated.order_no,
-      description: `Status pesanan #${updated.order_no} diubah menjadi "${STATUS_LABELS[status] || status}"${note ? ` (${note})` : ""}.`,
-      metadata: { order_id: orderId, status },
+      description: `Status pesanan #${updated.order_no} diubah dari "${STATUS_LABELS[prevOrder?.status || ""] || prevOrder?.status || "-"}" menjadi "${STATUS_LABELS[status] || status}"${note ? ` (${note})` : ""}.`,
+      metadata: {
+        order_id: orderId,
+        order_no: updated.order_no,
+        status_sebelum: prevOrder?.status || null,
+        status_sesudah: status,
+        pelanggan: updated.customer.name,
+        total: updated.total,
+        catatan: note || null,
+      },
       req,
     });
 

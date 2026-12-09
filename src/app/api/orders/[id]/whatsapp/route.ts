@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
 import { formatOrderMessage, sendNotification, formatPhoneNumberForWhatsApp } from "@/lib/notifications";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function GET(
   req: NextRequest,
@@ -127,6 +128,24 @@ export async function POST(
       phone: order.customer.phone,
       channel: "whatsapp",
       message,
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "WHATSAPP_SENT",
+      category: "order",
+      entityType: "order",
+      entityId: order.order_no,
+      description: `Notifikasi WhatsApp dikirim ke ${order.customer.name} (${order.customer.phone}) untuk pesanan #${order.order_no}.`,
+      metadata: {
+        order_id: order.id,
+        order_no: order.order_no,
+        target_phone: order.customer.phone,
+        status: order.status,
+      },
+      req,
     });
 
     return NextResponse.json({

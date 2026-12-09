@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function GET(req: NextRequest) {
   const { user, errorResponse } = await requireAuth(req);
@@ -57,6 +58,23 @@ export async function POST(req: NextRequest) {
         longitude: longitude ? Number(longitude) : null,
         is_default: Boolean(is_default),
       },
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "ADDRESS_CREATED",
+      category: "user",
+      entityType: "address",
+      entityId: String(newAddress.id),
+      description: `${user!.name} menambahkan alamat tersimpan "${newAddress.label}": ${newAddress.full_address}.`,
+      metadata: {
+        label: newAddress.label,
+        full_address: newAddress.full_address,
+        is_default: newAddress.is_default,
+      },
+      req,
     });
 
     return NextResponse.json(

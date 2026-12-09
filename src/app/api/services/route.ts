@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function GET(req: NextRequest) {
   try {
@@ -58,6 +59,26 @@ export async function POST(req: NextRequest) {
         est_duration_hours: Number(est_duration_hours || 48),
       },
       include: { category: true },
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "SERVICE_CREATED",
+      category: "catalog",
+      entityType: "service",
+      entityId: String(service.id),
+      description: `Menambahkan layanan baru "${service.name}" (Rp ${service.price.toLocaleString("id-ID")}/${service.unit}).`,
+      metadata: {
+        service_id: service.id,
+        name: service.name,
+        category: service.category?.name,
+        price: service.price,
+        unit: service.unit,
+        est_duration_hours: service.est_duration_hours,
+      },
+      req,
     });
 
     return NextResponse.json(

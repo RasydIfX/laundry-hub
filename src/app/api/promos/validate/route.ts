@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { calculatePromoDiscount } from "@/lib/order-engine";
+import { getAuthUser } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -13,14 +15,44 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const authUser = await getAuthUser(req);
     const result = await calculatePromoDiscount(code, Number(subtotal || 0));
 
     if (result.error) {
+      await logActivity({
+        userId: authUser?.id || null,
+        actorName: authUser?.name || "Pelanggan / Tamu",
+        actorRole: authUser?.role || "guest",
+        action: "PROMO_VALIDATION_FAILED",
+        category: "order",
+        entityType: "promo",
+        entityId: code.trim().toUpperCase(),
+        description: `Gagal memakai kode promo "${code.trim().toUpperCase()}": ${result.error}`,
+        metadata: { code: code.trim().toUpperCase(), subtotal: Number(subtotal || 0), error: result.error },
+        req,
+      });
       return NextResponse.json(
         { success: false, error: result.error },
         { status: 422 }
       );
     }
+
+    await logActivity({
+      userId: authUser?.id || null,
+      actorName: authUser?.name || "Pelanggan / Tamu",
+      actorRole: authUser?.role || "guest",
+      action: "PROMO_VALIDATED",
+      category: "order",
+      entityType: "promo",
+      entityId: code.trim().toUpperCase(),
+      description: `Kode promo "${code.trim().toUpperCase()}" valid, potongan Rp ${result.discountAmount.toLocaleString("id-ID")}.`,
+      metadata: {
+        code: code.trim().toUpperCase(),
+        subtotal: Number(subtotal || 0),
+        discount_amount: result.discountAmount,
+      },
+      req,
+    });
 
     return NextResponse.json({
       success: true,

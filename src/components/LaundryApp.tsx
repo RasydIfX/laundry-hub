@@ -1178,6 +1178,22 @@ export default function LaundryApp() {
                 </span>
                 <button
                   onClick={() => {
+                    if (token) {
+                      fetch("/api/activity-logs", {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json",
+                          Authorization: `Bearer ${token}`,
+                        },
+                        body: JSON.stringify({
+                          action: "AUTH_LOGOUT",
+                          entity_type: "user",
+                          entity_id: String(user.id),
+                          description: `${user.name} (${user.role}) keluar (logout) dari sistem.`,
+                          metadata: { role: user.role },
+                        }),
+                      }).catch(() => {});
+                    }
                     logout();
                     setMyOrdersList([]);
                     setTrackedOrder(null);
@@ -2746,6 +2762,8 @@ export default function LaundryApp() {
               endDate={adminEndDate}
               activePreset={adminPreset}
               isLoading={isLoadingAdminReport}
+              token={token}
+              onExportLogged={() => setAdminLogRefresh((n) => n + 1)}
               onApplyPreset={(preset) => {
                 setAdminPreset(preset);
                 fetchAdminReport({ preset });

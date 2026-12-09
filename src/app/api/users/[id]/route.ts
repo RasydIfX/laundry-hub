@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth, hashPassword } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function PATCH(
   req: NextRequest,
@@ -39,6 +40,24 @@ export async function PATCH(
         is_active: true,
         created_at: true,
       },
+    });
+
+    const safeData = { ...data };
+    if ("password_hash" in safeData) {
+      safeData.password_hash = "[PASSWORD_CHANGED]";
+    }
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "USER_UPDATED",
+      category: "user",
+      entityType: "user",
+      entityId: String(updated.id),
+      description: `Admin memperbarui data akun "${updated.name}" (${updated.role}, aktif: ${updated.is_active ? "Ya" : "Tidak"}).`,
+      metadata: { target_user_id: updated.id, changes: safeData },
+      req,
     });
 
     return NextResponse.json({

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth, hashPassword } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function GET(req: NextRequest) {
   const { user, errorResponse } = await requireAuth(req, ["admin"]);
@@ -102,6 +103,25 @@ export async function POST(req: NextRequest) {
         is_active: true,
         created_at: true,
       },
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "USER_CREATED",
+      category: "user",
+      entityType: "user",
+      entityId: String(newUser.id),
+      description: `Admin menambahkan akun ${role} baru: ${newUser.name} (${newUser.phone}).`,
+      metadata: {
+        created_user_id: newUser.id,
+        name: newUser.name,
+        phone: newUser.phone,
+        email: newUser.email,
+        role: newUser.role,
+      },
+      req,
     });
 
     return NextResponse.json(

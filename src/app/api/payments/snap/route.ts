@@ -6,6 +6,7 @@ import {
   isMidtransConfigured,
   getMidtransClientKey,
 } from "@/lib/midtrans";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -103,6 +104,25 @@ export async function POST(req: NextRequest) {
         },
       });
     }
+
+    await logActivity({
+      userId: authUser?.id || order.customer_id,
+      actorName: authUser?.name || order.customer.name,
+      actorRole: authUser?.role || "customer",
+      action: "PAYMENT_SNAP_OPENED",
+      category: "payment",
+      entityType: "order",
+      entityId: order.order_no,
+      description: `Membuka pop-up Midtrans Snap untuk pesanan #${order.order_no} senilai Rp ${order.total.toLocaleString("id-ID")}.`,
+      metadata: {
+        order_id: order.id,
+        order_no: order.order_no,
+        total: order.total,
+        is_sandbox: snapResult.is_sandbox,
+        snap_token: snapResult.token,
+      },
+      req,
+    });
 
     return NextResponse.json({
       success: true,

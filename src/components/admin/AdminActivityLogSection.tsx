@@ -13,7 +13,15 @@ import {
   Cpu,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   Clock,
+  Tag,
+  Users,
+  FileBarChart2,
+  Globe,
+  Monitor,
+  Calendar,
 } from "lucide-react";
 
 export interface ActivityLogItem {
@@ -29,6 +37,13 @@ export interface ActivityLogItem {
   metadata?: string | null;
   ip_address?: string | null;
   created_at: string;
+  user?: {
+    id: number;
+    name: string;
+    phone: string;
+    email?: string | null;
+    role: string;
+  } | null;
 }
 
 interface AdminActivityLogSectionProps {
@@ -65,6 +80,21 @@ const CATEGORY_CONFIG: Record<
     badgeClass: "bg-purple-50 text-purple-700 border-purple-200",
     Icon: Star,
   },
+  catalog: {
+    label: "Layanan & Promo",
+    badgeClass: "bg-teal-50 text-teal-700 border-teal-200",
+    Icon: Tag,
+  },
+  user: {
+    label: "Akun & Alamat",
+    badgeClass: "bg-pink-50 text-pink-700 border-pink-200",
+    Icon: Users,
+  },
+  report: {
+    label: "Laporan",
+    badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
+    Icon: FileBarChart2,
+  },
   system: {
     label: "Sistem",
     badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
@@ -81,6 +111,29 @@ const ROLE_LABELS: Record<string, string> = {
   system: "Sistem",
 };
 
+function parseMetadata(raw?: string | null): Record<string, unknown> | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return typeof parsed === "object" && parsed !== null ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatMetaKey(key: string): string {
+  return key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function formatMetaValue(val: unknown): string {
+  if (val === null || val === undefined) return "-";
+  if (typeof val === "boolean") return val ? "Ya" : "Tidak";
+  if (typeof val === "number") return val.toLocaleString("id-ID");
+  if (Array.isArray(val)) return val.map((v) => (typeof v === "object" ? JSON.stringify(v) : String(v))).join(" • ");
+  if (typeof val === "object") return JSON.stringify(val);
+  return String(val);
+}
+
 export default function AdminActivityLogSection({
   token,
   refreshSignal = 0,
@@ -90,13 +143,17 @@ export default function AdminActivityLogSection({
   const [role, setRole] = useState<string>("all");
   const [searchInput, setSearchInput] = useState<string>("");
   const [appliedSearch, setAppliedSearch] = useState<string>("");
+  const [startDate, setStartDate] = useState<string>("");
+  const [endDate, setEndDate] = useState<string>("");
+  const [expandedId, setExpandedId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
   const [totalItems, setTotalItems] = useState<number>(0);
   const [summaryCounts, setSummaryCounts] = useState<{
     total_all: number;
+    today_count: number;
     by_category: Record<string, number>;
-  }>({ total_all: 0, by_category: {} });
+  }>({ total_all: 0, today_count: 0, by_category: {} });
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const loadLogs = useCallback(async () => {
@@ -107,8 +164,10 @@ export default function AdminActivityLogSection({
       params.set("category", category);
       params.set("role", role);
       params.set("page", String(page));
-      params.set("limit", "15");
+      params.set("limit", "20");
       if (appliedSearch) params.set("search", appliedSearch);
+      if (startDate) params.set("startDate", startDate);
+      if (endDate) params.set("endDate", endDate);
 
       const res = await fetch(`/api/activity-logs?${params.toString()}`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -120,7 +179,7 @@ export default function AdminActivityLogSection({
           setTotalPages(json.data.pagination?.total_pages || 1);
           setTotalItems(json.data.pagination?.total || 0);
           setSummaryCounts(
-            json.data.summary || { total_all: 0, by_category: {} }
+            json.data.summary || { total_all: 0, today_count: 0, by_category: {} }
           );
         }
       }
@@ -129,7 +188,7 @@ export default function AdminActivityLogSection({
     } finally {
       setIsLoading(false);
     }
-  }, [token, category, role, page, appliedSearch]);
+  }, [token, category, role, page, appliedSearch, startDate, endDate]);
 
   useEffect(() => {
     loadLogs();
@@ -153,17 +212,20 @@ export default function AdminActivityLogSection({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Activity className="w-4 h-4 text-[#0f172a]" />
             <h3 className="font-semibold text-sm text-[#0f172a]">
-              Log Aktivitas Sistem & Operasional (Audit Trail)
+              Log Aktivitas Lengkap (Khusus Admin)
             </h3>
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#f1f5f9] text-[#0f172a] font-semibold">
-              {summaryCounts.total_all} total log
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#0f172a] text-white font-semibold">
+              {summaryCounts.total_all} total aktivitas
+            </span>
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+              {summaryCounts.today_count} hari ini
             </span>
           </div>
           <p className="text-xs text-[#64748b]">
-            Rekam jejak otomatis aktivitas login, registrasi, pesanan, penimbangan, pembayaran, dan pengantaran kurir.
+            Seluruh aktivitas sistem terekam detail: login/logout, registrasi, pesanan, pelacakan, penimbangan, pembayaran, kurir, ulasan, katalog, akun, & export laporan.
           </p>
         </div>
 
@@ -188,7 +250,7 @@ export default function AdminActivityLogSection({
               setCategory("all");
               setPage(1);
             }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
               category === "all"
                 ? "bg-[#0f172a] text-white shadow-xs"
                 : "bg-[#f8f8f6] text-[#475569] border border-[#e2e2dc] hover:bg-[#f0f0ec]"
@@ -196,7 +258,9 @@ export default function AdminActivityLogSection({
           >
             Semua ({summaryCounts.total_all})
           </button>
-          {(["auth", "order", "payment", "delivery", "review"] as const).map((cat) => {
+          {(
+            ["auth", "order", "payment", "delivery", "review", "catalog", "user", "report"] as const
+          ).map((cat) => {
             const cfg = CATEGORY_CONFIG[cat];
             const cnt = summaryCounts.by_category[cat] || 0;
             return (
@@ -207,7 +271,7 @@ export default function AdminActivityLogSection({
                   setCategory(cat);
                   setPage(1);
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
                   category === cat
                     ? "bg-[#0f172a] text-white shadow-xs"
                     : "bg-[#f8f8f6] text-[#475569] border border-[#e2e2dc] hover:bg-[#f0f0ec]"
@@ -220,8 +284,8 @@ export default function AdminActivityLogSection({
           })}
         </div>
 
-        {/* Search & Role Filter */}
-        <div className="flex flex-col sm:flex-row gap-2">
+        {/* Search, Date Filter & Role Filter */}
+        <div className="flex flex-col lg:flex-row gap-2">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -236,7 +300,7 @@ export default function AdminActivityLogSection({
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Cari nama aktor, #no-order, aksi, atau deskripsi..."
+                placeholder="Cari aktor, #no-order, IP, endpoint, atau isi aktivitas..."
                 className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs text-[#0f172a] focus:outline-none focus:border-[#0f172a]"
               />
             </div>
@@ -246,41 +310,73 @@ export default function AdminActivityLogSection({
             >
               Cari
             </button>
-            {appliedSearch && (
+          </form>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 text-xs">
+              <Calendar className="w-3.5 h-3.5 text-[#64748b] hidden sm:inline" />
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => {
+                  setStartDate(e.target.value);
+                  setPage(1);
+                }}
+                title="Dari Tanggal"
+                className="px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a]"
+              />
+              <span className="text-[#94a3b8] font-mono text-[11px]">s/d</span>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => {
+                  setEndDate(e.target.value);
+                  setPage(1);
+                }}
+                title="Sampai Tanggal"
+                className="px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a]"
+              />
+            </div>
+
+            <select
+              value={role}
+              onChange={(e) => {
+                setRole(e.target.value);
+                setPage(1);
+              }}
+              className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a] cursor-pointer"
+            >
+              <option value="all">Semua Role</option>
+              <option value="admin">Admin</option>
+              <option value="kasir">Kasir</option>
+              <option value="kurir">Kurir</option>
+              <option value="customer">Pelanggan</option>
+              <option value="guest">Tamu</option>
+              <option value="system">Sistem</option>
+            </select>
+
+            {(appliedSearch || startDate || endDate || category !== "all" || role !== "all") && (
               <button
                 type="button"
                 onClick={() => {
                   setSearchInput("");
                   setAppliedSearch("");
+                  setStartDate("");
+                  setEndDate("");
+                  setCategory("all");
+                  setRole("all");
                   setPage(1);
                 }}
-                className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] text-xs text-[#64748b] hover:text-[#0f172a]"
+                className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f8f8f6] text-xs text-[#64748b] hover:text-[#0f172a]"
               >
-                Reset
+                Reset Filter
               </button>
             )}
-          </form>
-
-          <select
-            value={role}
-            onChange={(e) => {
-              setRole(e.target.value);
-              setPage(1);
-            }}
-            className="px-3 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a] cursor-pointer"
-          >
-            <option value="all">Semua Role</option>
-            <option value="admin">Admin</option>
-            <option value="kasir">Kasir</option>
-            <option value="kurir">Kurir</option>
-            <option value="customer">Pelanggan</option>
-            <option value="guest">Tamu</option>
-            <option value="system">Sistem</option>
-          </select>
+          </div>
         </div>
       </div>
 
-      {/* Activity Feed / Table */}
+      {/* Activity Feed */}
       {isLoading && logs.length === 0 ? (
         <div className="p-8 text-center text-xs font-mono text-[#64748b] bg-[#f8f8f6] rounded-xl border border-[#e6e6e2]">
           Memuat catatan log aktivitas...
@@ -288,58 +384,177 @@ export default function AdminActivityLogSection({
       ) : logs.length === 0 ? (
         <div className="p-8 text-center text-xs text-[#64748b] bg-[#f8f8f6] rounded-xl border border-dashed border-[#cbd5e1] space-y-1">
           <p className="font-semibold text-[#0f172a]">Belum ada log aktivitas yang cocok.</p>
-          <p>Aktivitas baru akan tercatat otomatis saat pengguna login, membuat pesanan, atau mengubah status.</p>
+          <p>Semua aktivitas baru (login, order, penimbangan, pembayaran, kurir, ulasan, export) akan otomatis muncul di sini.</p>
         </div>
       ) : (
-        <div className="divide-y divide-[#f0f0ec] border border-[#e6e6e2] rounded-xl overflow-hidden">
+        <div className="divide-y divide-[#e6e6e2] border border-[#e6e6e2] rounded-xl overflow-hidden">
           {logs.map((log) => {
             const cfg = CATEGORY_CONFIG[log.category] || CATEGORY_CONFIG.system;
             const IconComp = cfg.Icon;
+            const meta = parseMetadata(log.metadata);
+            const isExpanded = expandedId === log.id;
+            const deviceInfo = meta?.perangkat ? String(meta.perangkat) : null;
+            const endpointInfo = meta?.endpoint ? String(meta.endpoint) : null;
+
+            const detailEntries = meta
+              ? Object.entries(meta).filter(([k]) => !["perangkat", "endpoint", "user_agent"].includes(k))
+              : [];
+
             return (
-              <div
-                key={log.id}
-                className="p-3.5 sm:p-4 bg-white hover:bg-[#fafaf8] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-2.5"
-              >
-                <div className="flex items-start gap-3 min-w-0">
-                  <div
-                    className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${cfg.badgeClass}`}
-                  >
-                    <IconComp className="w-4 h-4" />
-                  </div>
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                      <strong className="text-[#0f172a] font-semibold">
-                        {log.actor_name}
-                      </strong>
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 uppercase">
-                        {ROLE_LABELS[log.actor_role] || log.actor_role}
-                      </span>
-                      <span
-                        className={`font-mono text-[10px] px-1.5 py-0.5 rounded border font-semibold ${cfg.badgeClass}`}
-                      >
-                        {log.action}
-                      </span>
-                      {log.entity_id && (
-                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#0f172a] text-white">
-                          #{log.entity_id}
-                        </span>
-                      )}
+              <div key={log.id} className="bg-white hover:bg-[#fafaf8] transition-colors">
+                <div
+                  onClick={() => setExpandedId(isExpanded ? null : log.id)}
+                  className="p-3.5 sm:p-4 cursor-pointer flex flex-col sm:flex-row sm:items-start justify-between gap-2.5"
+                >
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${cfg.badgeClass}`}
+                    >
+                      <IconComp className="w-4 h-4" />
                     </div>
-                    <p className="text-xs text-[#334155] leading-relaxed break-words">
-                      {log.description}
-                    </p>
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span className="font-mono text-[10px] text-[#94a3b8]">#{log.id}</span>
+                        <strong className="text-[#0f172a] font-semibold">
+                          {log.actor_name}
+                        </strong>
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 uppercase">
+                          {ROLE_LABELS[log.actor_role] || log.actor_role}
+                        </span>
+                        <span
+                          className={`font-mono text-[10px] px-1.5 py-0.5 rounded border font-semibold ${cfg.badgeClass}`}
+                        >
+                          {log.action}
+                        </span>
+                        {log.entity_id && (
+                          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#0f172a] text-white">
+                            {log.entity_type ? `${log.entity_type.toUpperCase()}: ` : ""}
+                            {log.entity_id}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-xs text-[#334155] leading-relaxed break-words">
+                        {log.description}
+                      </p>
+
+                      {/* Quick technical tags */}
+                      <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#64748b]">
+                        {deviceInfo && (
+                          <span className="inline-flex items-center gap-1">
+                            <Monitor className="w-3 h-3 text-[#94a3b8]" />
+                            {deviceInfo}
+                          </span>
+                        )}
+                        {log.ip_address && (
+                          <span className="inline-flex items-center gap-1">
+                            <Globe className="w-3 h-3 text-[#94a3b8]" />
+                            IP: {log.ip_address}
+                          </span>
+                        )}
+                        {endpointInfo && (
+                          <span className="text-[#94a3b8]">{endpointInfo}</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0 pl-11 sm:pl-0 text-[11px] font-mono text-[#64748b]">
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
+                      {formatTimestampWib(log.created_at)} WIB
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[10px] text-[#0f172a] font-semibold bg-[#f1f5f9] px-2 py-0.5 rounded">
+                      {isExpanded ? (
+                        <>
+                          <ChevronUp className="w-3 h-3" />
+                          <span>Tutup Detail</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="w-3 h-3" />
+                          <span>Detail Teknis</span>
+                        </>
+                      )}
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 pl-11 sm:pl-0 text-[11px] font-mono text-[#64748b]">
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
-                    {formatTimestampWib(log.created_at)} WIB
-                  </span>
-                  {log.ip_address && (
-                    <span className="text-[10px] text-[#94a3b8]">IP: {log.ip_address}</span>
-                  )}
-                </div>
+                {/* Expandable Full Detail Inspector */}
+                {isExpanded && (
+                  <div className="px-4 pb-4 pt-1 sm:pl-14">
+                    <div className="p-3.5 rounded-xl bg-[#f8f8f6] border border-[#e2e2dc] space-y-3 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e6e6e2] font-mono text-[11px]">
+                        <span className="font-bold text-[#0f172a]">
+                          INSPEKTOR DETAIL AKTIVITAS (LOG #{log.id})
+                        </span>
+                        <span className="text-[#64748b]">
+                          User ID: {log.user_id ?? "Guest/Anon"} • Kategori: {cfg.label}
+                        </span>
+                      </div>
+
+                      {/* Account Info if available */}
+                      {log.user && (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono bg-white p-2.5 rounded-lg border border-[#e6e6e2]">
+                          <div>
+                            <span className="text-[#94a3b8] block text-[10px]">AKUN TERDAFTAR</span>
+                            <strong className="text-[#0f172a]">{log.user.name}</strong>
+                          </div>
+                          <div>
+                            <span className="text-[#94a3b8] block text-[10px]">WHATSAPP / HP</span>
+                            <span className="text-[#0f172a]">{log.user.phone}</span>
+                          </div>
+                          <div>
+                            <span className="text-[#94a3b8] block text-[10px]">EMAIL</span>
+                            <span className="text-[#0f172a]">{log.user.email || "-"}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Structured Metadata Breakdown */}
+                      {detailEntries.length > 0 && (
+                        <div className="space-y-1.5">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#64748b] block">
+                            DATA RINCIAN AKTIVITAS (PAYLOAD / PERUBAHAN)
+                          </span>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                            {detailEntries.map(([k, v]) => (
+                              <div
+                                key={k}
+                                className="p-2 rounded-lg bg-white border border-[#e6e6e2] text-[11px]"
+                              >
+                                <span className="font-mono text-[10px] text-[#64748b] block">
+                                  {formatMetaKey(k)}
+                                </span>
+                                <span className="font-mono font-semibold text-[#0f172a] break-all">
+                                  {formatMetaValue(v)}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Technical Context (IP, User-Agent, Endpoint) */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono text-[#64748b] pt-1">
+                        <div className="p-2 rounded bg-white border border-[#e6e6e2]">
+                          <span className="text-[#94a3b8] block">ALAMAT IP</span>
+                          <span className="text-[#0f172a]">{log.ip_address || "Tidak tersedia (Lokal)"}</span>
+                        </div>
+                        <div className="p-2 rounded bg-white border border-[#e6e6e2]">
+                          <span className="text-[#94a3b8] block">API ENDPOINT</span>
+                          <span className="text-[#0f172a]">{endpointInfo || "-"}</span>
+                        </div>
+                        <div className="p-2 rounded bg-white border border-[#e6e6e2]">
+                          <span className="text-[#94a3b8] block">PERANGKAT / USER-AGENT</span>
+                          <span className="text-[#0f172a] break-all">
+                            {meta?.user_agent ? String(meta.user_agent) : deviceInfo || "-"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
@@ -350,7 +565,7 @@ export default function AdminActivityLogSection({
       {totalItems > 0 && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs font-mono text-[#64748b]">
           <span>
-            Menampilkan halaman {page} dari {totalPages} ({totalItems} log sesuai filter)
+            Halaman {page} dari {totalPages} ({totalItems} log sesuai filter)
           </span>
           <div className="flex items-center gap-2">
             <button

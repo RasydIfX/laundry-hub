@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthUser } from "@/lib/auth";
 import { createPaymentCharge } from "@/lib/payment-gateway";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,6 +19,26 @@ export async function POST(req: NextRequest) {
       bank,
       ewallet_channel,
       user_id: authUser?.id,
+    });
+
+    await logActivity({
+      userId: authUser?.id || null,
+      actorName: authUser?.name || "Pelanggan / Tamu",
+      actorRole: authUser?.role || "customer",
+      action: "PAYMENT_GATEWAY_CHARGED",
+      category: "payment",
+      entityType: "order",
+      entityId: chargeResult.order_no,
+      description: `Membuat tagihan gateway ${chargeResult.channel_name} untuk #${chargeResult.order_no} senilai Rp ${chargeResult.amount.toLocaleString("id-ID")}.`,
+      metadata: {
+        order_id: chargeResult.order_id,
+        method: chargeResult.method,
+        channel: chargeResult.channel_name,
+        gateway_ref: chargeResult.gateway_ref,
+        va_number: chargeResult.va_number || null,
+        amount: chargeResult.amount,
+      },
+      req,
     });
 
     return NextResponse.json({
