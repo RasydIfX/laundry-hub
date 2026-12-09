@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { formatOrderMessage, sendNotification } from "@/lib/notifications";
 import { verifyMidtransSignature } from "@/lib/midtrans";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -127,6 +128,18 @@ export async function POST(req: NextRequest) {
       } catch (notifErr) {
         console.error("Webhook notification error:", notifErr);
       }
+
+      await logActivity({
+        userId: order.customer_id,
+        actorName: "Midtrans Webhook",
+        actorRole: "system",
+        action: "PAYMENT_WEBHOOK_SETTLED",
+        category: "payment",
+        entityType: "order",
+        entityId: order.order_no,
+        description: `Webhook gateway mengonfirmasi pembayaran LUNAS untuk #${order.order_no} (${paymentType.toUpperCase()}) sebesar Rp ${order.total.toLocaleString("id-ID")}.`,
+        req,
+      });
 
       return NextResponse.json({
         success: true,

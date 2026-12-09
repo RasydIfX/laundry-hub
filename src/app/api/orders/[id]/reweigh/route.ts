@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
 import { reweighOrder } from "@/lib/order-engine";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(
   req: NextRequest,
@@ -35,6 +36,19 @@ export async function POST(
       })),
       changedByUserId: user!.id,
       notes,
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "ORDER_REWEIGHED",
+      category: "order",
+      entityType: "order",
+      entityId: updated.order_no,
+      description: `Penimbangan aktual pesanan #${updated.order_no} selesai. Total terbaru Rp ${updated.total.toLocaleString("id-ID")}.${notes ? ` Catatan: ${notes}` : ""}`,
+      metadata: { order_id: orderId, total: updated.total },
+      req,
     });
 
     return NextResponse.json({

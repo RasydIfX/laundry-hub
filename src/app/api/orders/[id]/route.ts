@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
-import { transitionOrderStatus } from "@/lib/order-engine";
+import { transitionOrderStatus, STATUS_LABELS } from "@/lib/order-engine";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function GET(
   req: NextRequest,
@@ -74,6 +75,19 @@ export async function PATCH(
       newStatus: status,
       changedByUserId: user!.id,
       note,
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "ORDER_STATUS_UPDATED",
+      category: "order",
+      entityType: "order",
+      entityId: updated.order_no,
+      description: `Status pesanan #${updated.order_no} diubah menjadi "${STATUS_LABELS[status] || status}"${note ? ` (${note})` : ""}.`,
+      metadata: { order_id: orderId, status },
+      req,
     });
 
     return NextResponse.json({

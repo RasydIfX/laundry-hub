@@ -29,6 +29,7 @@ model User {
   status_logs   OrderStatusLog[] @relation("ChangedByUser")
   reviews       Review[]
   notifications Notification[]
+  activity_logs ActivityLog[]
 
   @@index([phone])
   @@map("users")
@@ -269,4 +270,29 @@ model Notification {
   @@index([user_id])
   @@index([order_id])
   @@map("notifications")
+}
+
+// 14. ACTIVITY_LOGS: Log aktivitas lengkap seluruh aktor (auth, pesanan, pembayaran, kurir, ulasan)
+model ActivityLog {
+  id          Int      @id @default(autoincrement())
+  user_id     Int?
+  actor_name  String
+  actor_role  String   // "admin" | "kasir" | "kurir" | "customer" | "guest" | "system"
+  action      String   // e.g. "AUTH_LOGIN", "ORDER_CREATED", "ORDER_STATUS_UPDATED", "PAYMENT_VERIFIED"
+  category    String   // "auth" | "order" | "payment" | "delivery" | "review" | "system"
+  entity_type String?  // "order" | "user" | "payment" | "delivery" | "review"
+  entity_id   String?  // Misal: "LDR-20261209-1234"
+  description String
+  metadata    String?
+  ip_address  String?
+  created_at  DateTime @default(now())
+
+  // Relasi
+  user User? @relation(fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@index([created_at])
+  @@index([category])
+  @@index([actor_role])
+  @@index([user_id])
+  @@map("activity_logs")
 }

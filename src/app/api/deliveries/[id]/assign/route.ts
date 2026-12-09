@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(
   req: NextRequest,
@@ -48,6 +49,18 @@ export async function POST(
         changed_by: user!.id,
         note: `Kurir ${courier.name} ditugaskan untuk ${updated.type === "pickup" ? "penjemputan" : "pengantaran"}.`,
       },
+    });
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "DELIVERY_ASSIGNED",
+      category: "delivery",
+      entityType: "order",
+      entityId: updated.order.order_no,
+      description: `Menugaskan kurir ${courier.name} untuk ${updated.type === "pickup" ? "penjemputan" : "pengantaran"} pesanan #${updated.order.order_no}.`,
+      req,
     });
 
     return NextResponse.json({

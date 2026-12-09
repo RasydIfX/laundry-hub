@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, signToken } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -102,6 +103,18 @@ export async function POST(req: NextRequest) {
       secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60,
       path: "/",
+    });
+
+    await logActivity({
+      userId: user.id,
+      actorName: user.name,
+      actorRole: user.role,
+      action: "AUTH_REGISTER",
+      category: "auth",
+      entityType: "user",
+      entityId: String(user.id),
+      description: `Pelanggan baru "${user.name}" (${user.phone}) mendaftar akun.`,
+      req,
     });
 
     return res;

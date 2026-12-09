@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
 import { transitionOrderStatus } from "@/lib/order-engine";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function PATCH(
   req: NextRequest,
@@ -106,6 +107,18 @@ export async function PATCH(
         }
       }
     }
+
+    await logActivity({
+      userId: user!.id,
+      actorName: user!.name,
+      actorRole: user!.role,
+      action: "DELIVERY_STATUS_UPDATED",
+      category: "delivery",
+      entityType: "order",
+      entityId: updated.order.order_no,
+      description: `Status tugas ${delivery.type === "pickup" ? "penjemputan" : "pengantaran"} pesanan #${updated.order.order_no} diubah ke "${status}".`,
+      req,
+    });
 
     return NextResponse.json({
       success: true,

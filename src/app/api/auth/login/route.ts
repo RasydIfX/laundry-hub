@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { comparePassword, signToken } from "@/lib/auth";
 import { runDatabaseSeed } from "@/lib/seed-service";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -73,6 +74,15 @@ export async function POST(req: NextRequest) {
     }
 
     if (!user) {
+      await logActivity({
+        actorName: cleanIdentifier,
+        actorRole: "guest",
+        action: "AUTH_LOGIN_FAILED",
+        category: "auth",
+        entityType: "user",
+        description: `Percobaan login gagal untuk ID/HP "${cleanIdentifier}" (password tidak cocok).`,
+        req,
+      });
       return NextResponse.json(
         { success: false, error: "ID / Nomor HP atau password salah." },
         { status: 401 }
@@ -117,6 +127,18 @@ export async function POST(req: NextRequest) {
       secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60,
       path: "/",
+    });
+
+    await logActivity({
+      userId: user.id,
+      actorName: user.name,
+      actorRole: user.role,
+      action: "AUTH_LOGIN",
+      category: "auth",
+      entityType: "user",
+      entityId: String(user.id),
+      description: `${user.name} (${user.role}) berhasil login ke sistem.`,
+      req,
     });
 
     return res;

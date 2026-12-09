@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthUser } from "@/lib/auth";
 import { createOrder } from "@/lib/order-engine";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function GET(req: NextRequest) {
   try {
@@ -261,6 +262,19 @@ export async function POST(req: NextRequest) {
         },
       });
     }
+
+    await logActivity({
+      userId: authUser?.id || order.customer_id,
+      actorName: authUser?.name || order.customer.name,
+      actorRole: authUser?.role || "customer",
+      action: "ORDER_CREATED",
+      category: "order",
+      entityType: "order",
+      entityId: order.order_no,
+      description: `Pesanan baru #${order.order_no} (${order_source === "walk_in" ? "Walk-in Kasir" : "Online"}) untuk ${order.customer.name} senilai Rp ${order.total.toLocaleString("id-ID")}.`,
+      metadata: { order_id: order.id, total: order.total, fulfillment_type },
+      req,
+    });
 
     return NextResponse.json(
       {

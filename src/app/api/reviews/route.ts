@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAuth, getAuthUser } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function GET() {
   try {
@@ -110,6 +111,18 @@ export async function POST(req: NextRequest) {
       include: {
         customer: { select: { id: true, name: true } },
       },
+    });
+
+    await logActivity({
+      userId: authUser?.id || order.customer_id,
+      actorName: authUser?.name || order.customer.name,
+      actorRole: authUser?.role || "customer",
+      action: "REVIEW_SUBMITTED",
+      category: "review",
+      entityType: "order",
+      entityId: order.order_no,
+      description: `Pelanggan memberikan rating ${ratingNum}/5 untuk pesanan #${order.order_no}${comment ? `: "${comment.trim()}"` : ""}.`,
+      req,
     });
 
     return NextResponse.json(

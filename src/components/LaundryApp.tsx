@@ -40,6 +40,7 @@ import PaymentGatewayModal from "./PaymentGatewayModal";
 import { OrderWizardProvider, useOrderWizard } from "./order/OrderWizardContext";
 import OrderWizard from "./order/OrderWizard";
 import AdminRevenueSection from "./admin/AdminRevenueSection";
+import AdminActivityLogSection from "./admin/AdminActivityLogSection";
 import type { AdminReportData } from "@/lib/report-export";
 
 type ViewMode = "landing" | "order" | "tracking" | "kasir" | "admin" | "kurir";
@@ -293,6 +294,7 @@ export default function LaundryApp() {
     end: adminEndDate,
   });
   const adminReportSeqRef = useRef(0);
+  const [adminLogRefresh, setAdminLogRefresh] = useState(0);
 
   // State Kurir Task View
   const [courierTasks, setCourierTasks] = useState<DeliveryTask[]>([]);
@@ -2820,6 +2822,7 @@ export default function LaundryApp() {
                                 alert("Terjadi kesalahan jaringan saat memperbarui status.");
                               }
                               loadAdminData();
+                              setAdminLogRefresh((n) => n + 1);
                             }}
                             className="p-1 rounded bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs cursor-pointer hover:border-[#0f172a]"
                           >
@@ -2836,6 +2839,9 @@ export default function LaundryApp() {
                 </table>
               </div>
             </div>
+
+            {/* Log Aktivitas Sistem & Operasional */}
+            <AdminActivityLogSection token={token} refreshSignal={adminLogRefresh} />
           </div>
         )}
 

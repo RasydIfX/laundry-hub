@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthUser } from "@/lib/auth";
+import { logActivity } from "@/lib/activity-logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -52,6 +53,19 @@ export async function POST(req: NextRequest) {
       }
 
       return p;
+    });
+
+    await logActivity({
+      userId: authUser?.id || order.customer_id,
+      actorName: authUser?.name || "Kasir/Pelanggan",
+      actorRole: authUser?.role || "customer",
+      action: isInstantPaid ? "PAYMENT_PAID_CASH" : "PAYMENT_CREATED",
+      category: "payment",
+      entityType: "order",
+      entityId: order.order_no,
+      description: `${isInstantPaid ? "Pembayaran tunai LUNAS" : "Pencatatan pembayaran"} untuk pesanan #${order.order_no} via ${method.toUpperCase()} sebesar Rp ${Number(amount).toLocaleString("id-ID")}.`,
+      metadata: { order_id: order.id, method, amount: Number(amount), status: paymentStatus },
+      req,
     });
 
     return NextResponse.json(
