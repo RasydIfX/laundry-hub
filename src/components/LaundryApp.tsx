@@ -34,9 +34,11 @@ import {
   MessageSquare,
   Menu,
   X,
+  KeyRound,
 } from "lucide-react";
 import { useAuth } from "./AuthProvider";
 import PaymentGatewayModal from "./PaymentGatewayModal";
+import ChangePasswordModal from "./ChangePasswordModal";
 import { OrderWizardProvider, useOrderWizard } from "./order/OrderWizardContext";
 import OrderWizard from "./order/OrderWizard";
 import AdminRevenueSection from "./admin/AdminRevenueSection";
@@ -217,6 +219,7 @@ export default function LaundryApp() {
   const [authPhone, setAuthPhone] = useState("");
   const [authEmail, setAuthEmail] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
 
   // Simulator Timbangan Digital
   const [scaleServiceId, setScaleServiceId] = useState<number>(0);
@@ -1177,6 +1180,15 @@ export default function LaundryApp() {
                   {user.role}
                 </span>
                 <button
+                  type="button"
+                  onClick={() => setShowChangePasswordModal(true)}
+                  title="Ganti Password"
+                  className="px-2 sm:px-2.5 py-2 rounded-lg bg-white border border-[#e2e2dc] hover:bg-[#f4f4f0] text-[#475569] hover:text-[#0f172a] transition-all text-xs flex items-center gap-1.5"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span className="hidden lg:inline font-medium">Ganti Password</span>
+                </button>
+                <button
                   onClick={() => {
                     if (token) {
                       fetch("/api/activity-logs", {
@@ -1371,6 +1383,22 @@ export default function LaundryApp() {
                   <span>Katalog</span>
                 </button>
               </>
+            )}
+
+            {user && (
+              <div className="pt-2 mt-2 border-t border-[#e6e6e2]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowChangePasswordModal(true);
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium text-[#0f172a] hover:bg-[#f0f0ec] transition-all"
+                >
+                  <KeyRound className="w-4 h-4" />
+                  <span>Ganti Password Akun</span>
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -3375,6 +3403,17 @@ export default function LaundryApp() {
         order={paymentTargetOrder}
         onPaymentSuccess={handlePaymentSuccess}
         token={token}
+      />
+
+      {/* ============================================================== */}
+      {/* MODAL GANTI PASSWORD                                           */}
+      {/* ============================================================== */}
+      <ChangePasswordModal
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        token={token}
+        userName={user?.name}
+        onSuccess={() => setAdminLogRefresh((n) => n + 1)}
       />
     </div>
   </OrderWizardProvider>
