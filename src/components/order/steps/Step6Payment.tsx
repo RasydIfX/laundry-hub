@@ -63,9 +63,9 @@ export default function Step6Payment() {
     <div className="space-y-6">
       {/* Step Header */}
       <div>
-        <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">Langkah 6 dari 6</span>
-        <h3 className="text-xl font-bold text-[#0f172a] mt-0.5">Pilih Metode Pembayaran</h3>
-        <p className="text-xs text-[#64748b] mt-1">
+        <span className="font-mono text-xs uppercase tracking-wider text-[#5B7591]">Langkah 6 dari 6</span>
+        <h3 className="text-xl font-bold text-[#0B2545] mt-0.5">Pilih Metode Pembayaran</h3>
+        <p className="text-xs text-[#5B7591] mt-1">
           Pilih metode pembayaran yang paling nyaman untuk Anda.
         </p>
       </div>
@@ -84,16 +84,16 @@ export default function Step6Payment() {
           onClick={() => updateDraft({ paymentMethod: "cod" })}
           className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between ${
             draft.paymentMethod === "cod"
-              ? "border-[#0f172a] bg-[#f8fafc] ring-2 ring-[#0f172a]/10 shadow-xs"
-              : "border-[#e2e2dc] hover:border-[#cbd5e1] bg-white"
+              ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/15 shadow-xs"
+              : "border-[#DCE7F2] hover:border-[#CBDCEB] bg-white"
           }`}
         >
           <div>
             <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-3">
               <Banknote className="w-5 h-5" />
             </div>
-            <strong className="text-sm font-bold text-[#0f172a] block">Bayar di Tempat (COD)</strong>
-            <p className="text-[11px] text-[#64748b] mt-1">
+            <strong className="text-sm font-bold text-[#0B2545] block">Bayar di Tempat (COD)</strong>
+            <p className="text-[11px] text-[#5B7591] mt-1">
               Bayar tunai kepada kurir saat penjemputan/pengantaran atau di kasir outlet.
             </p>
           </div>
@@ -108,16 +108,16 @@ export default function Step6Payment() {
           onClick={() => updateDraft({ paymentMethod: "transfer" })}
           className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between ${
             draft.paymentMethod === "transfer"
-              ? "border-[#0f172a] bg-[#f8fafc] ring-2 ring-[#0f172a]/10 shadow-xs"
-              : "border-[#e2e2dc] hover:border-[#cbd5e1] bg-white"
+              ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/15 shadow-xs"
+              : "border-[#DCE7F2] hover:border-[#CBDCEB] bg-white"
           }`}
         >
           <div>
             <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center mb-3">
               <Building2 className="w-5 h-5" />
             </div>
-            <strong className="text-sm font-bold text-[#0f172a] block">Transfer Bank</strong>
-            <p className="text-[11px] text-[#64748b] mt-1">
+            <strong className="text-sm font-bold text-[#0B2545] block">Transfer Bank</strong>
+            <p className="text-[11px] text-[#5B7591] mt-1">
               BCA, Mandiri, BRI, BNI dengan upload bukti transfer langsung di website.
             </p>
           </div>
@@ -132,16 +132,16 @@ export default function Step6Payment() {
           onClick={() => updateDraft({ paymentMethod: "qris" })}
           className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between ${
             draft.paymentMethod === "qris"
-              ? "border-[#0f172a] bg-[#f8fafc] ring-2 ring-[#0f172a]/10 shadow-xs"
-              : "border-[#e2e2dc] hover:border-[#cbd5e1] bg-white"
+              ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/15 shadow-xs"
+              : "border-[#DCE7F2] hover:border-[#CBDCEB] bg-white"
           }`}
         >
           <div>
             <div className="w-10 h-10 rounded-lg bg-purple-50 border border-purple-200 text-purple-700 flex items-center justify-center mb-3">
               <QrCode className="w-5 h-5" />
             </div>
-            <strong className="text-sm font-bold text-[#0f172a] block">QRIS / E-Wallet</strong>
-            <p className="text-[11px] text-[#64748b] mt-1">
+            <strong className="text-sm font-bold text-[#0B2545] block">QRIS / E-Wallet</strong>
+            <p className="text-[11px] text-[#5B7591] mt-1">
               Scan QRIS GoPay, OVO, Dana, ShopeePay, atau mobile banking instan.
             </p>
           </div>
@@ -153,8 +153,8 @@ export default function Step6Payment() {
 
       {/* DETAIL INSTRUKSI METODE TERPILIH */}
       {draft.paymentMethod === "transfer" && (
-        <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] space-y-4 shadow-xs">
-          <strong className="text-xs font-bold text-[#0f172a] block">
+        <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] space-y-4 shadow-xs">
+          <strong className="text-xs font-bold text-[#0B2545] block">
             Instruksi Transfer Bank & Nomor Rekening:
           </strong>
 
@@ -167,8 +167,8 @@ export default function Step6Payment() {
                 onClick={() => updateDraft({ bankName: b.bank })}
                 className={`py-2 px-3 rounded-lg text-xs font-bold font-mono border transition-all ${
                   draft.bankName === b.bank
-                    ? "bg-[#0f172a] text-white border-[#0f172a]"
-                    : "bg-[#f8f8f6] hover:bg-[#e2e2dc] text-[#475569] border-[#cbd5e1]"
+                    ? "bg-[#0B2545] text-white border-[#0B2545]"
+                    : "bg-[#F6FAFD] hover:bg-[#DCE7F2] text-[#415A77] border-[#CBDCEB]"
                 }`}
               >
                 Bank {b.bank}
@@ -177,7 +177,7 @@ export default function Step6Payment() {
           </div>
 
           {/* Kartu Rekening */}
-          <div className="p-4 rounded-xl bg-[#0f172a] text-white space-y-2 font-mono">
+          <div className="p-4 rounded-xl bg-[#0B2545] text-white space-y-2 font-mono">
             <span className="text-[10px] text-slate-400 uppercase tracking-wider block">
               REKENING RESMI LAUNDRYHUB BANDAR LAMPUNG:
             </span>
@@ -200,23 +200,23 @@ export default function Step6Payment() {
 
           {/* Upload Bukti Transfer */}
           <div className="space-y-2 pt-2">
-            <label className="text-xs font-semibold text-[#0f172a] block">
+            <label className="text-xs font-semibold text-[#0B2545] block">
               Lampirkan Bukti Transfer (Opsional saat ini / bisa menyusul):
             </label>
-            <div className="border-2 border-dashed border-[#cbd5e1] hover:border-[#0f172a] rounded-xl p-4 text-center cursor-pointer relative bg-[#fbfbfa]">
+            <div className="border-2 border-dashed border-[#CBDCEB] hover:border-[#0B2545] rounded-xl p-4 text-center cursor-pointer relative bg-[#F4F8FB]">
               <input
                 type="file"
                 accept="image/*,.pdf"
                 onChange={handleFileUpload}
                 className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
               />
-              <Upload className="w-6 h-6 text-[#64748b] mx-auto mb-1.5" />
+              <Upload className="w-6 h-6 text-[#5B7591] mx-auto mb-1.5" />
               {draft.paymentProofName ? (
                 <p className="text-xs font-bold text-emerald-700">✓ File Terlampir: {draft.paymentProofName}</p>
               ) : (
                 <>
-                  <p className="text-xs font-semibold text-[#0f172a]">Klik untuk unggah tangkapan layar bukti transfer</p>
-                  <span className="text-[10px] text-[#64748b]">Format JPG, PNG, atau PDF (Maks. 5 MB)</span>
+                  <p className="text-xs font-semibold text-[#0B2545]">Klik untuk unggah tangkapan layar bukti transfer</p>
+                  <span className="text-[10px] text-[#5B7591]">Format JPG, PNG, atau PDF (Maks. 5 MB)</span>
                 </>
               )}
             </div>
@@ -225,12 +225,12 @@ export default function Step6Payment() {
       )}
 
       {draft.paymentMethod === "qris" && (
-        <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] space-y-4 shadow-xs text-center">
-          <strong className="text-xs font-bold text-[#0f172a] block">
+        <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] space-y-4 shadow-xs text-center">
+          <strong className="text-xs font-bold text-[#0B2545] block">
             Pembayaran Instan QRIS & E-Wallet (GoPay / OVO / ShopeePay / DANA):
           </strong>
-          <div className="p-4 bg-[#f8fafc] border border-[#cbd5e1] rounded-xl max-w-xs mx-auto space-y-3">
-            <div className="w-48 h-48 bg-white border-2 border-[#0f172a] rounded-lg mx-auto flex flex-col items-center justify-center p-2 shadow-xs">
+          <div className="p-4 bg-[#F4F8FB] border border-[#CBDCEB] rounded-xl max-w-xs mx-auto space-y-3">
+            <div className="w-48 h-48 bg-white border-2 border-[#0B2545] rounded-lg mx-auto flex flex-col items-center justify-center p-2 shadow-xs">
               {/* Dynamic QR Code Simulation */}
               <div className="w-full h-full bg-slate-900 rounded flex flex-col items-center justify-center text-white text-center p-3">
                 <QrCode className="w-16 h-16 text-white mb-2" />
@@ -239,11 +239,11 @@ export default function Step6Payment() {
               </div>
             </div>
             <div className="text-xs font-mono">
-              <span className="text-[#64748b] block">Total Pembayaran:</span>
-              <strong className="text-base font-bold text-[#0f172a]">Rp {grandTotal.toLocaleString("id-ID")}</strong>
+              <span className="text-[#5B7591] block">Total Pembayaran:</span>
+              <strong className="text-base font-bold text-[#0B2545]">Rp {grandTotal.toLocaleString("id-ID")}</strong>
             </div>
           </div>
-          <p className="text-xs text-[#64748b] max-w-md mx-auto">
+          <p className="text-xs text-[#5B7591] max-w-md mx-auto">
             Setelah tombol <strong>&ldquo;Pesan Sekarang&rdquo;</strong> ditekan, pesanan Anda akan langsung terdaftar dan dapat dibuka pop-up Midtrans Snap resmi untuk verifikasi pembayaran real-time.
           </p>
         </div>
@@ -267,7 +267,7 @@ export default function Step6Payment() {
           type="button"
           disabled={isSubmitting}
           onClick={() => prevStep()}
-          className="btn-press px-5 py-3 rounded-xl bg-white border border-[#dcdcd6] hover:bg-[#f4f4f0] text-[#0f172a] text-xs font-semibold flex items-center gap-1.5"
+          className="btn-press px-5 py-3 rounded-xl bg-white border border-[#CBDCEB] hover:bg-[#EAF2F8] text-[#0B2545] text-xs font-semibold flex items-center gap-1.5"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali</span>
@@ -276,7 +276,7 @@ export default function Step6Payment() {
           type="button"
           disabled={isSubmitting}
           onClick={handleFinalSubmit}
-          className="btn-press px-8 py-3.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] disabled:bg-[#94a3b8] text-white text-xs font-bold tracking-wide flex items-center gap-2 shadow-md transition-all"
+          className="btn-press px-8 py-3.5 rounded-xl bg-[#0B2545] hover:bg-[#133863] disabled:bg-[#839BB2] text-white text-xs font-bold tracking-wide flex items-center gap-2 shadow-md transition-all"
         >
           {isSubmitting ? (
             <span>Mendaftarkan Pesanan...</span>

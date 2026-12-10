@@ -66,9 +66,9 @@ export default function Step1ServiceSelection() {
     <div className="space-y-6">
       {/* Step Header */}
       <div>
-        <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">Langkah 1 dari 6</span>
-        <h3 className="text-xl font-bold text-[#0f172a] mt-0.5">Pilih Jenis Layanan & Kecepatan</h3>
-        <p className="text-xs text-[#64748b] mt-1">
+        <span className="font-mono text-xs uppercase tracking-wider text-[#5B7591]">Langkah 1 dari 6</span>
+        <h3 className="text-xl font-bold text-[#0B2545] mt-0.5">Pilih Jenis Layanan & Kecepatan</h3>
+        <p className="text-xs text-[#5B7591] mt-1">
           Pilih paket pengerjaan dan durasi pengerjaan yang sesuai dengan kebutuhan Anda.
         </p>
       </div>
@@ -81,7 +81,7 @@ export default function Step1ServiceSelection() {
 
       {/* 1. Pilih Kategori Layanan */}
       <div className="space-y-3">
-        <label className="text-xs font-semibold text-[#0f172a] block">1. Jenis Pengerjaan:</label>
+        <label className="text-xs font-semibold text-[#0B2545] block">1. Jenis Pengerjaan:</label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {SERVICE_OPTIONS.map((opt) => {
             const isSelected = draft.serviceType === opt.id;
@@ -94,27 +94,27 @@ export default function Step1ServiceSelection() {
                 onClick={() => handleSelectType(opt.id)}
                 className={`p-4 rounded-xl border text-left transition-all relative flex flex-col justify-between ${
                   isSelected
-                    ? "border-[#0f172a] bg-[#f8fafc] ring-2 ring-[#0f172a]/10 shadow-xs"
-                    : "border-[#e2e2dc] hover:border-[#cbd5e1] bg-white"
+                    ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/15 shadow-xs"
+                    : "border-[#DCE7F2] hover:border-[#CBDCEB] bg-white"
                 }`}
               >
                 {opt.badge && (
-                  <span className="absolute top-3 right-3 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0f172a] text-white">
+                  <span className="absolute top-3 right-3 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0B2545] text-white">
                     {opt.badge}
                   </span>
                 )}
                 <div>
-                  <div className="w-8 h-8 rounded-lg bg-[#f0f0ec] text-[#0f172a] flex items-center justify-center mb-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#EAF2F8] text-[#0B2545] flex items-center justify-center mb-2.5">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <strong className="text-sm font-bold text-[#0f172a] block">{opt.title}</strong>
-                  <p className="text-[11px] text-[#64748b] mt-1 leading-relaxed">{opt.desc}</p>
+                  <strong className="text-sm font-bold text-[#0B2545] block">{opt.title}</strong>
+                  <p className="text-[11px] text-[#5B7591] mt-1 leading-relaxed">{opt.desc}</p>
                 </div>
-                <div className="mt-4 pt-2 border-t border-[#f0f0ec] flex items-center justify-between">
+                <div className="mt-4 pt-2 border-t border-[#EAF2F8] flex items-center justify-between">
                   <span className="font-mono text-xs font-semibold text-emerald-700">{opt.regulerPrice}</span>
                   <span
                     className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                      isSelected ? "border-[#0f172a] bg-[#0f172a]" : "border-[#cbd5e1]"
+                      isSelected ? "border-[#0284C7] bg-[#0284C7]" : "border-[#CBDCEB]"
                     }`}
                   >
                     {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -127,8 +127,8 @@ export default function Step1ServiceSelection() {
       </div>
 
       {/* 2. Pilihan Kecepatan: Reguler vs Express */}
-      <div className="space-y-3 pt-3 border-t border-[#e6e6e2]">
-        <label className="text-xs font-semibold text-[#0f172a] block">2. Pilihan Kecepatan Pengerjaan:</label>
+      <div className="space-y-3 pt-3 border-t border-[#DCE7F2]">
+        <label className="text-xs font-semibold text-[#0B2545] block">2. Pilihan Kecepatan Pengerjaan:</label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Reguler Option */}
           <button
@@ -136,8 +136,8 @@ export default function Step1ServiceSelection() {
             onClick={() => handleSelectSpeed("reguler")}
             className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3.5 ${
               draft.speed === "reguler"
-                ? "border-[#0f172a] bg-[#f8fafc] ring-2 ring-[#0f172a]/10 shadow-xs"
-                : "border-[#e2e2dc] hover:border-[#cbd5e1] bg-white"
+                ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/15 shadow-xs"
+                : "border-[#DCE7F2] hover:border-[#CBDCEB] bg-white"
             }`}
           >
             <div className="w-9 h-9 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
@@ -145,10 +145,10 @@ export default function Step1ServiceSelection() {
             </div>
             <div className="flex-1">
               <div className="flex items-center justify-between">
-                <strong className="text-sm font-bold text-[#0f172a]">Reguler Standar</strong>
+                <strong className="text-sm font-bold text-[#0B2545]">Reguler Standar</strong>
                 <span className="font-mono text-xs font-bold text-emerald-700">Harga Standar</span>
               </div>
-              <p className="text-[11px] text-[#64748b] mt-1">
+              <p className="text-[11px] text-[#5B7591] mt-1">
                 Estimasi selesai 48 jam (2 hari kerja). Sangat higienis dan ekonomis untuk rutinitas harian.
               </p>
             </div>
@@ -160,8 +160,8 @@ export default function Step1ServiceSelection() {
             onClick={() => handleSelectSpeed("express")}
             className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3.5 ${
               draft.speed === "express"
-                ? "border-[#0f172a] bg-[#f8fafc] ring-2 ring-[#0f172a]/10 shadow-xs"
-                : "border-[#e2e2dc] hover:border-[#cbd5e1] bg-white"
+                ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/15 shadow-xs"
+                : "border-[#DCE7F2] hover:border-[#CBDCEB] bg-white"
             }`}
           >
             <div className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
@@ -169,10 +169,10 @@ export default function Step1ServiceSelection() {
             </div>
             <div className="flex-1">
               <div className="flex items-center justify-between">
-                <strong className="text-sm font-bold text-[#0f172a]">Express Kilat</strong>
+                <strong className="text-sm font-bold text-[#0B2545]">Express Kilat</strong>
                 <span className="font-mono text-xs font-bold text-amber-700">6 - 24 Jam</span>
               </div>
-              <p className="text-[11px] text-[#64748b] mt-1">
+              <p className="text-[11px] text-[#5B7591] mt-1">
                 Prioritas antrean mesin utama. Pakaian selesai hari yang sama (6 jam) atau maksimal 24 jam.
               </p>
             </div>
@@ -181,16 +181,16 @@ export default function Step1ServiceSelection() {
       </div>
 
       {/* Summary Box & Price Snapshot */}
-      <div className="p-4 rounded-xl bg-[#f8f8f6] border border-[#e2e2dc] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+      <div className="p-4 rounded-xl bg-[#F6FAFD] border border-[#DCE7F2] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
           <span className="text-[#334155]">
-            Layanan Aktif: <strong className="text-[#0f172a]">{selectedService?.name || "Layanan Laundry"}</strong>
+            Layanan Aktif: <strong className="text-[#0B2545]">{selectedService?.name || "Layanan Laundry"}</strong>
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[#64748b]">Estimasi: {estCompletionText}</span>
-          <span className="font-bold text-[#0f172a] text-sm">
+          <span className="text-[#5B7591]">Estimasi: {estCompletionText}</span>
+          <span className="font-bold text-[#0B2545] text-sm">
             Rp {basePrice.toLocaleString("id-ID")}/{selectedService?.unit || "kg"}
           </span>
         </div>
@@ -201,7 +201,7 @@ export default function Step1ServiceSelection() {
         <button
           type="button"
           onClick={() => nextStep()}
-          className="btn-press w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold tracking-wide flex items-center justify-center gap-2 shadow-xs transition-all"
+          className="btn-press w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold tracking-wide flex items-center justify-center gap-2 shadow-xs transition-all"
         >
           <span>Lanjut ke Detail Pesanan</span>
           <ArrowRight className="w-4 h-4" />

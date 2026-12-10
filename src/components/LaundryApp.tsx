@@ -173,14 +173,14 @@ const STATUS_LABELS: Record<string, string> = {
 function getServiceImage(name: string, categoryName?: string): string {
   const n = name.toLowerCase();
   const c = (categoryName || "").toLowerCase();
-  if (n.includes("sepatu") || n.includes("sneakers")) return "/images/services/sneakers.svg";
-  if (n.includes("bed cover") || n.includes("selimut")) return "/images/services/bedcover.svg";
-  if (n.includes("setrika saja")) return "/images/services/setrika.svg";
-  if (n.includes("express") || c.includes("express")) return "/images/services/express.svg";
+  if (n.includes("sepatu") || n.includes("sneakers")) return "/images/services/sneakers.jpg";
+  if (n.includes("bed cover") || n.includes("selimut")) return "/images/services/bedcover.jpg";
+  if (n.includes("setrika saja")) return "/images/services/setrika.jpg";
+  if (n.includes("express") || c.includes("express")) return "/images/services/express.jpg";
   if (n.includes("jas") || n.includes("blazer") || n.includes("kemeja") || n.includes("dry clean") || c.includes("dry")) {
-    return "/images/services/jas-kemeja.svg";
+    return "/images/services/jas-kemeja.jpg";
   }
-  return "/images/services/kiloan.svg";
+  return "/images/services/kiloan.jpg";
 }
 
 function RepeatOrderButton({ order, onTrigger }: { order: OrderDetail; onTrigger: () => void }) {
@@ -192,7 +192,7 @@ function RepeatOrderButton({ order, onTrigger }: { order: OrderDetail; onTrigger
         loadRepeatOrder(order);
         onTrigger();
       }}
-      className="btn-press px-5 py-2.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm shrink-0"
+      className="btn-press px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#133863] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm shrink-0"
     >
       <RotateCcw className="w-4 h-4" />
       <span>Pesan Lagi (Gunakan Data Ini)</span>
@@ -893,7 +893,7 @@ export default function LaundryApp() {
             );
           } else {
             const confirmOpen = confirm(
-              `✓ Status pesanan #${data.data?.order_no || orderId} berhasil diubah ke: "${label}"!\n\nℹ️ Notifikasi tersimpan (Mode Simulasi karena FONNTE_TOKEN belum dipasang).\n\nApakah Anda ingin membuka chat WhatsApp (+${phone}) secara manual sekarang?`
+              `✓ Status pesanan #${data.data?.order_no || orderId} berhasil diubah ke: "${label}"!\n\nInfo: Notifikasi tersimpan (Mode Simulasi karena FONNTE_TOKEN belum dipasang).\n\nApakah Anda ingin membuka chat WhatsApp (+${phone}) secara manual sekarang?`
             );
             if (confirmOpen && waNotif?.wa_link) {
               window.open(waNotif.wa_link, "_blank");
@@ -979,15 +979,15 @@ export default function LaundryApp() {
         fetchTrackedOrder(orderNo);
       }}
     >
-      <div className="min-h-screen bg-[#fbfbfa] text-[#141619] font-sans selection:bg-[#0f172a] selection:text-white" suppressHydrationWarning>
+      <div className="min-h-screen bg-[#F4F8FB] text-[#0B2545] font-sans selection:bg-[#0284C7] selection:text-white" suppressHydrationWarning>
       {/* ============================================================== */}
       {/* TOP HEADER BAR (ROLE-AWARE NAVIGATION)                         */}
       {/* ============================================================== */}
-      <header className="sticky top-0 z-40 bg-[#fbfbfa]/90 backdrop-blur-md border-b border-[#e6e6e2]" suppressHydrationWarning>
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#DCE7F2]" suppressHydrationWarning>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4" suppressHydrationWarning>
           {/* Brand */}
           <div
-            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0"
+            className="flex items-center gap-2.5 cursor-pointer shrink-0"
             onClick={() => {
               setMobileMenuOpen(false);
               if (isAdmin) setView("admin");
@@ -996,21 +996,21 @@ export default function LaundryApp() {
               else setView("landing");
             }}
           >
-            <span className="w-8 h-8 rounded-lg bg-[#0f172a] text-white font-mono font-bold text-xs flex items-center justify-center">
+            <span className="w-8 h-8 rounded-xl bg-[#0284C7] text-white font-bold text-xs flex items-center justify-center shadow-xs">
               LH
             </span>
             <div className="flex flex-col">
-              <span className="font-bold text-sm sm:text-base tracking-tight text-[#0f172a] leading-none">
+              <span className="font-bold text-sm sm:text-base tracking-tight text-[#0B2545] leading-none">
                 LaundryHub
               </span>
-              <span className="font-mono text-[9px] sm:text-[10px] text-[#64748b] leading-tight">
+              <span className="text-[10px] text-[#5B7591] leading-tight mt-0.5">
                 {isAdmin ? "Admin Console" : isKasir ? "Terminal Kasir" : isKurir ? "Armada Kurir" : "Bandar Lampung"}
               </span>
             </div>
           </div>
 
           {/* DYNAMIC ROLE-BASED NAVIGATION (DESKTOP) */}
-          <nav className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#f0f0ec] border border-[#e2e2dc] text-xs font-medium">
+          <nav className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#EAF2F8] border border-[#DCE7F2] text-xs font-medium">
             {/* 1. PELANGGAN / GUEST MENU */}
             {isGuestOrCustomer && (
               <>
@@ -1018,8 +1018,8 @@ export default function LaundryApp() {
                   onClick={() => setView("landing")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "landing"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Katalog Layanan
@@ -1028,8 +1028,8 @@ export default function LaundryApp() {
                   onClick={() => setView("order")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "order"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Pesan Laundry
@@ -1038,8 +1038,8 @@ export default function LaundryApp() {
                   onClick={() => setView("tracking")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "tracking"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   {user ? "Pesanan Saya & Lacak" : "Lacak Status Nota"}
@@ -1054,8 +1054,8 @@ export default function LaundryApp() {
                   onClick={() => setView("kasir")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "kasir"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Kasir POS & Walk-in
@@ -1064,8 +1064,8 @@ export default function LaundryApp() {
                   onClick={() => setView("tracking")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "tracking"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Cek Manifest Nota
@@ -1074,8 +1074,8 @@ export default function LaundryApp() {
                   onClick={() => setView("landing")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "landing"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Katalog Tarif
@@ -1090,8 +1090,8 @@ export default function LaundryApp() {
                   onClick={() => setView("kurir")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "kurir"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Tugas Antar-Jemput
@@ -1100,8 +1100,8 @@ export default function LaundryApp() {
                   onClick={() => setView("tracking")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "tracking"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Lacak Status Nota
@@ -1116,8 +1116,8 @@ export default function LaundryApp() {
                   onClick={() => setView("admin")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "admin"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Dashboard & Laporan
@@ -1126,8 +1126,8 @@ export default function LaundryApp() {
                   onClick={() => setView("kasir")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "kasir"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Kasir POS
@@ -1136,8 +1136,8 @@ export default function LaundryApp() {
                   onClick={() => setView("kurir")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "kurir"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Armada Kurir
@@ -1146,8 +1146,8 @@ export default function LaundryApp() {
                   onClick={() => setView("tracking")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "tracking"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Manifest
@@ -1156,8 +1156,8 @@ export default function LaundryApp() {
                   onClick={() => setView("landing")}
                   className={`px-3 py-1.5 rounded-md transition-all ${
                     view === "landing"
-                      ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                      : "text-[#64748b] hover:text-[#0f172a]"
+                      ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                      : "text-[#5B7591] hover:text-[#0B2545]"
                   }`}
                 >
                   Katalog
@@ -1171,7 +1171,7 @@ export default function LaundryApp() {
             {user ? (
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <div className="hidden sm:flex flex-col text-right">
-                  <span className="text-xs font-semibold text-[#0f172a] leading-none">{user.name}</span>
+                  <span className="text-xs font-semibold text-[#0B2545] leading-none">{user.name}</span>
                   <span className="font-mono text-[10px] text-emerald-700 uppercase tracking-wider font-bold">
                     PERAN: {user.role}
                   </span>
@@ -1183,7 +1183,7 @@ export default function LaundryApp() {
                   type="button"
                   onClick={() => setShowChangePasswordModal(true)}
                   title="Ganti Password"
-                  className="px-2 sm:px-2.5 py-2 rounded-lg bg-white border border-[#e2e2dc] hover:bg-[#f4f4f0] text-[#475569] hover:text-[#0f172a] transition-all text-xs flex items-center gap-1.5"
+                  className="px-2 sm:px-2.5 py-2 rounded-lg bg-white border border-[#DCE7F2] hover:bg-[#EAF2F8] text-[#415A77] hover:text-[#0B2545] transition-all text-xs flex items-center gap-1.5"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span className="hidden lg:inline font-medium">Ganti Password</span>
@@ -1218,7 +1218,7 @@ export default function LaundryApp() {
                     setMobileMenuOpen(false);
                   }}
                   title="Logout"
-                  className="p-2 rounded-lg bg-white border border-[#e2e2dc] hover:bg-[#f4f4f0] text-[#64748b] hover:text-rose-600 transition-all text-xs"
+                  className="p-2 rounded-lg bg-white border border-[#DCE7F2] hover:bg-[#EAF2F8] text-[#5B7591] hover:text-rose-600 transition-all text-xs"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -1226,7 +1226,7 @@ export default function LaundryApp() {
             ) : (
               <button
                 onClick={() => setShowAuthModal(true)}
-                className="btn-press px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs"
+                className="btn-press px-3 sm:px-4 py-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs"
               >
                 <User className="w-3.5 h-3.5" />
                 <span>Masuk</span>
@@ -1237,7 +1237,7 @@ export default function LaundryApp() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-white border border-[#e2e2dc] text-[#0f172a] hover:bg-[#f4f4f0] transition-colors"
+              className="md:hidden p-2 rounded-lg bg-white border border-[#DCE7F2] text-[#0B2545] hover:bg-[#EAF2F8] transition-colors"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -1247,13 +1247,13 @@ export default function LaundryApp() {
 
         {/* MOBILE SLIDE-DOWN DRAWER */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#fbfbfa] border-t border-[#e2e2dc] px-4 py-3 space-y-1 shadow-lg animate-in slide-in-from-top duration-200">
+          <div className="md:hidden bg-[#F4F8FB] border-t border-[#DCE7F2] px-4 py-3 space-y-1 shadow-lg animate-in slide-in-from-top duration-200">
             {isGuestOrCustomer && (
               <>
                 <button
                   onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "landing" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "landing" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Sparkles className="w-4 h-4" />
@@ -1262,7 +1262,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("order"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "order" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "order" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Scale className="w-4 h-4" />
@@ -1271,7 +1271,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "tracking" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Search className="w-4 h-4" />
@@ -1285,7 +1285,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "kasir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "kasir" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Scale className="w-4 h-4" />
@@ -1294,7 +1294,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "tracking" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <FileText className="w-4 h-4" />
@@ -1303,7 +1303,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "landing" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "landing" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Sparkles className="w-4 h-4" />
@@ -1317,7 +1317,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "kurir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "kurir" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Truck className="w-4 h-4" />
@@ -1326,7 +1326,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "tracking" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Search className="w-4 h-4" />
@@ -1340,7 +1340,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("admin"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "admin" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "admin" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Sliders className="w-4 h-4" />
@@ -1349,7 +1349,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "kasir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "kasir" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Scale className="w-4 h-4" />
@@ -1358,7 +1358,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "kurir" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "kurir" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Truck className="w-4 h-4" />
@@ -1367,7 +1367,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "tracking" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "tracking" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <FileText className="w-4 h-4" />
@@ -1376,7 +1376,7 @@ export default function LaundryApp() {
                 <button
                   onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
-                    view === "landing" ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0f0ec]"
+                    view === "landing" ? "bg-[#0B2545] text-white font-semibold" : "text-[#415A77] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   <Sparkles className="w-4 h-4" />
@@ -1386,14 +1386,14 @@ export default function LaundryApp() {
             )}
 
             {user && (
-              <div className="pt-2 mt-2 border-t border-[#e6e6e2]">
+              <div className="pt-2 mt-2 border-t border-[#DCE7F2]">
                 <button
                   type="button"
                   onClick={() => {
                     setShowChangePasswordModal(true);
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium text-[#0f172a] hover:bg-[#f0f0ec] transition-all"
+                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium text-[#0B2545] hover:bg-[#EAF2F8] transition-all"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>Ganti Password Akun</span>
@@ -1408,20 +1408,20 @@ export default function LaundryApp() {
       {/* QUICK ROLE DEMO BAR — Hanya tampil di development              */}
       {/* ============================================================== */}
       {process.env.NODE_ENV === "development" && (
-      <aside aria-label="Demo role selector" className="bg-[#f0f0ec] border-b border-[#e2e2dc] px-4 py-1.5 text-xs font-mono text-[#475569]">
+      <aside aria-label="Demo role selector" className="bg-[#EAF2F8] border-b border-[#DCE7F2] px-4 py-1.5 text-xs font-mono text-[#415A77]">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span className="font-semibold text-[#0f172a]">Simulasi Peran Pengguna (RBAC):</span>
-            <span className="text-[11px] text-[#64748b]">Menu di atas akan menyesuaikan otomatis sesuai hak akses.</span>
+            <span className="font-semibold text-[#0B2545]">Simulasi Peran Pengguna (RBAC):</span>
+            <span className="text-[11px] text-[#5B7591]">Menu di atas akan menyesuaikan otomatis sesuai hak akses.</span>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => handleQuickLogin("081234567893", "Pelanggan Dewi (Way Halim)")}
               className={`px-2 py-0.5 rounded border text-[11px] font-semibold transition-all ${
                 user?.role === "customer"
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white hover:bg-[#e2e2dc] border-[#cbd5e1] text-[#0f172a]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white hover:bg-[#DCE7F2] border-[#CBDCEB] text-[#0B2545]"
               }`}
             >
               1. Pelanggan
@@ -1430,8 +1430,8 @@ export default function LaundryApp() {
               onClick={() => handleQuickLogin("081234567891", "Kasir Kedaton")}
               className={`px-2 py-0.5 rounded border text-[11px] font-semibold transition-all ${
                 user?.role === "kasir"
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white hover:bg-[#e2e2dc] border-[#cbd5e1] text-[#0f172a]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white hover:bg-[#DCE7F2] border-[#CBDCEB] text-[#0B2545]"
               }`}
             >
               2. Kasir (Kedaton)
@@ -1440,8 +1440,8 @@ export default function LaundryApp() {
               onClick={() => handleQuickLogin("081234567892", "Kurir BE 4129 YD")}
               className={`px-2 py-0.5 rounded border text-[11px] font-semibold transition-all ${
                 user?.role === "kurir"
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white hover:bg-[#e2e2dc] border-[#cbd5e1] text-[#0f172a]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white hover:bg-[#DCE7F2] border-[#CBDCEB] text-[#0B2545]"
               }`}
             >
               3. Kurir (Plat BE)
@@ -1450,8 +1450,8 @@ export default function LaundryApp() {
               onClick={() => handleQuickLogin("081234567890", "Super Admin")}
               className={`px-2 py-0.5 rounded border text-[11px] font-semibold transition-all ${
                 user?.role === "admin"
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white hover:bg-[#e2e2dc] border-[#cbd5e1] text-[#0f172a]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white hover:bg-[#DCE7F2] border-[#CBDCEB] text-[#0B2545]"
               }`}
             >
               4. Super Admin
@@ -1467,13 +1467,13 @@ export default function LaundryApp() {
       {view === "admin" && !isAdmin && (
         <div className="max-w-md mx-auto my-12 p-6 rounded-xl bg-white border border-rose-200 text-center space-y-3">
           <Shield className="w-8 h-8 text-rose-600 mx-auto" />
-          <h3 className="font-semibold text-base text-[#0f172a]">Akses Ditolak (Khusus Admin)</h3>
-          <p className="text-xs text-[#64748b]">
+          <h3 className="font-semibold text-base text-[#0B2545]">Akses Ditolak (Khusus Admin)</h3>
+          <p className="text-xs text-[#5B7591]">
             Anda saat ini login sebagai <strong>{user?.name || "Tamu"} ({user?.role || "guest"})</strong>. Halaman ini memerlukan hak akses Super Admin.
           </p>
           <button
             onClick={() => { setShowAuthModal(true); setView("landing"); }}
-            className="btn-press px-4 py-2 rounded-lg bg-[#0f172a] text-white text-xs font-semibold"
+            className="btn-press px-4 py-2 rounded-lg bg-[#0B2545] text-white text-xs font-semibold"
           >
             Masuk dengan Akun Admin &rarr;
           </button>
@@ -1483,13 +1483,13 @@ export default function LaundryApp() {
       {view === "kasir" && !isKasir && !isAdmin && (
         <div className="max-w-md mx-auto my-12 p-6 rounded-xl bg-white border border-amber-200 text-center space-y-3">
           <Scale className="w-8 h-8 text-amber-600 mx-auto" />
-          <h3 className="font-semibold text-base text-[#0f172a]">Akses Terbatas (Terminal Kasir)</h3>
-          <p className="text-xs text-[#64748b]">
+          <h3 className="font-semibold text-base text-[#0B2545]">Akses Terbatas (Terminal Kasir)</h3>
+          <p className="text-xs text-[#5B7591]">
             Halaman ini khusus untuk kasir outlet Kedaton/Way Halim untuk penimbangan dan walk-in POS.
           </p>
           <button
             onClick={() => { setShowAuthModal(true); setView("landing"); }}
-            className="btn-press px-4 py-2 rounded-lg bg-[#0f172a] text-white text-xs font-semibold"
+            className="btn-press px-4 py-2 rounded-lg bg-[#0B2545] text-white text-xs font-semibold"
           >
             Masuk dengan Akun Kasir &rarr;
           </button>
@@ -1504,213 +1504,243 @@ export default function LaundryApp() {
         {view === "landing" && (
           <div className="space-y-16">
             {/* Hero Section */}
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-[#e6e6e2] pb-14">
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center border-b border-[#DCE7F2] pb-14">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#f0f0ec] border border-[#e2e2dc] text-[11px] font-mono text-[#475569]">
-                  <span>BANDAR LAMPUNG</span>
-                  <span className="text-[#94a3b8]">•</span>
-                  <span>1 MESIN 1 PELANGGAN</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#BAE6FD] text-xs font-medium text-[#0369A1]">
+                  <span>Bandar Lampung · 1 Mesin 1 Pelanggan</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#0f172a] leading-[1.15]">
-                  Pencucian higienis satu mesin untuk satu pelanggan di Bandar Lampung.
+                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#0B2545] leading-[1.12]">
+                  Cucian bersih higienis, satu mesin khusus pakaian Anda.
                 </h1>
 
-                <p className="text-base text-[#475569] leading-relaxed max-w-xl">
-                  Layanan laundry kiloan dan satuan berstandar hotel untuk Kedaton, Way Halim, Rajabasa, Sukarame, Tanjung Karang, dan sekitarnya. Pakaian dijemput dari pintu rumah atau kos Anda, ditimbang dengan timbangan digital terkalibrasi, disetrika uap boiler bertekanan tinggi, dan dikemas rapi bersegel.
+                <p className="text-base text-[#415A77] leading-relaxed max-w-xl">
+                  Antar-jemput terjadwal untuk area Kedaton, Way Halim, dan Rajabasa. Ditimbang digital transparan, disetrika uap boiler, dan dikemas rapi bersegel.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     onClick={() => setView("order")}
-                    className="btn-press w-full sm:w-auto justify-center px-5 py-3 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold tracking-wide flex items-center gap-2 shadow-xs"
+                    className="btn-press w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold flex items-center gap-2 shadow-sm whitespace-nowrap"
                   >
-                    <span>Buat Pesanan Jemput di Lampung</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span>Pesan Jemput Sekarang</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setView("tracking")}
-                    className="btn-press w-full sm:w-auto justify-center px-4 py-3 rounded-lg bg-white border border-[#dcdcd6] hover:bg-[#f4f4f0] text-[#0f172a] text-xs font-medium"
+                    className="btn-press w-full sm:w-auto justify-center px-5 py-3.5 rounded-xl bg-white border border-[#CBDCEB] hover:bg-[#EAF2F8] text-[#0B2545] text-sm font-semibold whitespace-nowrap"
                   >
                     Lacak Status Cucian
                   </button>
                 </div>
 
                 {/* Proof specs */}
-                <div className="grid grid-cols-3 gap-2 sm:gap-6 pt-6 border-t border-[#e6e6e2] text-center sm:text-left">
+                <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-[#DCE7F2] text-left">
                   <div>
-                    <span className="font-mono text-[10px] sm:text-xs text-[#94a3b8] uppercase block">Durasi Express</span>
-                    <strong className="text-xs sm:text-base font-semibold text-[#0f172a] mt-0.5 block">6 Jam Siap</strong>
+                    <span className="text-[11px] font-medium text-[#5B7591] block">Layanan Express</span>
+                    <strong className="text-sm sm:text-base font-bold text-[#0B2545] mt-0.5 block">6 Jam Selesai</strong>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] sm:text-xs text-[#94a3b8] uppercase block">Metode Cuci</span>
-                    <strong className="text-xs sm:text-base font-semibold text-[#0f172a] mt-0.5 block">1 Mesin 1 Klien</strong>
+                    <span className="text-[11px] font-medium text-[#5B7591] block">Standar Higienis</span>
+                    <strong className="text-sm sm:text-base font-bold text-[#0B2545] mt-0.5 block">Anti Campur</strong>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] sm:text-xs text-[#94a3b8] uppercase block">Standar Setrika</span>
-                    <strong className="text-xs sm:text-base font-semibold text-[#0f172a] mt-0.5 block">Uap Boiler 3 Bar</strong>
+                    <span className="text-[11px] font-medium text-[#5B7591] block">Setrika Uap</span>
+                    <strong className="text-sm sm:text-base font-bold text-[#0B2545] mt-0.5 block">Boiler 3 Bar</strong>
                   </div>
                 </div>
               </div>
 
-              {/* Timbangan Digital Simulator */}
-              <div className="lg:col-span-5 bg-white border border-[#dcdcd6] rounded-xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#e6e6e2] pb-3">
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#0f172a]">
-                    <Scale className="w-4 h-4 text-[#475569]" />
-                    <span>TIMBANGAN ESTIMASI BIAYA</span>
-                  </div>
-                  <span className="font-mono text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    DATABASE SYNCED
-                  </span>
-                </div>
-
-                {/* Digital Readout */}
-                <div className="p-4 rounded-lg bg-[#0f172a] text-white font-mono flex items-baseline justify-between">
-                  <div>
-                    <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider block">BERAT ESTIMASI</span>
-                    <span className="text-3xl font-bold tracking-tight text-emerald-400">
-                      {scaleWeight.toFixed(1)} <span className="text-sm font-normal text-white">kg</span>
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider block">ESTIMASI TOTAL</span>
-                    <span className="text-xl font-bold text-white">
-                      Rp {scaleFinal.toLocaleString("id-ID")}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Slider Kontrol Berat */}
-                <div className="space-y-2">
-                  <div className="flex justify-between text-xs text-[#64748b]">
-                    <span>Atur Berat Cucian:</span>
-                    <span className="font-mono font-semibold text-[#0f172a]">{scaleWeight} kg</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="1"
-                    max="15"
-                    step="0.1"
-                    value={scaleWeight}
-                    onChange={(e) => setScaleWeight(parseFloat(e.target.value))}
-                    className="w-full accent-[#0f172a] h-1.5 bg-[#e2e2dc] rounded-lg cursor-pointer"
+              {/* Hero Visual + Estimasi Biaya */}
+              <div className="lg:col-span-5 bg-white border border-[#DCE7F2] rounded-2xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(11,37,69,0.08)]">
+                <div className="h-44 w-full bg-[#EAF2F8] overflow-hidden border-b border-[#DCE7F2]">
+                  <img
+                    src="/images/services/express.jpg"
+                    alt="Pakaian bersih terlipat rapi di keranjang LaundryHub"
+                    className="w-full h-full object-cover"
                   />
-                  <div className="flex justify-between text-[10px] font-mono text-[#94a3b8]">
-                    <span>1.0 kg</span>
-                    <span>7.5 kg</span>
-                    <span>15.0 kg</span>
-                  </div>
                 </div>
 
-                {/* Pilihan Layanan */}
-                <div className="space-y-1.5 pt-2">
-                  <label className="text-xs font-medium text-[#475569] block">Pilihan Layanan:</label>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    {services.slice(0, 4).map((s) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => setScaleServiceId(s.id)}
-                        className={`p-2.5 rounded-lg border text-left transition-all ${
-                          scaleServiceId === s.id
-                            ? "border-[#0f172a] bg-[#f8fafc] font-semibold text-[#0f172a]"
-                            : "border-[#e2e2dc] hover:border-[#cbd5e1] text-[#475569]"
-                        }`}
-                      >
-                        <span className="block font-medium truncate">{s.name}</span>
-                        <span className="font-mono text-[11px] text-[#64748b]">
-                          Rp {s.price.toLocaleString("id-ID")} /{s.unit}
-                        </span>
-                      </button>
-                    ))}
+                <div className="p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#0B2545]">
+                      <Scale className="w-4 h-4 text-[#0284C7]" />
+                      <span>Kalkulator Estimasi Cucian</span>
+                    </div>
+                    <span className="text-[11px] font-semibold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">
+                      Tarif Resmi
+                    </span>
                   </div>
-                </div>
 
-                {/* Subtotal Itemized */}
-                <div className="p-3 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] space-y-1.5 text-xs font-mono">
-                  <div className="flex justify-between text-[#64748b]">
-                    <span>Biaya Layanan ({scaleWeight} kg):</span>
-                    <span>Rp {scaleSubtotal.toLocaleString("id-ID")}</span>
+                  {/* Clean Readout */}
+                  <div className="p-4 rounded-xl bg-[#EAF2F8] border border-[#CBDCEB] flex items-baseline justify-between">
+                    <div>
+                      <span className="text-[11px] font-medium text-[#415A77] block">Perkiraan Berat</span>
+                      <span className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-[#0284C7]">
+                        {scaleWeight.toFixed(1)} <span className="text-sm font-semibold text-[#0B2545]">kg</span>
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[11px] font-medium text-[#415A77] block">Estimasi Total</span>
+                      <span className="text-xl font-bold font-mono text-[#0B2545]">
+                        Rp {scaleFinal.toLocaleString("id-ID")}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex justify-between text-emerald-700">
-                    <span>Diskon Promo (-15%):</span>
-                    <span>-Rp {scaleDiscount.toLocaleString("id-ID")}</span>
-                  </div>
-                  <div className="flex justify-between text-[#64748b]">
-                    <span>Antar-Jemput (Radius Kedaton):</span>
-                    <span className="text-emerald-700 font-semibold">GRATIS</span>
-                  </div>
-                </div>
 
-                <button
-                  onClick={() => {
-                    setOrderServiceId(scaleServiceId);
-                    setOrderQty(scaleWeight);
-                    setView("order");
-                  }}
-                  className="btn-press w-full py-2.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold text-center block transition-all"
-                >
-                  Pesan dengan Estimasi Ini &rarr;
-                </button>
+                  {/* Slider Kontrol Berat */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-xs text-[#415A77]">
+                      <span>Geser berat cucian</span>
+                      <span className="font-mono font-bold text-[#0B2545]">{scaleWeight} kg</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="1"
+                      max="15"
+                      step="0.1"
+                      value={scaleWeight}
+                      onChange={(e) => setScaleWeight(parseFloat(e.target.value))}
+                      className="w-full accent-[#0284C7] h-2 bg-[#DCE7F2] rounded-lg cursor-pointer"
+                    />
+                    <div className="flex justify-between text-[10px] font-mono text-[#6B829D]">
+                      <span>1.0 kg</span>
+                      <span>7.5 kg</span>
+                      <span>15.0 kg</span>
+                    </div>
+                  </div>
+
+                  {/* Pilihan Layanan */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-[#0B2545] block">Pilih paket:</label>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      {services.slice(0, 4).map((s) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setScaleServiceId(s.id)}
+                          className={`p-2.5 rounded-xl border text-left transition-all ${
+                            scaleServiceId === s.id
+                              ? "border-[#0284C7] bg-[#E0F2FE]/60 font-semibold text-[#0B2545]"
+                              : "border-[#DCE7F2] hover:border-[#BAE6FD] text-[#415A77] bg-white"
+                          }`}
+                        >
+                          <span className="block font-semibold truncate">{s.name}</span>
+                          <span className="font-mono text-[11px] text-[#0284C7]">
+                            Rp {s.price.toLocaleString("id-ID")}/{s.unit}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Subtotal Itemized */}
+                  <div className="p-3 rounded-xl bg-[#F6FAFD] border border-[#DCE7F2] space-y-1.5 text-xs font-mono">
+                    <div className="flex justify-between text-[#415A77]">
+                      <span>Layanan ({scaleWeight} kg)</span>
+                      <span>Rp {scaleSubtotal.toLocaleString("id-ID")}</span>
+                    </div>
+                    <div className="flex justify-between text-teal-700">
+                      <span>Potongan Promo (15%)</span>
+                      <span>-Rp {scaleDiscount.toLocaleString("id-ID")}</span>
+                    </div>
+                    <div className="flex justify-between text-[#415A77]">
+                      <span>Antar-Jemput Kedaton</span>
+                      <span className="text-teal-700 font-bold">GRATIS</span>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      setOrderServiceId(scaleServiceId);
+                      setOrderQty(scaleWeight);
+                      setView("order");
+                    }}
+                    className="btn-press w-full py-3 rounded-xl bg-[#0B2545] hover:bg-[#133863] text-white text-xs font-semibold text-center flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <span>Pesan dengan Estimasi Ini</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </section>
 
             {/* Katalog Tarif Jelas */}
             <section className="space-y-8">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="space-y-1">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">TARIF DAN SPESIFIKASI</span>
-                  <h2 className="text-2xl font-semibold tracking-tight text-[#0f172a]">
-                    Katalog Layanan Workshop Bandar Lampung
-                  </h2>
-                </div>
-                <p className="text-xs text-[#64748b] max-w-md">
-                  Harga final mengacu pada penimbangan aktual saat pakaian masuk ke workshop kami di Kedaton atau Way Halim.
+              <div className="space-y-2 max-w-xl">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2545]">
+                  Katalog Layanan & Tarif Workshop
+                </h2>
+                <p className="text-sm text-[#415A77] leading-relaxed">
+                  Semua harga transparan tanpa biaya tersembunyi. Tagihan final mengikuti hasil timbangan digital di workshop Kedaton atau Way Halim.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {services.map((svc) => (
                   <div
                     key={svc.id}
-                    className="group rounded-xl bg-white border border-[#e2e2dc] overflow-hidden flex flex-col justify-between hover:border-[#94a3b8] hover:shadow-md transition-all"
+                    className="group rounded-2xl bg-white border border-[#DCE7F2] overflow-hidden flex flex-col justify-between hover:border-[#0284C7]/60 hover:shadow-[0_6px_20px_-4px_rgba(2,132,199,0.14)] transition-all"
                   >
                     <div>
-                      <div className="relative h-40 w-full bg-[#f4f4f0] overflow-hidden border-b border-[#e6e6e2]">
+                      <div className="h-44 w-full bg-[#EAF2F8] overflow-hidden border-b border-[#DCE7F2]">
                         <img
                           src={getServiceImage(svc.name, svc.category?.name)}
                           alt={svc.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                        <span className="absolute top-2.5 left-2.5 font-mono text-[10px] font-semibold text-[#0f172a] uppercase tracking-wider bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded shadow-xs border border-[#e2e2dc]">
+                      </div>
+                      <div className="p-4 space-y-2">
+                        <span className="inline-block text-[10px] font-semibold text-[#0369A1] bg-[#E0F2FE] px-2 py-0.5 rounded-md">
                           {svc.category?.name || "Layanan"}
                         </span>
-                      </div>
-                      <div className="p-4 space-y-1.5">
-                        <h3 className="font-semibold text-sm text-[#0f172a]">{svc.name}</h3>
-                        <p className="text-xs text-[#64748b] leading-relaxed">
-                          Estimasi pengerjaan: {svc.est_duration_hours} jam. Standar setrika boiler uap higienis.
+                        <h3 className="font-bold text-sm text-[#0B2545]">{svc.name}</h3>
+                        <p className="text-xs text-[#5B7591] leading-relaxed">
+                          Estimasi {svc.est_duration_hours} jam, dicuci terpisah dan disetrika uap higienis.
                         </p>
                       </div>
                     </div>
-                    <div className="px-4 pb-4 pt-3 border-t border-[#f0f0ec] flex items-baseline justify-between">
+                    <div className="px-4 pb-4 pt-3 border-t border-[#EAF2F8] flex items-center justify-between">
                       <div>
-                        <strong className="text-base font-semibold text-[#0f172a]">Rp {svc.price.toLocaleString("id-ID")}</strong>
-                        <span className="text-xs text-[#64748b]"> /{svc.unit}</span>
+                        <strong className="text-base font-bold font-mono text-[#0B2545]">
+                          Rp {svc.price.toLocaleString("id-ID")}
+                        </strong>
+                        <span className="text-xs text-[#5B7591]"> /{svc.unit}</span>
                       </div>
                       <button
                         onClick={() => {
                           setOrderServiceId(svc.id);
                           setView("order");
                         }}
-                        className="text-xs font-semibold text-[#0f172a] hover:underline"
+                        className="px-3 py-1.5 rounded-lg bg-[#EAF2F8] group-hover:bg-[#0284C7] text-[#0B2545] group-hover:text-white text-xs font-semibold transition-colors"
                       >
-                        Pilih &rarr;
+                        Pilih
                       </button>
                     </div>
                   </div>
                 ))}
+              </div>
+            </section>
+
+            {/* Operational Standards Band (Distinct Editorial Rhythm) */}
+            <section className="py-8 px-6 sm:px-8 rounded-2xl bg-white border border-[#DCE7F2] grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-[#DCE7F2]">
+              <div className="space-y-1.5 pt-2 md:pt-0">
+                <strong className="text-sm font-bold text-[#0B2545] block">Jangkauan Antar-Jemput</strong>
+                <p className="text-xs text-[#415A77] leading-relaxed">
+                  Gratis ongkir untuk transaksi mulai Rp 50.000 di area Kedaton, Way Halim, Rajabasa, Sukarame, dan Tanjung Karang.
+                </p>
+              </div>
+              <div className="space-y-1.5 pt-4 md:pt-0 md:pl-6">
+                <strong className="text-sm font-bold text-[#0B2545] block">Deterjen Ramah Serat</strong>
+                <p className="text-xs text-[#415A77] leading-relaxed">
+                  Formula antibakteri food-grade dengan opsi bebas parfum khusus pakaian bayi atau kulit sensitif.
+                </p>
+              </div>
+              <div className="space-y-1.5 pt-4 md:pt-0 md:pl-6">
+                <strong className="text-sm font-bold text-[#0B2545] block">Pelacakan 8 Tahap Real-Time</strong>
+                <p className="text-xs text-[#415A77] leading-relaxed">
+                  Pantau kapan pakaian dijemput, ditimbang ulang di workshop, dicuci, disetrika, hingga siap diantar.
+                </p>
               </div>
             </section>
           </div>
@@ -1719,15 +1749,12 @@ export default function LaundryApp() {
         {/* VIEW 2: WIZARD PEMESANAN (Step 1 - 7) */}
         {view === "order" && (
           <div className="space-y-6">
-            <div className="text-center max-w-lg mx-auto space-y-1 mb-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">
-                ALUR PEMESANAN RESMI
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a]">
+            <div className="text-center max-w-lg mx-auto space-y-1.5 mb-2">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2545]">
                 Pesan Laundry di Bandar Lampung
               </h2>
-              <p className="text-xs text-[#64748b]">
-                Sistem 1 mesin 1 pelanggan dengan pengerjaan higienis dan timbangan presisi.
+              <p className="text-xs sm:text-sm text-[#415A77]">
+                Ikuti langkah berurutan di bawah ini untuk menjadwalkan penjemputan atau drop-off.
               </p>
             </div>
 
@@ -1747,22 +1774,22 @@ export default function LaundryApp() {
         {view === "tracking" && (
           <div className="max-w-4xl mx-auto space-y-6">
             {/* Search Input Bar (Nomor Nota + Nomor WhatsApp) */}
-            <div className="p-5 rounded-2xl bg-white border border-[#e2e2dc] shadow-xs space-y-3">
+            <div className="p-5 rounded-2xl bg-white border border-[#DCE7F2] shadow-xs space-y-3">
               <div className="space-y-1">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#5B7591]">
                   PELACAKAN MANIFEST STATUS NOTA
                 </span>
-                <h3 className="font-bold text-base text-[#0f172a]">
+                <h3 className="font-bold text-base text-[#0B2545]">
                   Cek Progres Cucian & Timbangan Fisik
                 </h3>
-                <p className="text-xs text-[#64748b]">
+                <p className="text-xs text-[#5B7591]">
                   Pelanggan dapat melacak status hanya dengan Nomor Nota + Nomor WhatsApp untuk verifikasi keamanan.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
                 <div className="sm:col-span-6">
-                  <label className="text-[11px] font-semibold text-[#475569] block mb-1">
+                  <label className="text-[11px] font-semibold text-[#415A77] block mb-1">
                     Nomor Nota Pesanan:
                   </label>
                   <input
@@ -1770,11 +1797,11 @@ export default function LaundryApp() {
                     value={orderSearchInput}
                     onChange={(e) => setOrderSearchInput(e.target.value)}
                     placeholder="Contoh: LDR-20261130-1428"
-                    className="w-full p-2.5 rounded-xl bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs font-bold text-[#0f172a] uppercase"
+                    className="w-full p-2.5 rounded-xl bg-[#F6FAFD] border border-[#CBDCEB] font-mono text-xs font-bold text-[#0B2545] uppercase"
                   />
                 </div>
                 <div className="sm:col-span-4">
-                  <label className="text-[11px] font-semibold text-[#475569] block mb-1">
+                  <label className="text-[11px] font-semibold text-[#415A77] block mb-1">
                     Nomor WhatsApp:
                   </label>
                   <input
@@ -1782,7 +1809,7 @@ export default function LaundryApp() {
                     value={trackPhoneInput}
                     onChange={(e) => setTrackPhoneInput(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="w-full p-2.5 rounded-xl bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs font-medium text-[#0f172a]"
+                    className="w-full p-2.5 rounded-xl bg-[#F6FAFD] border border-[#CBDCEB] font-mono text-xs font-medium text-[#0B2545]"
                   />
                 </div>
                 <div className="sm:col-span-2 flex items-end">
@@ -1796,7 +1823,7 @@ export default function LaundryApp() {
                       setActiveOrderNo(orderSearchInput.trim());
                       fetchTrackedOrder(orderSearchInput.trim(), trackPhoneInput.trim());
                     }}
-                    className="btn-press w-full py-2.5 px-4 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs"
+                    className="btn-press w-full py-2.5 px-4 rounded-xl bg-[#0B2545] hover:bg-[#133863] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs"
                   >
                     <Search className="w-4 h-4" />
                     <span>Lacak</span>
@@ -1812,8 +1839,8 @@ export default function LaundryApp() {
 
               {/* Jika customer login, tampilkan daftar pesanan miliknya */}
               {user?.role === "customer" && myOrdersList.length > 0 && (
-                <div className="pt-2 border-t border-[#e6e6e2]">
-                  <span className="text-[11px] font-semibold text-[#0f172a] block mb-1">Riwayat Pesanan Saya:</span>
+                <div className="pt-2 border-t border-[#DCE7F2]">
+                  <span className="text-[11px] font-semibold text-[#0B2545] block mb-1">Riwayat Pesanan Saya:</span>
                   <div className="flex items-center gap-2 flex-wrap">
                     {myOrdersList.map((myOrd) => (
                       <button
@@ -1825,8 +1852,8 @@ export default function LaundryApp() {
                         }}
                         className={`px-2.5 py-1 rounded text-xs font-mono border transition-all ${
                           activeOrderNo === myOrd.order_no
-                            ? "bg-[#0f172a] text-white border-[#0f172a]"
-                            : "bg-[#f8f8f6] text-[#475569] border-[#cbd5e1] hover:border-[#94a3b8]"
+                            ? "bg-[#0B2545] text-white border-[#0B2545]"
+                            : "bg-[#F6FAFD] text-[#415A77] border-[#CBDCEB] hover:border-[#839BB2]"
                         }`}
                       >
                         #{myOrd.order_no} ({myOrd.status}) — Rp {myOrd.total.toLocaleString("id-ID")}
@@ -1838,7 +1865,7 @@ export default function LaundryApp() {
 
               {/* Jika customer login tapi belum ada pesanan */}
               {user?.role === "customer" && myOrdersList.length === 0 && (
-                <div className="pt-2 border-t border-[#e6e6e2] text-xs text-[#64748b] flex items-center justify-between">
+                <div className="pt-2 border-t border-[#DCE7F2] text-xs text-[#5B7591] flex items-center justify-between">
                   <span>Anda belum memiliki riwayat pesanan laundry.</span>
                   <button
                     onClick={() => setView("order")}
@@ -1852,7 +1879,7 @@ export default function LaundryApp() {
 
             {/* Error or Loading */}
             {isLoadingTrack && (
-              <div className="p-8 text-center font-mono text-xs text-[#64748b] bg-white rounded-xl border border-[#e2e2dc]">
+              <div className="p-8 text-center font-mono text-xs text-[#5B7591] bg-white rounded-xl border border-[#DCE7F2]">
                 Mengambil manifest pesanan #{activeOrderNo} dari server...
               </div>
             )}
@@ -1866,7 +1893,7 @@ export default function LaundryApp() {
 
             {/* Order Manifest Card */}
             {trackedOrder && !isLoadingTrack && (
-              <div className="p-6 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-6">
+              <div className="p-6 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-6">
                 {user?.role === "customer" && trackedOrder.customer.id !== user.id && (
                   <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
@@ -1875,15 +1902,15 @@ export default function LaundryApp() {
                     </span>
                   </div>
                 )}
-                <div className="flex items-center justify-between border-b border-[#f0f0ec] pb-3">
+                <div className="flex items-center justify-between border-b border-[#EAF2F8] pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-[#64748b]">MANIFEST PELACAKAN:</span>
-                    <strong className="font-mono text-base text-[#0f172a]">#{trackedOrder.order_no}</strong>
+                    <span className="font-mono text-xs text-[#5B7591]">MANIFEST PELACAKAN:</span>
+                    <strong className="font-mono text-base text-[#0B2545]">#{trackedOrder.order_no}</strong>
                   </div>
                   <button
                     type="button"
                     onClick={() => fetchTrackedOrder(trackedOrder.order_no)}
-                    className="btn-press px-3 py-1 rounded bg-[#f0f0ec] hover:bg-[#e2e2dc] text-xs font-mono flex items-center gap-1.5 text-[#0f172a]"
+                    className="btn-press px-3 py-1 rounded bg-[#EAF2F8] hover:bg-[#DCE7F2] text-xs font-mono flex items-center gap-1.5 text-[#0B2545]"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Perbarui Lacak</span>
@@ -1891,28 +1918,28 @@ export default function LaundryApp() {
                 </div>
 
                 {/* Top Summary */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] text-xs font-mono">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2] text-xs font-mono">
                   <div>
-                    <span className="text-[#94a3b8] uppercase text-[10px] block">PELANGGAN</span>
-                    <strong className="text-[#0f172a] text-xs block">{trackedOrder.customer.name}</strong>
-                    <span className="text-[10px] text-[#64748b]">{trackedOrder.customer.phone}</span>
+                    <span className="text-[#839BB2] uppercase text-[10px] block">PELANGGAN</span>
+                    <strong className="text-[#0B2545] text-xs block">{trackedOrder.customer.name}</strong>
+                    <span className="text-[10px] text-[#5B7591]">{trackedOrder.customer.phone}</span>
                   </div>
                   <div>
-                    <span className="text-[#94a3b8] uppercase text-[10px] block">WORKSHOP TUJUAN</span>
-                    <strong className="text-[#0f172a] text-xs block">{trackedOrder.outlet.name}</strong>
-                    <span className="text-[10px] text-[#64748b]">Buka s/d 21:00 WIB</span>
+                    <span className="text-[#839BB2] uppercase text-[10px] block">WORKSHOP TUJUAN</span>
+                    <strong className="text-[#0B2545] text-xs block">{trackedOrder.outlet.name}</strong>
+                    <span className="text-[10px] text-[#5B7591]">Buka s/d 21:00 WIB</span>
                   </div>
                   <div>
-                    <span className="text-[#94a3b8] uppercase text-[10px] block">KURIR PENUGASAN</span>
-                    <strong className="text-[#0f172a] text-xs block">
+                    <span className="text-[#839BB2] uppercase text-[10px] block">KURIR PENUGASAN</span>
+                    <strong className="text-[#0B2545] text-xs block">
                       {trackedOrder.deliveries[0]?.courier?.name || "Belum Ditugaskan"}
                     </strong>
-                    <span className="text-[10px] text-[#64748b]">
+                    <span className="text-[10px] text-[#5B7591]">
                       {trackedOrder.deliveries[0]?.courier?.phone || "Armada Bandar Lampung"}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#94a3b8] uppercase text-[10px] block">STATUS PEMBAYARAN</span>
+                    <span className="text-[#839BB2] uppercase text-[10px] block">STATUS PEMBAYARAN</span>
                     <strong
                       className={`text-xs block ${
                         trackedOrder.payments.some((p) => p.status === "paid") ? "text-emerald-700" : "text-amber-700"
@@ -1922,7 +1949,7 @@ export default function LaundryApp() {
                         ? `LUNAS (${(trackedOrder.payments.find((p) => p.status === "paid")?.method || "GATEWAY").toUpperCase()})`
                         : "BELUM LUNAS"}
                     </strong>
-                    <span className="text-[10px] font-bold text-[#0f172a]">
+                    <span className="text-[10px] font-bold text-[#0B2545]">
                       Rp {trackedOrder.total.toLocaleString("id-ID")}
                     </span>
                   </div>
@@ -1965,11 +1992,11 @@ export default function LaundryApp() {
                 {/* Dynamic Stage Progress Tracker */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">
-                      TAHAPAN OPERASIONAL LAUNDRY
+                    <span className="text-xs font-bold text-[#0B2545]">
+                      Progres Pengerjaan Cucian
                     </span>
-                    <span className="text-[11px] font-mono text-[#0f172a] font-semibold bg-[#f1f5f9] px-2 py-0.5 rounded">
-                      {trackedOrder.fulfillment_type === "pickup_delivery" ? "🛵 Antar-Jemput (8 Tahap)" : "🏪 Drop-off Outlet (7 Tahap)"}
+                    <span className="text-[11px] font-mono text-[#0B2545] font-semibold bg-[#f1f5f9] px-2 py-0.5 rounded">
+                      {trackedOrder.fulfillment_type === "pickup_delivery" ? "Antar-Jemput (8 Tahap)" : "Antar Sendiri ke Outlet (7 Tahap)"}
                     </span>
                   </div>
                   {(() => {
@@ -2000,15 +2027,15 @@ export default function LaundryApp() {
                               <div
                                 className={`w-7 h-7 rounded-md flex items-center justify-center font-mono text-xs font-semibold ${
                                   isCurrent
-                                    ? "bg-[#0f172a] text-white ring-2 ring-[#0f172a]/20"
+                                    ? "bg-[#0284C7] text-white ring-2 ring-[#0284C7]/25"
                                     : isDone
-                                    ? "bg-[#e2e8f0] text-[#0f172a]"
-                                    : "bg-[#f1f1ee] text-[#94a3b8]"
+                                    ? "bg-[#e2e8f0] text-[#0B2545]"
+                                    : "bg-[#EAF2F8] text-[#839BB2]"
                                 }`}
                               >
                                 {isDone ? "✓" : idx + 1}
                               </div>
-                              <span className={`text-[11px] ${isCurrent ? "font-bold text-[#0f172a]" : "text-[#64748b]"}`}>
+                              <span className={`text-[11px] ${isCurrent ? "font-bold text-[#0B2545]" : "text-[#5B7591]"}`}>
                                 {s.label}
                               </span>
                             </div>
@@ -2036,21 +2063,21 @@ export default function LaundryApp() {
 
                 {/* Items Breakdown Table */}
                 <div className="space-y-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">ITEM LAYANAN</span>
+                  <span className="text-xs font-bold text-[#0B2545]">Rincian Item Layanan</span>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs font-mono">
-                      <thead className="bg-[#f8f8f6] text-[#475569] border-b border-[#e6e6e2]">
+                      <thead className="bg-[#F6FAFD] text-[#415A77] border-b border-[#DCE7F2]">
                         <tr>
                           <th className="p-2.5">LAYANAN</th>
                           <th className="p-2.5">KUANTITAS</th>
-                          <th className="p-2.5">HARGA SNAPSHOT</th>
+                          <th className="p-2.5">TARIF SATUAN</th>
                           <th className="p-2.5 text-right">SUBTOTAL</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#f0f0ec]">
+                      <tbody className="divide-y divide-[#EAF2F8]">
                         {trackedOrder.items.map((it) => (
                           <tr key={it.id}>
-                            <td className="p-2.5 font-sans font-medium text-[#0f172a]">{it.service.name}</td>
+                            <td className="p-2.5 font-sans font-medium text-[#0B2545]">{it.service.name}</td>
                             <td className="p-2.5">{it.quantity} {it.service.unit}</td>
                             <td className="p-2.5">Rp {it.unit_price.toLocaleString("id-ID")}</td>
                             <td className="p-2.5 text-right font-bold">Rp {it.subtotal.toLocaleString("id-ID")}</td>
@@ -2086,22 +2113,22 @@ export default function LaundryApp() {
                 )}
 
                 {/* Audit Trail Logs */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#e6e6e2]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#DCE7F2]">
                   <div className="space-y-3">
-                    <h4 className="font-mono text-xs uppercase tracking-wider text-[#0f172a]">
-                      CATATAN AUDIT WORKSHOP (order_status_logs)
+                    <h4 className="font-semibold text-xs text-[#0B2545]">
+                      Riwayat Proses Cucian
                     </h4>
                     <div className="space-y-2 text-xs">
                       {trackedOrder.status_logs.map((log) => (
-                        <div key={log.id} className="p-3 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] space-y-1">
+                        <div key={log.id} className="p-3 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2] space-y-1">
                           <div className="flex justify-between items-center font-mono text-[11px]">
-                            <strong className="text-[#0f172a] uppercase">[{log.status}]</strong>
-                            <span className="text-[#64748b]">
+                            <strong className="text-[#0B2545] uppercase">[{log.status}]</strong>
+                            <span className="text-[#5B7591]">
                               {new Date(log.created_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB
                             </span>
                           </div>
-                          <p className="text-[#475569]">{log.note || "Perubahan status operasional"}</p>
-                          <span className="font-mono text-[10px] text-[#94a3b8]">Oleh: {log.user.name} ({log.user.role})</span>
+                          <p className="text-[#415A77]">{log.note || "Perubahan status operasional"}</p>
+                          <span className="font-mono text-[10px] text-[#839BB2]">Oleh: {log.user.name} ({log.user.role})</span>
                         </div>
                       ))}
                     </div>
@@ -2130,7 +2157,7 @@ export default function LaundryApp() {
                       {/* Status Tagihan / Pelunasan jika ada selisih */}
                       <div className="p-3 bg-white/90 rounded-lg border border-emerald-200/80 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono">
                         <div className="flex items-center gap-2">
-                          <span className="text-[#475569] font-sans font-medium">Status Pembayaran:</span>
+                          <span className="text-[#415A77] font-sans font-medium">Status Pembayaran:</span>
                           {trackedOrder.payments && trackedOrder.payments.some((p) => p.status === "paid") ? (
                             <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[11px]">
                               LUNAS (Tidak ada selisih biaya)
@@ -2148,7 +2175,7 @@ export default function LaundryApp() {
                               setPaymentTargetOrder(trackedOrder);
                               setIsPaymentModalOpen(true);
                             }}
-                            className="btn-press px-3 py-1.5 rounded-lg bg-[#0f172a] text-white text-[11px] font-sans font-semibold flex items-center gap-1.5 self-start sm:self-auto"
+                            className="btn-press px-3 py-1.5 rounded-lg bg-[#0B2545] text-white text-[11px] font-sans font-semibold flex items-center gap-1.5 self-start sm:self-auto"
                           >
                             <CreditCard className="w-3.5 h-3.5" />
                             <span>Pelunasan Sekarang</span>
@@ -2159,15 +2186,15 @@ export default function LaundryApp() {
                   )}
 
                   {/* Review & Feedback Section */}
-                  <div className="p-4 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] space-y-3">
-                    <h4 className="font-mono text-xs uppercase tracking-wider text-[#0f172a]">
-                      ULASAN & KEPUASAN (reviews)
+                  <div className="p-4 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2] space-y-3">
+                    <h4 className="font-semibold text-xs text-[#0B2545]">
+                      Ulasan Pelanggan
                     </h4>
                     {trackedOrder.review ? (
                       <div className="space-y-2 text-xs">
                         <div className="flex items-center text-amber-500 font-mono text-sm">
                           {"★".repeat(trackedOrder.review.rating)}{" "}
-                          <span className="text-[#0f172a] text-xs font-semibold ml-2">
+                          <span className="text-[#0B2545] text-xs font-semibold ml-2">
                             {trackedOrder.review.rating}.0 / 5.0
                           </span>
                         </div>
@@ -2178,7 +2205,7 @@ export default function LaundryApp() {
                       </div>
                     ) : trackedOrder.status === "completed" ? (
                       <div className="space-y-2 text-xs">
-                        <p className="text-[#475569]">Pesanan Anda telah selesai! Berikan rating pelayanan kami:</p>
+                        <p className="text-[#415A77]">Pesanan Anda telah selesai! Berikan rating pelayanan kami:</p>
                         <div className="flex items-center gap-1 text-amber-500 text-lg cursor-pointer">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <span
@@ -2195,18 +2222,18 @@ export default function LaundryApp() {
                           value={reviewComment}
                           onChange={(e) => setReviewComment(e.target.value)}
                           placeholder="Ceritakan pengalaman mencuci Anda..."
-                          className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] text-xs"
+                          className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB] text-xs"
                         />
                         <button
                           onClick={handleSubmitReview}
                           disabled={isSubmittingReview}
-                          className="btn-press px-4 py-2 rounded-lg bg-[#0f172a] text-white font-semibold text-xs"
+                          className="btn-press px-4 py-2 rounded-lg bg-[#0B2545] text-white font-semibold text-xs"
                         >
                           {isSubmittingReview ? "Mengirim..." : "Kirim Ulasan Bintang"}
                         </button>
                       </div>
                     ) : (
-                      <p className="text-xs text-[#64748b] leading-relaxed">
+                      <p className="text-xs text-[#5B7591] leading-relaxed">
                         Pesanan sedang dalam proses pengerjaan workshop Kedaton. Formulir rating dan ulasan akan terbuka setelah pesanan dinyatakan selesai.
                       </p>
                     )}
@@ -2217,18 +2244,18 @@ export default function LaundryApp() {
 
             {/* Empty State when no order tracked */}
             {!trackedOrder && !isLoadingTrack && !trackError && (
-              <div className="p-8 text-center bg-white rounded-xl border border-[#e2e2dc] shadow-xs space-y-3">
-                <div className="w-12 h-12 mx-auto rounded-full bg-[#f1f5f9] flex items-center justify-center text-[#64748b]">
-                  <Search className="w-6 h-6 text-[#94a3b8]" />
+              <div className="p-8 text-center bg-white rounded-xl border border-[#DCE7F2] shadow-xs space-y-3">
+                <div className="w-12 h-12 mx-auto rounded-full bg-[#f1f5f9] flex items-center justify-center text-[#5B7591]">
+                  <Search className="w-6 h-6 text-[#839BB2]" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#0f172a]">
+                <h3 className="font-semibold text-sm text-[#0B2545]">
                   {user?.role === "customer"
                     ? myOrdersList.length === 0
                       ? "Belum Ada Pesanan Aktif"
                       : "Pilih Pesanan untuk Dilacak"
                     : "Lacak Status Nota Laundry"}
                 </h3>
-                <p className="text-xs text-[#64748b] max-w-md mx-auto">
+                <p className="text-xs text-[#5B7591] max-w-md mx-auto">
                   {user?.role === "customer"
                     ? myOrdersList.length === 0
                       ? "Akun Anda saat ini belum memiliki pesanan aktif. Silakan buat pesanan baru melalui menu 'Pesan Laundry'!"
@@ -2238,7 +2265,7 @@ export default function LaundryApp() {
                 {user?.role === "customer" && myOrdersList.length === 0 && (
                   <button
                     onClick={() => setView("order")}
-                    className="btn-press px-4 py-2 rounded-lg bg-[#0f172a] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                    className="btn-press px-4 py-2 rounded-lg bg-[#0B2545] text-white text-xs font-semibold inline-flex items-center gap-1.5"
                   >
                     <span>Pesan Laundry Sekarang</span>
                   </button>
@@ -2254,31 +2281,31 @@ export default function LaundryApp() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-1">
-                <span className="font-mono text-xs text-[#64748b] uppercase tracking-wider">TERMINAL KASIR OUTLET KEDATON</span>
-                <h2 className="text-2xl font-semibold tracking-tight text-[#0f172a]">
+                <span className="font-mono text-xs text-[#5B7591] uppercase tracking-wider">TERMINAL KASIR OUTLET KEDATON</span>
+                <h2 className="text-2xl font-semibold tracking-tight text-[#0B2545]">
                   Point of Sales & Penimbangan
                 </h2>
               </div>
 
               {/* Special Feature PRD #1: Penimbangan Ulang */}
-              <div className="p-5 rounded-xl bg-white border border-[#0f172a] shadow-xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#e6e6e2] pb-3">
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#0f172a]">
+              <div className="p-5 rounded-xl bg-white border border-[#0B2545] shadow-xs space-y-4">
+                <div className="flex items-center justify-between border-b border-[#DCE7F2] pb-3">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#0B2545]">
                     <Scale className="w-4 h-4" />
                     <span>PENIMBANGAN ULANG BERAT AKTUAL (PRD WORKFLOW #1)</span>
                   </div>
-                  <span className="font-mono text-[10px] bg-[#f0f0ec] px-2 py-0.5 rounded text-[#475569]">
+                  <span className="font-mono text-[10px] bg-[#EAF2F8] px-2 py-0.5 rounded text-[#415A77]">
                     KASIR DESK
                   </span>
                 </div>
 
-                <p className="text-xs text-[#475569] leading-relaxed">
+                <p className="text-xs text-[#415A77] leading-relaxed">
                   Pakaian yang dijemput kurir dari pesanan online masuk ke outlet Kedaton untuk ditimbang aktual. Sistem menghitung ulang total harga dan memicu WhatsApp otomatis ke pelanggan.
                 </p>
 
                 <div className="space-y-3 text-xs">
                   <div>
-                    <label className="text-[11px] text-[#64748b] mb-1 block">Pilih Pesanan Kiloan:</label>
+                    <label className="text-[11px] text-[#5B7591] mb-1 block">Pilih Pesanan Kiloan:</label>
                     <select
                       value={kasirSelectedOrder?.id || ""}
                       onChange={(e) => {
@@ -2286,7 +2313,7 @@ export default function LaundryApp() {
                         setKasirSelectedOrder(sel || null);
                         if (sel && sel.items[0]) setKasirActualWeight(sel.items[0].quantity);
                       }}
-                      className="w-full p-2.5 rounded-lg bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs font-semibold"
+                      className="w-full p-2.5 rounded-lg bg-[#F6FAFD] border border-[#CBDCEB] font-mono text-xs font-semibold"
                     >
                       {kasirOrders.map((o) => (
                         <option key={o.id} value={o.id}>
@@ -2298,23 +2325,23 @@ export default function LaundryApp() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] text-[#64748b] mb-1 block">Berat Timbangan Aktual (kg):</label>
+                      <label className="text-[11px] text-[#5B7591] mb-1 block">Berat Timbangan Aktual (kg):</label>
                       <input
                         type="number"
                         step="0.1"
                         value={kasirActualWeight}
                         onChange={(e) => setKasirActualWeight(parseFloat(e.target.value) || 0)}
-                        className="w-full p-2 rounded-lg bg-white border border-[#0f172a] font-mono font-bold text-center text-sm"
+                        className="w-full p-2 rounded-lg bg-white border border-[#0B2545] font-mono font-bold text-center text-sm"
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] text-[#64748b] mb-1 block">Catatan Penimbangan:</label>
+                      <label className="text-[11px] text-[#5B7591] mb-1 block">Catatan Penimbangan:</label>
                       <input
                         type="text"
                         value={kasirReweighNote}
                         onChange={(e) => setKasirReweighNote(e.target.value)}
                         placeholder="Kondisi kotor normal / noda kopi"
-                        className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] text-xs"
+                        className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB] text-xs"
                       />
                     </div>
                   </div>
@@ -2323,7 +2350,7 @@ export default function LaundryApp() {
                     type="button"
                     onClick={handleReweighSubmit}
                     disabled={isReweighing || !kasirSelectedOrder}
-                    className="btn-press w-full py-2.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] disabled:bg-[#94a3b8] text-white font-semibold text-xs transition-all"
+                    className="btn-press w-full py-2.5 rounded-lg bg-[#0B2545] hover:bg-[#133863] disabled:bg-[#839BB2] text-white font-semibold text-xs transition-all"
                   >
                     {isReweighing ? "Memperbarui..." : "Simpan Berat Aktual & Update Total"}
                   </button>
@@ -2331,41 +2358,41 @@ export default function LaundryApp() {
               </div>
 
               {/* Form Input Walk-in Cepat */}
-              <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] space-y-4">
-                <div className="flex items-center justify-between border-b border-[#e6e6e2] pb-2">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#0f172a]">
+              <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] space-y-4">
+                <div className="flex items-center justify-between border-b border-[#DCE7F2] pb-2">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#0B2545]">
                     INPUT PELANGGAN WALK-IN / OUTLET KEDATON
                   </h4>
-                  <span className="font-mono text-[10px] text-[#64748b]">Guest Supported</span>
+                  <span className="font-mono text-[10px] text-[#5B7591]">Guest Supported</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="text-[11px] text-[#64748b] mb-1 block">Nama Pelanggan:</label>
+                    <label className="text-[11px] text-[#5B7591] mb-1 block">Nama Pelanggan:</label>
                     <input
                       type="text"
                       value={walkInName}
                       onChange={(e) => setWalkInName(e.target.value)}
-                      className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1]"
+                      className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-[#64748b] mb-1 block">Nomor WhatsApp:</label>
+                    <label className="text-[11px] text-[#5B7591] mb-1 block">Nomor WhatsApp:</label>
                     <input
                       type="text"
                       value={walkInPhone}
                       onChange={(e) => setWalkInPhone(e.target.value)}
-                      className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] font-mono"
+                      className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB] font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-[#64748b] mb-1 block">Pilihan Layanan:</label>
+                    <label className="text-[11px] text-[#5B7591] mb-1 block">Pilihan Layanan:</label>
                     <select
                       value={walkInServiceId}
                       onChange={(e) => setWalkInServiceId(Number(e.target.value))}
-                      className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1]"
+                      className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB]"
                     >
                       {services.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -2376,32 +2403,32 @@ export default function LaundryApp() {
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-[#64748b] mb-1 block">Berat Timbangan (kg):</label>
+                    <label className="text-[11px] text-[#5B7591] mb-1 block">Berat Timbangan (kg):</label>
                     <input
                       type="number"
                       step="0.1"
                       value={walkInQty}
                       onChange={(e) => setWalkInQty(parseFloat(e.target.value) || 1)}
-                      className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] font-mono font-bold"
+                      className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB] font-mono font-bold"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2] text-xs">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2] text-xs">
                   <div className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       id="payCash"
                       checked={walkInPayCash}
                       onChange={(e) => setWalkInPayCash(e.target.checked)}
-                      className="accent-[#0f172a]"
+                      className="accent-[#0B2545]"
                     />
                     <label htmlFor="payCash" className="cursor-pointer font-medium">Bayar Tunai Sekarang (Lunas)</label>
                   </div>
                   <button
                     type="button"
                     onClick={handleWalkInOrder}
-                    className="btn-press px-4 py-2 rounded-lg bg-[#0f172a] text-white font-semibold text-xs"
+                    className="btn-press px-4 py-2 rounded-lg bg-[#0B2545] text-white font-semibold text-xs"
                   >
                     Simpan & Cetak Struk
                   </button>
@@ -2412,13 +2439,13 @@ export default function LaundryApp() {
             {/* Thermal Receipt Lampung */}
             <div className="lg:col-span-5 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#5B7591]">
                   PRATINJAU STRUK FISIK (80MM)
                 </span>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="btn-press px-3 py-1.5 rounded-md bg-white border border-[#cbd5e1] hover:bg-[#f4f4f0] text-xs font-mono font-semibold flex items-center gap-1.5 text-[#0f172a]"
+                  className="btn-press px-3 py-1.5 rounded-md bg-white border border-[#CBDCEB] hover:bg-[#EAF2F8] text-xs font-mono font-semibold flex items-center gap-1.5 text-[#0B2545]"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Nota</span>
@@ -2431,17 +2458,17 @@ export default function LaundryApp() {
                 className="p-6 bg-white border border-[#d4d4ce] rounded-xl shadow-xs font-mono text-xs text-[#111827] space-y-3 max-w-sm mx-auto"
               >
                 {/* Header */}
-                <div className="text-center space-y-0.5 border-b border-dashed border-[#94a3b8] pb-3">
+                <div className="text-center space-y-0.5 border-b border-dashed border-[#839BB2] pb-3">
                   <h3 className="font-bold text-sm tracking-wider uppercase">LAUNDRYHUB</h3>
-                  <p className="text-[11px] text-[#64748b]">Jl. Teuku Umar No. 88, Kedaton (Dekat MBK)</p>
-                  <p className="text-[11px] text-[#64748b]">Telp / WhatsApp: 0812-7788-9901</p>
+                  <p className="text-[11px] text-[#5B7591]">Jl. Teuku Umar No. 88, Kedaton (Dekat MBK)</p>
+                  <p className="text-[11px] text-[#5B7591]">Telp / WhatsApp: 0812-7788-9901</p>
                 </div>
 
                 {/* Metadata */}
-                <div className="space-y-1 text-[11px] border-b border-dashed border-[#94a3b8] pb-2">
+                <div className="space-y-1 text-[11px] border-b border-dashed border-[#839BB2] pb-2">
                   <div className="flex justify-between">
                     <span>No. Nota:</span>
-                    <strong className="text-[#0f172a]">{kasirSelectedOrder?.order_no || "LDR-20261110-003"}</strong>
+                    <strong className="text-[#0B2545]">{kasirSelectedOrder?.order_no || "LDR-20261110-003"}</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Waktu:</span>
@@ -2458,7 +2485,7 @@ export default function LaundryApp() {
                 </div>
 
                 {/* Items */}
-                <div className="space-y-1 text-[11px] border-b border-dashed border-[#94a3b8] pb-2">
+                <div className="space-y-1 text-[11px] border-b border-dashed border-[#839BB2] pb-2">
                   <div className="flex justify-between">
                     <span>{kasirSelectedOrder?.items[0]?.service.name || "Cuci + Setrika Reguler"}</span>
                     <span>Rp {(kasirSelectedOrder?.total || 33600).toLocaleString("id-ID")}</span>
@@ -2466,21 +2493,21 @@ export default function LaundryApp() {
                 </div>
 
                 {/* Total */}
-                <div className="space-y-1 text-[11px] border-b border-dashed border-[#94a3b8] pb-2">
+                <div className="space-y-1 text-[11px] border-b border-dashed border-[#839BB2] pb-2">
                   <div className="flex justify-between font-bold text-xs pt-1">
                     <span>TOTAL:</span>
                     <span>Rp {(kasirSelectedOrder?.total || 33600).toLocaleString("id-ID")}</span>
                   </div>
-                  <div className="flex justify-between text-[10px] text-[#64748b]">
+                  <div className="flex justify-between text-[10px] text-[#5B7591]">
                     <span>Metode:</span>
                     <span>TUNAI (Lunas di Kasir Kedaton)</span>
                   </div>
                 </div>
 
                 {/* Footer notes */}
-                <div className="text-center text-[10px] text-[#64748b] pt-1 space-y-0.5">
+                <div className="text-center text-[10px] text-[#5B7591] pt-1 space-y-0.5">
                   <p>Harap tunjukkan nota saat pengambilan di outlet.</p>
-                  <p className="font-bold text-[#0f172a]">laundryhub.id/lampung</p>
+                  <p className="font-bold text-[#0B2545]">laundryhub.id/lampung</p>
                 </div>
               </div>
             </div>
@@ -2488,17 +2515,17 @@ export default function LaundryApp() {
 
           {/* WORKSHOP QUEUE & PIPELINE CONTROL (Kasir Kedaton Operasional) */}
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-white border border-[#e2e2dc] shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-white border border-[#DCE7F2] shadow-xs">
               <div>
-                <span className="font-mono text-xs text-[#64748b] uppercase tracking-wider block">KONTROL ALUR OPERASIONAL WORKSHOP</span>
-                <h3 className="text-lg font-semibold text-[#0f172a]">
+                <span className="font-mono text-xs text-[#5B7591] uppercase tracking-wider block">KONTROL ALUR OPERASIONAL WORKSHOP</span>
+                <h3 className="text-lg font-semibold text-[#0B2545]">
                   Antrean & Status Pengerjaan Cucian Kedaton
                 </h3>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={loadKasirData}
-                  className="btn-press px-3 py-1.5 rounded-lg bg-[#f0f0ec] hover:bg-[#e2e2dc] text-xs font-mono flex items-center gap-1.5"
+                  className="btn-press px-3 py-1.5 rounded-lg bg-[#EAF2F8] hover:bg-[#DCE7F2] text-xs font-mono flex items-center gap-1.5"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Refresh Antrean</span>
@@ -2507,7 +2534,7 @@ export default function LaundryApp() {
             </div>
 
             {kasirOrders.length === 0 ? (
-              <div className="p-8 text-center text-xs text-[#64748b] bg-white rounded-xl border border-[#e2e2dc]">
+              <div className="p-8 text-center text-xs text-[#5B7591] bg-white rounded-xl border border-[#DCE7F2]">
                 Belum ada pesanan aktif di antrean workshop saat ini.
               </div>
             ) : (
@@ -2521,14 +2548,14 @@ export default function LaundryApp() {
                       key={ord.id}
                       className={`p-4 rounded-xl bg-white border transition-all space-y-3 ${
                         kasirSelectedOrder?.id === ord.id
-                          ? "border-[#0f172a] shadow-xs ring-1 ring-[#0f172a]/20"
-                          : "border-[#e2e2dc] hover:border-[#cbd5e1]"
+                          ? "border-[#0B2545] shadow-xs ring-1 ring-[#0B2545]/20"
+                          : "border-[#DCE7F2] hover:border-[#CBDCEB]"
                       }`}
                     >
                       {/* Header Row */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f0f0ec] pb-2 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAF2F8] pb-2 text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-sm text-[#0f172a]">#{ord.order_no}</span>
+                          <span className="font-mono font-bold text-sm text-[#0B2545]">#{ord.order_no}</span>
                           <span
                             className={`font-mono text-[10px] px-2 py-0.5 rounded uppercase font-semibold ${
                               isWalkIn
@@ -2536,7 +2563,7 @@ export default function LaundryApp() {
                                 : "bg-amber-100 text-amber-800 border border-amber-300"
                             }`}
                           >
-                            {isWalkIn ? "🏬 Walk-in / Drop-off" : "📦 Antar-Jemput"}
+                            {isWalkIn ? "Walk-in / Drop-off" : "Antar-Jemput"}
                           </span>
                           <span
                             className={`font-mono text-[10px] px-2 py-0.5 rounded uppercase font-bold ${
@@ -2593,42 +2620,42 @@ export default function LaundryApp() {
                       {/* Order Details */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-[#334155]">
                         <div>
-                          <span className="text-[#94a3b8] uppercase text-[10px] block">PELANGGAN</span>
-                          <strong className="text-[#0f172a]">{ord.customer.name}</strong>
-                          <span className="text-[11px] text-[#64748b] block font-mono">{ord.customer.phone}</span>
+                          <span className="text-[#839BB2] uppercase text-[10px] block">PELANGGAN</span>
+                          <strong className="text-[#0B2545]">{ord.customer.name}</strong>
+                          <span className="text-[11px] text-[#5B7591] block font-mono">{ord.customer.phone}</span>
                         </div>
 
                         <div>
-                          <span className="text-[#94a3b8] uppercase text-[10px] block">ITEM & BERAT</span>
-                          <span className="text-[#0f172a] font-semibold">
+                          <span className="text-[#839BB2] uppercase text-[10px] block">ITEM & BERAT</span>
+                          <span className="text-[#0B2545] font-semibold">
                             {ord.items.map((i) => `${i.service.name} (${i.quantity} ${i.service.unit})`).join(", ")}
                           </span>
-                          <span className="text-[11px] font-mono text-[#0f172a] block font-bold mt-0.5">
+                          <span className="text-[11px] font-mono text-[#0B2545] block font-bold mt-0.5">
                             Total: Rp {ord.total.toLocaleString("id-ID")}
                           </span>
                         </div>
 
                         <div>
-                          <span className="text-[#94a3b8] uppercase text-[10px] block">CATATAN / WORKSHOP</span>
-                          <span className="text-[11px] text-[#475569] block">
+                          <span className="text-[#839BB2] uppercase text-[10px] block">CATATAN / WORKSHOP</span>
+                          <span className="text-[11px] text-[#415A77] block">
                             {ord.notes || "Tidak ada catatan khusus"}
                           </span>
-                          <span className="text-[10px] text-[#94a3b8] font-mono block mt-0.5">
+                          <span className="text-[10px] text-[#839BB2] font-mono block mt-0.5">
                             {new Date(ord.created_at).toLocaleDateString("id-ID")} {new Date(ord.created_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB
                           </span>
                         </div>
                       </div>
 
                       {/* Pipeline Stage Buttons */}
-                      <div className="pt-2 border-t border-[#f0f0ec] flex flex-wrap items-center justify-between gap-2">
+                      <div className="pt-2 border-t border-[#EAF2F8] flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-mono text-[10px] text-[#64748b] uppercase mr-1">Proses Alur:</span>
+                          <span className="font-mono text-[10px] text-[#5B7591] uppercase mr-1">Proses Alur:</span>
 
                           {ord.status === "pending" && (
                             isWalkIn ? (
                               <button
                                 onClick={() => handleUpdateOrderStatus(ord.id, "received", "Cucian diterima di kasir workshop Kedaton")}
-                                className="btn-press px-2.5 py-1 rounded bg-[#0f172a] text-white text-xs font-semibold"
+                                className="btn-press px-2.5 py-1 rounded bg-[#0B2545] text-white text-xs font-semibold"
                               >
                                 📥 Terima di Outlet
                               </button>
@@ -2712,7 +2739,7 @@ export default function LaundryApp() {
                               if (ord.items[0]) setKasirActualWeight(ord.items[0].quantity);
                               window.scrollTo({ top: 0, behavior: "smooth" });
                             }}
-                            className="btn-press px-2 py-1 rounded border border-[#cbd5e1] hover:bg-[#f0f0ec] text-[11px] font-mono"
+                            className="btn-press px-2 py-1 rounded border border-[#CBDCEB] hover:bg-[#EAF2F8] text-[11px] font-mono"
                           >
                             ⚖ Timbang Ulang
                           </button>
@@ -2721,9 +2748,9 @@ export default function LaundryApp() {
                               setKasirSelectedOrder(ord);
                               window.scrollTo({ top: 300, behavior: "smooth" });
                             }}
-                            className="btn-press px-2 py-1 rounded border border-[#cbd5e1] hover:bg-[#f0f0ec] text-[11px] font-mono"
+                            className="btn-press px-2 py-1 rounded border border-[#CBDCEB] hover:bg-[#EAF2F8] text-[11px] font-mono"
                           >
-                            🖨️ Struk
+                            Cetak Struk
                           </button>
                         </div>
                       </div>
@@ -2740,44 +2767,44 @@ export default function LaundryApp() {
         {view === "admin" && isAdmin && (
           <div className="space-y-8">
             <div className="space-y-1">
-              <span className="font-mono text-xs text-[#64748b] uppercase tracking-wider">PANEL KONTROL REGIONAL LAMPUNG</span>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#0f172a]">
+              <span className="font-mono text-xs text-[#5B7591] uppercase tracking-wider">PANEL KONTROL REGIONAL LAMPUNG</span>
+              <h2 className="text-2xl font-semibold tracking-tight text-[#0B2545]">
                 Ringkasan Workshop Kedaton & Way Halim
               </h2>
             </div>
 
             {/* Metrics Row from Live Reports API */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
-                <span className="font-mono text-xs text-[#64748b] uppercase block">
+              <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-1">
+                <span className="font-mono text-xs text-[#5B7591] uppercase block">
                   {adminPreset === "month" ? "PENDAPATAN BULAN INI" : "PENDAPATAN PERIODE"}
                 </span>
-                <p className="text-2xl font-bold font-mono text-[#0f172a]">
+                <p className="text-2xl font-bold font-mono text-[#0B2545]">
                   Rp {(adminReport?.revenue?.total ?? 0).toLocaleString("id-ID")}
                 </p>
-                <span className="text-[11px] text-[#64748b] block font-mono">
+                <span className="text-[11px] text-[#5B7591] block font-mono">
                   {adminReport?.revenue?.order_count ?? 0} transaksi tercatat
                 </span>
               </div>
 
-              <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
-                <span className="font-mono text-xs text-[#64748b] uppercase block">PESANAN TERDAFTAR</span>
-                <p className="text-2xl font-bold font-mono text-[#0f172a]">{adminOrders.length}</p>
-                <span className="text-[11px] text-[#64748b] block font-mono">Pusat Kedaton & Way Halim</span>
+              <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-1">
+                <span className="font-mono text-xs text-[#5B7591] uppercase block">PESANAN TERDAFTAR</span>
+                <p className="text-2xl font-bold font-mono text-[#0B2545]">{adminOrders.length}</p>
+                <span className="text-[11px] text-[#5B7591] block font-mono">Pusat Kedaton & Way Halim</span>
               </div>
 
-              <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
-                <span className="font-mono text-xs text-[#64748b] uppercase block">TOTAL PELANGGAN</span>
-                <p className="text-2xl font-bold font-mono text-[#0f172a]">{adminReport?.customers?.total ?? 0}</p>
-                <span className="text-[11px] text-[#64748b] block font-mono">Rajabasa, Way Halim, Kedaton</span>
+              <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-1">
+                <span className="font-mono text-xs text-[#5B7591] uppercase block">TOTAL PELANGGAN</span>
+                <p className="text-2xl font-bold font-mono text-[#0B2545]">{adminReport?.customers?.total ?? 0}</p>
+                <span className="text-[11px] text-[#5B7591] block font-mono">Rajabasa, Way Halim, Kedaton</span>
               </div>
 
-              <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-1">
-                <span className="font-mono text-xs text-[#64748b] uppercase block">KEPUASAN PELANGGAN</span>
-                <p className="text-2xl font-bold font-mono text-[#0f172a]">
-                  {adminReport?.reviews?.average_rating ?? 0} <span className="text-sm font-normal text-[#94a3b8]">/5</span>
+              <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-1">
+                <span className="font-mono text-xs text-[#5B7591] uppercase block">KEPUASAN PELANGGAN</span>
+                <p className="text-2xl font-bold font-mono text-[#0B2545]">
+                  {adminReport?.reviews?.average_rating ?? 0} <span className="text-sm font-normal text-[#839BB2]">/5</span>
                 </p>
-                <span className="text-[11px] text-[#64748b] block font-mono">
+                <span className="text-[11px] text-[#5B7591] block font-mono">
                   {adminReport?.reviews?.total_reviews ?? 0} ulasan terverifikasi
                 </span>
               </div>
@@ -2805,13 +2832,13 @@ export default function LaundryApp() {
             />
 
             {/* Table Manajemen Pesanan & Transisi Status */}
-            <div className="p-6 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-4">
+            <div className="p-6 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-semibold text-sm text-[#0f172a]">
+                  <h3 className="font-semibold text-sm text-[#0B2545]">
                     Matriks Pengawasan Pesanan & Transisi Status
                   </h3>
-                  <p className="text-xs text-[#64748b]">
+                  <p className="text-xs text-[#5B7591]">
                     Update status pengerjaan secara langsung untuk mencatat audit log dan mengirim WhatsApp otomatis.
                   </p>
                 </div>
@@ -2819,7 +2846,7 @@ export default function LaundryApp() {
 
               <div className="overflow-x-auto text-xs">
                 <table className="w-full text-left">
-                  <thead className="bg-[#f8f8f6] text-[#475569] font-mono border-b border-[#e6e6e2]">
+                  <thead className="bg-[#F6FAFD] text-[#415A77] font-mono border-b border-[#DCE7F2]">
                     <tr>
                       <th className="p-3">NO. ORDER</th>
                       <th className="p-3">PELANGGAN</th>
@@ -2829,10 +2856,10 @@ export default function LaundryApp() {
                       <th className="p-3">UBAH STATUS</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#f0f0ec]">
+                  <tbody className="divide-y divide-[#EAF2F8]">
                     {adminOrders.map((ord) => (
                       <tr key={ord.id}>
-                        <td className="p-3 font-mono font-bold text-[#0f172a]">#{ord.order_no}</td>
+                        <td className="p-3 font-mono font-bold text-[#0B2545]">#{ord.order_no}</td>
                         <td className="p-3">{ord.customer.name} ({ord.customer.phone})</td>
                         <td className="p-3">{ord.outlet.name}</td>
                         <td className="p-3 font-mono font-bold">Rp {ord.total.toLocaleString("id-ID")}</td>
@@ -2870,7 +2897,7 @@ export default function LaundryApp() {
                               loadAdminData();
                               setAdminLogRefresh((n) => n + 1);
                             }}
-                            className="p-1 rounded bg-[#f8f8f6] border border-[#cbd5e1] font-mono text-xs cursor-pointer hover:border-[#0f172a]"
+                            className="p-1 rounded bg-[#F6FAFD] border border-[#CBDCEB] font-mono text-xs cursor-pointer hover:border-[#0B2545]"
                           >
                             {ORDER_STEPS.map((st) => (
                               <option key={st.id} value={st.id}>
@@ -2894,16 +2921,16 @@ export default function LaundryApp() {
         {/* VIEW 6: KURIR DISPATCH TASK VIEW (Khusus Kurir / Admin) */}
         {view === "kurir" && (isKurir || isAdmin) && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-white border border-[#e2e2dc] shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-white border border-[#DCE7F2] shadow-xs">
               <div>
-                <span className="font-mono text-xs text-[#64748b] uppercase tracking-wider block">ARMADA MOTOR KURIR LAMPUNG (PLAT BE)</span>
-                <h2 className="text-xl font-semibold text-[#0f172a]">
+                <span className="font-mono text-xs text-[#5B7591] uppercase tracking-wider block">ARMADA MOTOR KURIR LAMPUNG (PLAT BE)</span>
+                <h2 className="text-xl font-semibold text-[#0B2545]">
                   Daftar Tugas Penjemputan & Pengantaran
                 </h2>
               </div>
               <button
                 onClick={loadCourierTasks}
-                className="btn-press px-3 py-1.5 rounded-lg bg-[#f0f0ec] hover:bg-[#e2e2dc] text-xs font-mono flex items-center gap-1.5"
+                className="btn-press px-3 py-1.5 rounded-lg bg-[#EAF2F8] hover:bg-[#DCE7F2] text-xs font-mono flex items-center gap-1.5"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Refresh Tugas</span>
@@ -2911,21 +2938,21 @@ export default function LaundryApp() {
             </div>
 
             {isLoadingCourier && (
-              <div className="p-8 text-center font-mono text-xs text-[#64748b] bg-white rounded-xl border border-[#e2e2dc]">
+              <div className="p-8 text-center font-mono text-xs text-[#5B7591] bg-white rounded-xl border border-[#DCE7F2]">
                 Mengambil daftar tugas kurir...
               </div>
             )}
 
             {!isLoadingCourier && courierTasks.length === 0 && (
-              <div className="p-8 text-center text-xs text-[#64748b] bg-white rounded-xl border border-[#e2e2dc]">
+              <div className="p-8 text-center text-xs text-[#5B7591] bg-white rounded-xl border border-[#DCE7F2]">
                 Tidak ada tugas penjemputan atau pengantaran aktif saat ini.
               </div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {courierTasks.map((task) => (
-                <div key={task.id} className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#e6e6e2] pb-3">
+                <div key={task.id} className="p-5 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between border-b border-[#DCE7F2] pb-3">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span
                         className={`font-mono text-[10px] px-2 py-0.5 rounded uppercase font-bold ${
@@ -2938,7 +2965,7 @@ export default function LaundryApp() {
                       </span>
                       {!task.courier_id ? (
                         <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">
-                          ⚠️ Terbuka (Belum Ada Kurir)
+                          âš ï¸ Terbuka (Belum Ada Kurir)
                         </span>
                       ) : task.courier_id === user?.id ? (
                         <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">
@@ -2950,15 +2977,15 @@ export default function LaundryApp() {
                         </span>
                       )}
                     </div>
-                    <span className="font-mono text-[11px] text-[#64748b] font-bold">
+                    <span className="font-mono text-[11px] text-[#5B7591] font-bold">
                       #{task.order.order_no}
                     </span>
                   </div>
 
                   <div className="space-y-2 text-xs">
                     <div>
-                      <span className="text-[#94a3b8] uppercase text-[10px] block">PELANGGAN</span>
-                      <strong className="text-[#0f172a] text-sm block">{task.order.customer.name}</strong>
+                      <span className="text-[#839BB2] uppercase text-[10px] block">PELANGGAN</span>
+                      <strong className="text-[#0B2545] text-sm block">{task.order.customer.name}</strong>
                       <a
                         href={`https://wa.me/${task.order.customer.phone.replace(/^0/, "62")}`}
                         target="_blank"
@@ -2971,14 +2998,14 @@ export default function LaundryApp() {
                     </div>
 
                     <div>
-                      <span className="text-[#94a3b8] uppercase text-[10px] block">ALAMAT LOKASI</span>
+                      <span className="text-[#839BB2] uppercase text-[10px] block">ALAMAT LOKASI</span>
                       <p className="text-[#334155] leading-relaxed mt-0.5">
                         {task.address ? `${task.address.label} — ${task.address.full_address}` : "Alamat Bandar Lampung"}
                       </p>
                     </div>
 
-                    <div className="flex justify-between items-center pt-2 border-t border-[#e6e6e2] font-mono text-[11px]">
-                      <span className="text-[#64748b]">Jadwal: {new Date(task.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB</span>
+                    <div className="flex justify-between items-center pt-2 border-t border-[#DCE7F2] font-mono text-[11px]">
+                      <span className="text-[#5B7591]">Jadwal: {new Date(task.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB</span>
                       <span
                         className={`font-bold uppercase ${
                           task.status === "done"
@@ -2998,7 +3025,7 @@ export default function LaundryApp() {
                     {task.status === "scheduled" && (
                       <button
                         onClick={() => handleUpdateDeliveryStatus(task.id, "on_the_way", task.order.order_no)}
-                        className="btn-press flex-1 py-2 rounded-lg bg-[#0f172a] text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+                        className="btn-press flex-1 py-2 rounded-lg bg-[#0B2545] text-white text-xs font-semibold flex items-center justify-center gap-1.5"
                       >
                         <Navigation className="w-3.5 h-3.5" />
                         <span>
@@ -3043,13 +3070,13 @@ export default function LaundryApp() {
       {/* ============================================================== */}
       {/* MOBILE BOTTOM NAVIGATION BAR (FIXED)                           */}
       {/* ============================================================== */}
-      <nav aria-label="Mobile Navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e2e2dc] px-2 py-1.5 shadow-lg flex justify-around items-center">
+      <nav aria-label="Mobile Navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DCE7F2] px-2 py-1.5 shadow-lg flex justify-around items-center">
         {isGuestOrCustomer && (
           <>
             <button
               onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "landing" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "landing" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Sparkles className="w-5 h-5 mb-0.5" />
@@ -3058,7 +3085,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("order"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "order" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "order" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Scale className="w-5 h-5 mb-0.5" />
@@ -3067,7 +3094,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "tracking" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Search className="w-5 h-5 mb-0.5" />
@@ -3078,7 +3105,7 @@ export default function LaundryApp() {
                 if (!user) setShowAuthModal(true);
                 else setMobileMenuOpen(!mobileMenuOpen);
               }}
-              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#5B7591] hover:text-[#0B2545] transition-all"
             >
               <User className="w-5 h-5 mb-0.5" />
               <span className="text-[10px] leading-tight">{user ? user.name.split(" ")[0] : "Masuk"}</span>
@@ -3091,7 +3118,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "kasir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "kasir" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Scale className="w-5 h-5 mb-0.5" />
@@ -3100,7 +3127,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "tracking" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <FileText className="w-5 h-5 mb-0.5" />
@@ -3109,7 +3136,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("landing"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "landing" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "landing" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Sparkles className="w-5 h-5 mb-0.5" />
@@ -3117,7 +3144,7 @@ export default function LaundryApp() {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#5B7591] hover:text-[#0B2545] transition-all"
             >
               <Menu className="w-5 h-5 mb-0.5" />
               <span className="text-[10px] leading-tight">Menu</span>
@@ -3130,7 +3157,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "kurir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "kurir" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Truck className="w-5 h-5 mb-0.5" />
@@ -3139,7 +3166,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "tracking" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Search className="w-5 h-5 mb-0.5" />
@@ -3147,7 +3174,7 @@ export default function LaundryApp() {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#5B7591] hover:text-[#0B2545] transition-all"
             >
               <Menu className="w-5 h-5 mb-0.5" />
               <span className="text-[10px] leading-tight">Menu</span>
@@ -3160,7 +3187,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("admin"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "admin" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "admin" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Sliders className="w-5 h-5 mb-0.5" />
@@ -3169,7 +3196,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("kasir"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "kasir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "kasir" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Scale className="w-5 h-5 mb-0.5" />
@@ -3178,7 +3205,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("kurir"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "kurir" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "kurir" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <Truck className="w-5 h-5 mb-0.5" />
@@ -3187,7 +3214,7 @@ export default function LaundryApp() {
             <button
               onClick={() => { setView("tracking"); setMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
-                view === "tracking" ? "text-[#0f172a] font-bold" : "text-[#64748b] hover:text-[#0f172a]"
+                view === "tracking" ? "text-[#0B2545] font-bold" : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <FileText className="w-5 h-5 mb-0.5" />
@@ -3195,7 +3222,7 @@ export default function LaundryApp() {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#64748b] hover:text-[#0f172a] transition-all"
+              className="flex flex-col items-center justify-center p-1.5 rounded-lg text-[#5B7591] hover:text-[#0B2545] transition-all"
             >
               <Menu className="w-5 h-5 mb-0.5" />
               <span className="text-[10px] leading-tight">Menu</span>
@@ -3209,14 +3236,14 @@ export default function LaundryApp() {
       {/* ============================================================== */}
       {showAuthModal && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-[#e2e2dc] shadow-xl max-w-sm w-full p-6 space-y-4">
-            <div className="flex justify-between items-center border-b border-[#e6e6e2] pb-3">
-              <h3 className="font-semibold text-sm text-[#0f172a]">
+          <div className="bg-white rounded-xl border border-[#DCE7F2] shadow-xl max-w-sm w-full p-6 space-y-4">
+            <div className="flex justify-between items-center border-b border-[#DCE7F2] pb-3">
+              <h3 className="font-semibold text-sm text-[#0B2545]">
                 {authTab === "login" ? "Masuk ke LaundryHub" : "Pendaftaran Akun Baru"}
               </h3>
               <button
                 onClick={() => setShowAuthModal(false)}
-                className="text-[#64748b] hover:text-[#0f172a] text-xs font-mono font-bold"
+                className="text-[#5B7591] hover:text-[#0B2545] text-xs font-mono font-bold"
               >
                 ✕
               </button>
@@ -3262,8 +3289,8 @@ export default function LaundryApp() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[11px] text-[#64748b]">ID Pengguna / No. WhatsApp / Email:</label>
-                    <span className="text-[10px] text-[#94a3b8] font-mono">Staff: admin / kasir / kurir</span>
+                    <label className="text-[11px] text-[#5B7591]">ID Pengguna / No. WhatsApp / Email:</label>
+                    <span className="text-[10px] text-[#839BB2] font-mono">Staff: admin / kasir / kurir</span>
                   </div>
                   <input
                     type="text"
@@ -3271,27 +3298,27 @@ export default function LaundryApp() {
                     value={authIdentifier}
                     onChange={(e) => setAuthIdentifier(e.target.value)}
                     placeholder="admin / kasir / kurir / 081234567890"
-                    className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] font-mono"
+                    className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB] font-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-[#64748b] block mb-1">Password:</label>
+                  <label className="text-[11px] text-[#5B7591] block mb-1">Password:</label>
                   <input
                     type="password"
                     required
                     value={authPassword}
                     onChange={(e) => setAuthPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1]"
+                    className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="btn-press w-full py-2.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white font-semibold text-xs transition-all"
+                  className="btn-press w-full py-2.5 rounded-lg bg-[#0B2545] hover:bg-[#133863] text-white font-semibold text-xs transition-all"
                 >
                   Masuk Sekarang
                 </button>
-                <p className="text-center text-[11px] text-[#64748b]">
+                <p className="text-center text-[11px] text-[#5B7591]">
                   Belum punya akun?{" "}
                   <button
                     type="button"
@@ -3299,7 +3326,7 @@ export default function LaundryApp() {
                       setAuthTab("register");
                       setAuthError(null);
                     }}
-                    className="font-semibold text-[#0f172a] hover:underline"
+                    className="font-semibold text-[#0284C7] hover:underline"
                   >
                     Daftar di sini
                   </button>
@@ -3327,55 +3354,55 @@ export default function LaundryApp() {
                 className="space-y-3 text-xs"
               >
                 <div>
-                  <label className="text-[11px] text-[#64748b] block mb-1">Nama Lengkap:</label>
+                  <label className="text-[11px] text-[#5B7591] block mb-1">Nama Lengkap:</label>
                   <input
                     type="text"
                     required
                     value={authName}
                     onChange={(e) => setAuthName(e.target.value)}
                     placeholder="Ahmad Fauzi"
-                    className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1]"
+                    className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB]"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-[#64748b] block mb-1">Nomor WhatsApp (Aktif):</label>
+                  <label className="text-[11px] text-[#5B7591] block mb-1">Nomor WhatsApp (Aktif):</label>
                   <input
                     type="text"
                     required
                     value={authPhone}
                     onChange={(e) => setAuthPhone(e.target.value)}
                     placeholder="081277889900"
-                    className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1] font-mono"
+                    className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB] font-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-[#64748b] block mb-1">Email (Opsional):</label>
+                  <label className="text-[11px] text-[#5B7591] block mb-1">Email (Opsional):</label>
                   <input
                     type="email"
                     value={authEmail}
                     onChange={(e) => setAuthEmail(e.target.value)}
                     placeholder="ahmad@gmail.com"
-                    className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1]"
+                    className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB]"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-[#64748b] block mb-1">Password:</label>
+                  <label className="text-[11px] text-[#5B7591] block mb-1">Password:</label>
                   <input
                     type="password"
                     required
                     value={authPassword}
                     onChange={(e) => setAuthPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full p-2 rounded-lg bg-white border border-[#cbd5e1]"
+                    className="w-full p-2 rounded-lg bg-white border border-[#CBDCEB]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="btn-press w-full py-2.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] text-white font-semibold text-xs transition-all"
+                  className="btn-press w-full py-2.5 rounded-lg bg-[#0B2545] hover:bg-[#133863] text-white font-semibold text-xs transition-all"
                 >
                   Daftar Akun Baru
                 </button>
-                <p className="text-center text-[11px] text-[#64748b]">
+                <p className="text-center text-[11px] text-[#5B7591]">
                   Sudah punya akun?{" "}
                   <button
                     type="button"
@@ -3383,7 +3410,7 @@ export default function LaundryApp() {
                       setAuthTab("login");
                       setAuthError(null);
                     }}
-                    className="font-semibold text-[#0f172a] hover:underline"
+                    className="font-semibold text-[#0284C7] hover:underline"
                   >
                     Masuk
                   </button>

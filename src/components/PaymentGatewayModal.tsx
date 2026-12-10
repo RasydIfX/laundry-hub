@@ -272,9 +272,9 @@ export default function PaymentGatewayModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white rounded-2xl border border-[#cbd5e1] shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white rounded-2xl border border-[#CBDCEB] shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[92vh]">
         {/* Top Header */}
-        <div className="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white p-4 sm:p-5 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#0B2545] via-[#133863] to-[#0B2545] text-white p-4 sm:p-5 flex items-center justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
@@ -308,14 +308,14 @@ export default function PaymentGatewayModal({
         </div>
 
         {/* Total Price Bar */}
-        <div className="bg-[#f8fafc] border-b border-[#e2e8f0] px-5 py-3 flex items-center justify-between">
+        <div className="bg-[#F4F8FB] border-b border-[#e2e8f0] px-5 py-3 flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-[#64748b] block">Total Pembayaran Tagihan:</span>
-            <strong className="text-lg font-bold text-[#0f172a] font-mono">
+            <span className="text-[11px] text-[#5B7591] block">Total Pembayaran Tagihan:</span>
+            <strong className="text-lg font-bold text-[#0B2545] font-mono">
               Rp {order.total.toLocaleString("id-ID")}
             </strong>
           </div>
-          <div className="text-right text-[11px] text-[#64748b]">
+          <div className="text-right text-[11px] text-[#5B7591]">
             <span className="block">{order.outlet?.name || "Outlet Kedaton"}</span>
             <span className="font-semibold text-emerald-700">Terverifikasi Otomatis</span>
           </div>
@@ -323,7 +323,7 @@ export default function PaymentGatewayModal({
 
         {/* Midtrans Snap Official CTA */}
         {!isSuccessPaid && (
-          <div className="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] p-3 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-[#334155]">
+          <div className="bg-gradient-to-r from-[#0B2545] via-[#133863] to-[#0B2545] p-3 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-[#334155]">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">
                 ⚡
@@ -379,27 +379,27 @@ export default function PaymentGatewayModal({
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-xl font-bold text-[#0f172a]">Pembayaran Berhasil!</h4>
-              <p className="text-xs text-[#64748b]">
+              <h4 className="text-xl font-bold text-[#0B2545]">Pembayaran Berhasil!</h4>
+              <p className="text-xs text-[#5B7591]">
                 Transaksi Anda telah diverifikasi oleh Payment Gateway LaundryHub.
               </p>
             </div>
 
-            <div className="p-4 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl max-w-sm mx-auto text-left text-xs space-y-2 font-mono">
+            <div className="p-4 bg-[#F4F8FB] border border-[#e2e8f0] rounded-xl max-w-sm mx-auto text-left text-xs space-y-2 font-mono">
               <div className="flex justify-between">
-                <span className="text-[#64748b]">ID Transaksi:</span>
-                <span className="font-bold text-[#0f172a]">{chargeData?.gateway_ref || "GW-SUCCESS"}</span>
+                <span className="text-[#5B7591]">ID Transaksi:</span>
+                <span className="font-bold text-[#0B2545]">{chargeData?.gateway_ref || "GW-SUCCESS"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#64748b]">Metode:</span>
+                <span className="text-[#5B7591]">Metode:</span>
                 <span className="font-bold text-emerald-700">{chargeData?.channel_name || "QRIS / VA"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#64748b]">Total Bayar:</span>
-                <span className="font-bold text-[#0f172a]">Rp {order.total.toLocaleString("id-ID")}</span>
+                <span className="text-[#5B7591]">Total Bayar:</span>
+                <span className="font-bold text-[#0B2545]">Rp {order.total.toLocaleString("id-ID")}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#64748b]">Status:</span>
+                <span className="text-[#5B7591]">Status:</span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
                   LUNAS (SETTLED)
                 </span>
@@ -411,7 +411,7 @@ export default function PaymentGatewayModal({
                 onClose();
                 onPaymentSuccess();
               }}
-              className="btn-press px-6 py-2.5 rounded-xl bg-[#0f172a] text-white font-semibold text-xs inline-flex items-center gap-2"
+              className="btn-press px-6 py-2.5 rounded-xl bg-[#0B2545] text-white font-semibold text-xs inline-flex items-center gap-2"
             >
               <span>Kembali ke Pelacakan Pesanan</span>
               <ChevronRight className="w-4 h-4" />
@@ -428,8 +428,8 @@ export default function PaymentGatewayModal({
                 }}
                 className={`py-3 px-2 flex items-center justify-center gap-1.5 border-b-2 transition-all ${
                   activeTab === "qris"
-                    ? "border-[#0f172a] text-[#0f172a] bg-white font-bold"
-                    : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                    ? "border-[#0B2545] text-[#0B2545] bg-white font-bold"
+                    : "border-transparent text-[#5B7591] hover:text-[#0B2545]"
                 }`}
               >
                 <QrCode className="w-4 h-4 text-rose-600" />
@@ -442,8 +442,8 @@ export default function PaymentGatewayModal({
                 }}
                 className={`py-3 px-2 flex items-center justify-center gap-1.5 border-b-2 transition-all ${
                   activeTab === "bank_transfer"
-                    ? "border-[#0f172a] text-[#0f172a] bg-white font-bold"
-                    : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                    ? "border-[#0B2545] text-[#0B2545] bg-white font-bold"
+                    : "border-transparent text-[#5B7591] hover:text-[#0B2545]"
                 }`}
               >
                 <Building2 className="w-4 h-4 text-sky-600" />
@@ -456,8 +456,8 @@ export default function PaymentGatewayModal({
                 }}
                 className={`py-3 px-2 flex items-center justify-center gap-1.5 border-b-2 transition-all ${
                   activeTab === "ewallet"
-                    ? "border-[#0f172a] text-[#0f172a] bg-white font-bold"
-                    : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                    ? "border-[#0B2545] text-[#0B2545] bg-white font-bold"
+                    : "border-transparent text-[#5B7591] hover:text-[#0B2545]"
                 }`}
               >
                 <Wallet className="w-4 h-4 text-emerald-600" />
@@ -492,77 +492,77 @@ export default function PaymentGatewayModal({
                       <div className="relative p-2 bg-white rounded-lg">
                         <svg className="w-44 h-44" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                           {/* Corner markers */}
-                          <rect x="10" y="10" width="50" height="50" rx="4" fill="#0f172a" />
+                          <rect x="10" y="10" width="50" height="50" rx="4" fill="#0B2545" />
                           <rect x="20" y="20" width="30" height="30" rx="2" fill="white" />
-                          <rect x="26" y="26" width="18" height="18" rx="1" fill="#0f172a" />
+                          <rect x="26" y="26" width="18" height="18" rx="1" fill="#0B2545" />
 
-                          <rect x="140" y="10" width="50" height="50" rx="4" fill="#0f172a" />
+                          <rect x="140" y="10" width="50" height="50" rx="4" fill="#0B2545" />
                           <rect x="150" y="20" width="30" height="30" rx="2" fill="white" />
-                          <rect x="156" y="26" width="18" height="18" rx="1" fill="#0f172a" />
+                          <rect x="156" y="26" width="18" height="18" rx="1" fill="#0B2545" />
 
-                          <rect x="10" y="140" width="50" height="50" rx="4" fill="#0f172a" />
+                          <rect x="10" y="140" width="50" height="50" rx="4" fill="#0B2545" />
                           <rect x="20" y="150" width="30" height="30" rx="2" fill="white" />
-                          <rect x="26" y="156" width="18" height="18" rx="1" fill="#0f172a" />
+                          <rect x="26" y="156" width="18" height="18" rx="1" fill="#0B2545" />
 
                           {/* Data patterns */}
-                          <rect x="70" y="15" width="8" height="8" fill="#0f172a" />
-                          <rect x="85" y="15" width="14" height="8" fill="#0f172a" />
-                          <rect x="110" y="15" width="8" height="8" fill="#0f172a" />
-                          <rect x="125" y="15" width="8" height="8" fill="#0f172a" />
+                          <rect x="70" y="15" width="8" height="8" fill="#0B2545" />
+                          <rect x="85" y="15" width="14" height="8" fill="#0B2545" />
+                          <rect x="110" y="15" width="8" height="8" fill="#0B2545" />
+                          <rect x="125" y="15" width="8" height="8" fill="#0B2545" />
 
-                          <rect x="70" y="30" width="18" height="8" fill="#0f172a" />
-                          <rect x="95" y="30" width="8" height="8" fill="#0f172a" />
-                          <rect x="115" y="30" width="18" height="8" fill="#0f172a" />
+                          <rect x="70" y="30" width="18" height="8" fill="#0B2545" />
+                          <rect x="95" y="30" width="8" height="8" fill="#0B2545" />
+                          <rect x="115" y="30" width="18" height="8" fill="#0B2545" />
 
-                          <rect x="70" y="45" width="8" height="18" fill="#0f172a" />
-                          <rect x="85" y="45" width="25" height="8" fill="#0f172a" />
-                          <rect x="120" y="45" width="12" height="18" fill="#0f172a" />
+                          <rect x="70" y="45" width="8" height="18" fill="#0B2545" />
+                          <rect x="85" y="45" width="25" height="8" fill="#0B2545" />
+                          <rect x="120" y="45" width="12" height="18" fill="#0B2545" />
 
                           {/* Center grid */}
-                          <rect x="15" y="70" width="8" height="18" fill="#0f172a" />
-                          <rect x="30" y="70" width="22" height="8" fill="#0f172a" />
-                          <rect x="60" y="70" width="12" height="12" fill="#0f172a" />
-                          <rect x="80" y="65" width="40" height="40" rx="6" fill="#0f172a" />
+                          <rect x="15" y="70" width="8" height="18" fill="#0B2545" />
+                          <rect x="30" y="70" width="22" height="8" fill="#0B2545" />
+                          <rect x="60" y="70" width="12" height="12" fill="#0B2545" />
+                          <rect x="80" y="65" width="40" height="40" rx="6" fill="#0B2545" />
                           {/* Inner icon */}
                           <circle cx="100" cy="85" r="12" fill="white" />
-                          <path d="M96 85L99 88L105 82" stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M96 85L99 88L105 82" stroke="#0B2545" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
 
-                          <rect x="130" y="70" width="15" height="8" fill="#0f172a" />
-                          <rect x="155" y="70" width="8" height="20" fill="#0f172a" />
-                          <rect x="175" y="70" width="15" height="12" fill="#0f172a" />
+                          <rect x="130" y="70" width="15" height="8" fill="#0B2545" />
+                          <rect x="155" y="70" width="8" height="20" fill="#0B2545" />
+                          <rect x="175" y="70" width="15" height="12" fill="#0B2545" />
 
-                          <rect x="15" y="95" width="20" height="8" fill="#0f172a" />
-                          <rect x="45" y="90" width="10" height="20" fill="#0f172a" />
-                          <rect x="65" y="95" width="8" height="18" fill="#0f172a" />
+                          <rect x="15" y="95" width="20" height="8" fill="#0B2545" />
+                          <rect x="45" y="90" width="10" height="20" fill="#0B2545" />
+                          <rect x="65" y="95" width="8" height="18" fill="#0B2545" />
 
-                          <rect x="130" y="90" width="8" height="25" fill="#0f172a" />
-                          <rect x="145" y="95" width="22" height="8" fill="#0f172a" />
-                          <rect x="175" y="90" width="12" height="25" fill="#0f172a" />
+                          <rect x="130" y="90" width="8" height="25" fill="#0B2545" />
+                          <rect x="145" y="95" width="22" height="8" fill="#0B2545" />
+                          <rect x="175" y="90" width="12" height="25" fill="#0B2545" />
 
-                          <rect x="15" y="115" width="12" height="15" fill="#0f172a" />
-                          <rect x="35" y="120" width="25" height="8" fill="#0f172a" />
-                          <rect x="70" y="115" width="15" height="8" fill="#0f172a" />
-                          <rect x="95" y="115" width="22" height="8" fill="#0f172a" />
-                          <rect x="125" y="120" width="18" height="8" fill="#0f172a" />
-                          <rect x="150" y="115" width="12" height="15" fill="#0f172a" />
+                          <rect x="15" y="115" width="12" height="15" fill="#0B2545" />
+                          <rect x="35" y="120" width="25" height="8" fill="#0B2545" />
+                          <rect x="70" y="115" width="15" height="8" fill="#0B2545" />
+                          <rect x="95" y="115" width="22" height="8" fill="#0B2545" />
+                          <rect x="125" y="120" width="18" height="8" fill="#0B2545" />
+                          <rect x="150" y="115" width="12" height="15" fill="#0B2545" />
 
                           {/* Bottom patterns */}
-                          <rect x="70" y="140" width="14" height="12" fill="#0f172a" />
-                          <rect x="90" y="140" width="8" height="25" fill="#0f172a" />
-                          <rect x="105" y="140" width="20" height="8" fill="#0f172a" />
-                          <rect x="135" y="140" width="10" height="18" fill="#0f172a" />
-                          <rect x="155" y="140" width="30" height="8" fill="#0f172a" />
+                          <rect x="70" y="140" width="14" height="12" fill="#0B2545" />
+                          <rect x="90" y="140" width="8" height="25" fill="#0B2545" />
+                          <rect x="105" y="140" width="20" height="8" fill="#0B2545" />
+                          <rect x="135" y="140" width="10" height="18" fill="#0B2545" />
+                          <rect x="155" y="140" width="30" height="8" fill="#0B2545" />
 
-                          <rect x="70" y="160" width="12" height="20" fill="#0f172a" />
-                          <rect x="90" y="170" width="25" height="10" fill="#0f172a" />
-                          <rect x="125" y="155" width="18" height="12" fill="#0f172a" />
-                          <rect x="150" y="160" width="15" height="20" fill="#0f172a" />
-                          <rect x="175" y="165" width="12" height="15" fill="#0f172a" />
+                          <rect x="70" y="160" width="12" height="20" fill="#0B2545" />
+                          <rect x="90" y="170" width="25" height="10" fill="#0B2545" />
+                          <rect x="125" y="155" width="18" height="12" fill="#0B2545" />
+                          <rect x="150" y="160" width="15" height="20" fill="#0B2545" />
+                          <rect x="175" y="165" width="12" height="15" fill="#0B2545" />
                         </svg>
                       </div>
 
-                      <span className="font-semibold text-[11px] text-[#0f172a] mt-1">LaundryHub Kedaton</span>
-                      <span className="font-mono text-[9px] text-[#64748b]">NMID: ID102026112399</span>
+                      <span className="font-semibold text-[11px] text-[#0B2545] mt-1">LaundryHub Kedaton</span>
+                      <span className="font-mono text-[9px] text-[#5B7591]">NMID: ID102026112399</span>
                     </div>
 
                     {/* QRIS Instructions & Details */}
@@ -585,15 +585,15 @@ export default function PaymentGatewayModal({
 
                       <div className="space-y-1.5 text-slate-600 text-[11px]">
                         <p className="flex items-start gap-1.5">
-                          <span className="font-bold text-[#0f172a]">1.</span>
+                          <span className="font-bold text-[#0B2545]">1.</span>
                           <span>Buka aplikasi m-Banking atau E-Wallet pilihan Anda.</span>
                         </p>
                         <p className="flex items-start gap-1.5">
-                          <span className="font-bold text-[#0f172a]">2.</span>
+                          <span className="font-bold text-[#0B2545]">2.</span>
                           <span>Pilih menu Scan QR lalu scan kode QR di samping.</span>
                         </p>
                         <p className="flex items-start gap-1.5">
-                          <span className="font-bold text-[#0f172a]">3.</span>
+                          <span className="font-bold text-[#0B2545]">3.</span>
                           <span>
                             Pastikan nominal pembayaran sesuai (<strong>Rp {order.total.toLocaleString("id-ID")}</strong>).
                           </span>
@@ -633,7 +633,7 @@ export default function PaymentGatewayModal({
                 <div className="space-y-5">
                   {/* Select Bank */}
                   <div>
-                    <label className="text-[11px] font-semibold text-[#64748b] block mb-2">
+                    <label className="text-[11px] font-semibold text-[#5B7591] block mb-2">
                       PILIH BANK TUJUAN VIRTUAL ACCOUNT:
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -664,16 +664,16 @@ export default function PaymentGatewayModal({
 
                   {/* VA Number Card */}
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                    <span className="text-[10px] font-mono uppercase text-[#64748b]">
+                    <span className="text-[10px] font-mono uppercase text-[#5B7591]">
                       NOMOR VIRTUAL ACCOUNT ({selectedBank.toUpperCase()})
                     </span>
                     <div className="flex items-center justify-between gap-3">
-                      <strong className="text-lg sm:text-xl font-mono font-bold text-[#0f172a] tracking-wider">
+                      <strong className="text-lg sm:text-xl font-mono font-bold text-[#0B2545] tracking-wider">
                         {chargeData?.va_number || "Memuat No. VA..."}
                       </strong>
                       <button
                         onClick={() => handleCopy(chargeData?.va_number || "")}
-                        className="btn-press px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-[#0f172a] flex items-center gap-1.5 shrink-0"
+                        className="btn-press px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-[#0B2545] flex items-center gap-1.5 shrink-0"
                       >
                         {isCopied ? (
                           <>
@@ -695,7 +695,7 @@ export default function PaymentGatewayModal({
 
                   {/* Transfer Instructions Accordion */}
                   <div className="space-y-2">
-                    <span className="text-[11px] font-semibold text-[#0f172a] block">Petunjuk Pembayaran Transfer:</span>
+                    <span className="text-[11px] font-semibold text-[#0B2545] block">Petunjuk Pembayaran Transfer:</span>
                     <div className="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-600 space-y-1.5">
                       <p>1. Buka aplikasi m-Banking atau ATM bank pilihan Anda.</p>
                       <p>2. Pilih menu Transfer Virtual Account / Pembayaran.</p>
@@ -733,7 +733,7 @@ export default function PaymentGatewayModal({
               {activeTab === "ewallet" && (
                 <div className="space-y-5">
                   <div>
-                    <label className="text-[11px] font-semibold text-[#64748b] block mb-2">PILIH E-WALLET:</label>
+                    <label className="text-[11px] font-semibold text-[#5B7591] block mb-2">PILIH E-WALLET:</label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {[
                         { id: "gopay", name: "GoPay", color: "bg-emerald-50 text-emerald-800" },

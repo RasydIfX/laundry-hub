@@ -176,11 +176,11 @@ export default function AdminRevenueSection({
   return (
     <div className="space-y-4">
       {/* Filter Tanggal & Tombol Export */}
-      <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-4">
+      <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Presets */}
           <div className="space-y-1.5">
-            <span className="font-mono text-[11px] text-[#64748b] uppercase tracking-wider flex items-center gap-1.5">
+            <span className="font-mono text-[11px] text-[#5B7591] uppercase tracking-wider flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" />
               <span>FILTER PERIODE PENDAPATAN</span>
             </span>
@@ -201,8 +201,8 @@ export default function AdminRevenueSection({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     activePreset === p.id
-                      ? "bg-[#0f172a] text-white shadow-xs"
-                      : "bg-[#f8f8f6] text-[#475569] border border-[#e2e2dc] hover:bg-[#f0f0ec]"
+                      ? "bg-[#0B2545] text-white shadow-xs"
+                      : "bg-[#F6FAFD] text-[#415A77] border border-[#DCE7F2] hover:bg-[#EAF2F8]"
                   }`}
                 >
                   {p.label}
@@ -225,25 +225,25 @@ export default function AdminRevenueSection({
             className="flex flex-wrap items-end gap-2"
           >
             <div>
-              <label className="block font-mono text-[10px] text-[#64748b] uppercase mb-1">
+              <label className="block font-mono text-[10px] text-[#5B7591] uppercase mb-1">
                 Dari Tanggal
               </label>
               <input
                 type="date"
                 value={draftStart}
                 onChange={(e) => setDraftStart(e.target.value)}
-                className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#0f172a]"
+                className="px-2.5 py-1.5 rounded-lg border border-[#CBDCEB] bg-[#F6FAFD] text-xs font-mono text-[#0B2545] focus:outline-none focus:border-[#0B2545]"
               />
             </div>
             <div>
-              <label className="block font-mono text-[10px] text-[#64748b] uppercase mb-1">
+              <label className="block font-mono text-[10px] text-[#5B7591] uppercase mb-1">
                 Sampai Tanggal
               </label>
               <input
                 type="date"
                 value={draftEnd}
                 onChange={(e) => setDraftEnd(e.target.value)}
-                className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#0f172a]"
+                className="px-2.5 py-1.5 rounded-lg border border-[#CBDCEB] bg-[#F6FAFD] text-xs font-mono text-[#0B2545] focus:outline-none focus:border-[#0B2545]"
               />
             </div>
             <button
@@ -252,7 +252,7 @@ export default function AdminRevenueSection({
               className={`btn-press px-3.5 py-1.5 rounded-lg text-white text-xs font-semibold flex items-center gap-1.5 h-[34px] disabled:opacity-50 transition-all ${
                 hasUnappliedChanges
                   ? "bg-sky-700 hover:bg-sky-800 ring-2 ring-sky-300"
-                  : "bg-[#0f172a] hover:bg-[#1e293b]"
+                  : "bg-[#0B2545] hover:bg-[#133863]"
               }`}
             >
               {isLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : null}
@@ -262,10 +262,10 @@ export default function AdminRevenueSection({
         </div>
 
         {/* Export Actions Bar */}
-        <div className="pt-3 border-t border-[#f0f0ec] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="text-xs text-[#64748b] font-mono">
+        <div className="pt-3 border-t border-[#EAF2F8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-xs text-[#5B7591] font-mono">
             Menampilkan data:{" "}
-            <strong className="text-[#0f172a]">
+            <strong className="text-[#0B2545]">
               {report?.period_start || startDate} s/d {report?.period_end || endDate}
             </strong>{" "}
             ({report?.revenue?.order_count ?? 0} transaksi)
@@ -301,14 +301,14 @@ export default function AdminRevenueSection({
       </div>
 
       {/* Grafik Pendapatan & Breakdown */}
-      <div className="p-5 sm:p-6 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-5">
+      <div className="p-5 sm:p-6 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
-            <span className="font-mono text-[11px] text-[#64748b] uppercase tracking-wider block">
+            <span className="font-mono text-[11px] text-[#5B7591] uppercase tracking-wider block">
               {periodHeading}
             </span>
             <div className="flex flex-wrap items-baseline gap-3">
-              <h3 className="text-2xl sm:text-3xl font-bold font-mono text-[#0f172a]">
+              <h3 className="text-2xl sm:text-3xl font-bold font-mono text-[#0B2545]">
                 Rp {(report?.revenue?.total ?? 0).toLocaleString("id-ID")}
               </h3>
               <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -323,14 +323,14 @@ export default function AdminRevenueSection({
           </div>
 
           {/* Chart Mode Switcher */}
-          <div className="flex items-center gap-1 bg-[#f8f8f6] p-1 rounded-lg border border-[#e2e2dc] self-start sm:self-auto">
+          <div className="flex items-center gap-1 bg-[#F6FAFD] p-1 rounded-lg border border-[#DCE7F2] self-start sm:self-auto">
             <button
               type="button"
               onClick={() => setChartType("bar")}
               className={`px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all ${
                 chartType === "bar"
-                  ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                  : "text-[#64748b] hover:text-[#0f172a]"
+                  ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                  : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <BarChart3 className="w-3.5 h-3.5" />
@@ -341,8 +341,8 @@ export default function AdminRevenueSection({
               onClick={() => setChartType("line")}
               className={`px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all ${
                 chartType === "line"
-                  ? "bg-white text-[#0f172a] shadow-xs font-semibold"
-                  : "text-[#64748b] hover:text-[#0f172a]"
+                  ? "bg-white text-[#0B2545] shadow-xs font-semibold"
+                  : "text-[#5B7591] hover:text-[#0B2545]"
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5" />
@@ -353,35 +353,35 @@ export default function AdminRevenueSection({
 
         {/* Sub-stats row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div className="p-3 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2]">
-            <span className="font-mono text-[10px] text-[#64748b] uppercase block">RATA-RATA / ORDER</span>
-            <strong className="font-mono text-sm text-[#0f172a]">
+          <div className="p-3 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2]">
+            <span className="font-mono text-[10px] text-[#5B7591] uppercase block">RATA-RATA / ORDER</span>
+            <strong className="font-mono text-sm text-[#0B2545]">
               Rp {(report?.revenue?.avg_order ?? 0).toLocaleString("id-ID")}
             </strong>
           </div>
-          <div className="p-3 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2]">
-            <span className="font-mono text-[10px] text-[#64748b] uppercase block">
+          <div className="p-3 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2]">
+            <span className="font-mono text-[10px] text-[#5B7591] uppercase block">
               RATA-RATA / {report?.granularity === "monthly" ? "BULAN" : "HARI"}
             </span>
-            <strong className="font-mono text-sm text-[#0f172a]">
+            <strong className="font-mono text-sm text-[#0B2545]">
               Rp {activeAvg.toLocaleString("id-ID")}
             </strong>
           </div>
-          <div className="p-3 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2]">
-            <span className="font-mono text-[10px] text-[#64748b] uppercase block">PUNCAK PENDAPATAN</span>
-            <strong className="font-mono text-sm text-[#0f172a]">
+          <div className="p-3 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2]">
+            <span className="font-mono text-[10px] text-[#5B7591] uppercase block">PUNCAK PENDAPATAN</span>
+            <strong className="font-mono text-sm text-[#0B2545]">
               {peakPoint ? `Rp ${peakPoint.revenue.toLocaleString("id-ID")}` : "Rp 0"}
             </strong>
             {peakPoint && peakPoint.revenue > 0 && (
-              <span className="text-[10px] text-[#64748b] block font-mono">{peakPoint.label}</span>
+              <span className="text-[10px] text-[#5B7591] block font-mono">{peakPoint.label}</span>
             )}
           </div>
-          <div className="p-3 rounded-lg bg-[#f8f8f6] border border-[#e6e6e2]">
-            <span className="font-mono text-[10px] text-[#64748b] uppercase block">DISKON & ONGKIR</span>
-            <strong className="font-mono text-sm text-[#0f172a]">
+          <div className="p-3 rounded-lg bg-[#F6FAFD] border border-[#DCE7F2]">
+            <span className="font-mono text-[10px] text-[#5B7591] uppercase block">DISKON & ONGKIR</span>
+            <strong className="font-mono text-sm text-[#0B2545]">
               -Rp {(report?.revenue?.discount ?? 0).toLocaleString("id-ID")}
             </strong>
-            <span className="text-[10px] text-[#64748b] block font-mono">
+            <span className="text-[10px] text-[#5B7591] block font-mono">
               Ongkir: Rp {(report?.revenue?.delivery_fee ?? 0).toLocaleString("id-ID")}
             </span>
           </div>
@@ -392,21 +392,21 @@ export default function AdminRevenueSection({
           {/* Tooltip Bar */}
           <div className="min-h-[28px] mb-2 flex items-center justify-between text-xs px-1">
             {hoveredPoint ? (
-              <div className="inline-flex flex-wrap items-center gap-3 px-3 py-1 rounded-lg bg-[#0f172a] text-white font-mono text-[11px] shadow-xs">
+              <div className="inline-flex flex-wrap items-center gap-3 px-3 py-1 rounded-lg bg-[#0B2545] text-white font-mono text-[11px] shadow-xs">
                 <span className="font-bold">{hoveredPoint.label} ({hoveredPoint.date})</span>
                 <span>Total: Rp {hoveredPoint.revenue.toLocaleString("id-ID")}</span>
                 <span className="text-emerald-300">Lunas: Rp {hoveredPoint.paid_revenue.toLocaleString("id-ID")}</span>
                 <span className="text-slate-300">{hoveredPoint.orders} order</span>
               </div>
             ) : (
-              <span className="text-[11px] text-[#64748b] font-mono">
+              <span className="text-[11px] text-[#5B7591] font-mono">
                 Arahkan kursor / ketuk grafik untuk melihat rincian pendapatan per {report?.granularity === "monthly" ? "bulan" : "tanggal"}.
               </span>
             )}
 
-            <div className="hidden sm:flex items-center gap-3 text-[11px] font-mono text-[#64748b]">
+            <div className="hidden sm:flex items-center gap-3 text-[11px] font-mono text-[#5B7591]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#0f172a] inline-block" />
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#0B2545] inline-block" />
                 Total Order
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -417,8 +417,8 @@ export default function AdminRevenueSection({
           </div>
 
           {series.length === 0 ? (
-            <div className="h-52 rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8f8f6] flex flex-col items-center justify-center text-xs text-[#64748b] gap-1">
-              <Download className="w-5 h-5 text-[#94a3b8] opacity-60" />
+            <div className="h-52 rounded-xl border border-dashed border-[#CBDCEB] bg-[#F6FAFD] flex flex-col items-center justify-center text-xs text-[#5B7591] gap-1">
+              <Download className="w-5 h-5 text-[#839BB2] opacity-60" />
               <span>Belum ada data grafik untuk rentang tanggal ini.</span>
             </div>
           ) : (
@@ -440,7 +440,7 @@ export default function AdminRevenueSection({
                           y1={gy}
                           x2={svgW - padR}
                           y2={gy}
-                          stroke={ratio === 0 ? "#cbd5e1" : "#e2e8f0"}
+                          stroke={ratio === 0 ? "#CBDCEB" : "#e2e8f0"}
                           strokeWidth={ratio === 0 ? 1.2 : 0.8}
                           strokeDasharray={ratio === 0 ? undefined : "3 3"}
                         />
@@ -448,7 +448,7 @@ export default function AdminRevenueSection({
                           x={padL - 8}
                           y={gy + 3}
                           textAnchor="end"
-                          className="fill-[#64748b] text-[10px] font-mono"
+                          className="fill-[#5B7591] text-[10px] font-mono"
                         >
                           {formatYAxis(val)}
                         </text>
@@ -491,7 +491,7 @@ export default function AdminRevenueSection({
                               width={barW}
                               height={barH}
                               rx={3}
-                              fill={isHovered ? "#1e293b" : "#0f172a"}
+                              fill={isHovered ? "#133863" : "#0B2545"}
                             />
                           )}
                           {/* Paid overlay bar */}
@@ -511,7 +511,7 @@ export default function AdminRevenueSection({
                               y={padT + plotH + 16}
                               textAnchor="middle"
                               className={`text-[9.5px] font-mono ${
-                                isHovered ? "fill-[#0f172a] font-bold" : "fill-[#64748b]"
+                                isHovered ? "fill-[#0B2545] font-bold" : "fill-[#5B7591]"
                               }`}
                             >
                               {pt.label}
@@ -525,12 +525,12 @@ export default function AdminRevenueSection({
                       {/* Gradient Area under line */}
                       <defs>
                         <linearGradient id="revAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#0f172a" stopOpacity="0.18" />
-                          <stop offset="100%" stopColor="#0f172a" stopOpacity="0.01" />
+                          <stop offset="0%" stopColor="#0B2545" stopOpacity="0.18" />
+                          <stop offset="100%" stopColor="#0B2545" stopOpacity="0.01" />
                         </linearGradient>
                       </defs>
                       <path d={areaPath} fill="url(#revAreaGrad)" />
-                      <path d={linePath} fill="none" stroke="#0f172a" strokeWidth={2.5} strokeLinejoin="round" />
+                      <path d={linePath} fill="none" stroke="#0B2545" strokeWidth={2.5} strokeLinejoin="round" />
 
                       {/* Paid revenue dashed line */}
                       <path
@@ -556,13 +556,13 @@ export default function AdminRevenueSection({
                           >
                             <circle cx={x} cy={y} r={14} fill="transparent" />
                             {isHovered && (
-                              <line x1={x} y1={padT} x2={x} y2={padT + plotH} stroke="#94a3b8" strokeDasharray="2 2" />
+                              <line x1={x} y1={padT} x2={x} y2={padT + plotH} stroke="#839BB2" strokeDasharray="2 2" />
                             )}
                             <circle
                               cx={x}
                               cy={y}
                               r={isHovered ? 5 : 3.2}
-                              fill={isHovered ? "#059669" : "#0f172a"}
+                              fill={isHovered ? "#059669" : "#0B2545"}
                               stroke="#ffffff"
                               strokeWidth={1.5}
                             />
@@ -572,7 +572,7 @@ export default function AdminRevenueSection({
                                 y={padT + plotH + 16}
                                 textAnchor="middle"
                                 className={`text-[9.5px] font-mono ${
-                                  isHovered ? "fill-[#0f172a] font-bold" : "fill-[#64748b]"
+                                  isHovered ? "fill-[#0B2545] font-bold" : "fill-[#5B7591]"
                                 }`}
                               >
                                 {pt.label}

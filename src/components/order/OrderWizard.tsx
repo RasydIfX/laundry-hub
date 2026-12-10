@@ -24,7 +24,7 @@ export default function OrderWizard({
       <OrderStepper />
 
       {/* Active Step Panel */}
-      <div className="bg-white rounded-2xl border border-[#e2e2dc] p-5 sm:p-8 shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#DCE7F2] p-5 sm:p-8 shadow-[0_4px_20px_-4px_rgba(11,37,69,0.06)]">
         {currentStep === 1 && <Step1ServiceSelection />}
         {currentStep === 2 && <Step2OrderDetails />}
         {currentStep === 3 && <Step3Fulfillment />}

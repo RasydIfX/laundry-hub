@@ -97,16 +97,16 @@ export default function ChangePasswordModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-[#cbd5e1] shadow-2xl max-w-md w-full p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-[#e6e6e2] pb-3">
+      <div className="bg-white rounded-2xl border border-[#DCE7F2] shadow-2xl max-w-md w-full p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-[#DCE7F2] pb-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#f1f5f9] flex items-center justify-center text-[#0f172a]">
+            <div className="w-8 h-8 rounded-lg bg-[#E0F2FE] flex items-center justify-center text-[#0284C7]">
               <KeyRound className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-base text-[#0f172a]">Ganti Password</h3>
+              <h3 className="font-semibold text-base text-[#0B2545]">Ganti Password</h3>
               {userName && (
-                <span className="text-[11px] font-mono text-[#64748b] block">
+                <span className="text-[11px] font-mono text-[#5B7591] block">
                   Akun: {userName}
                 </span>
               )}
@@ -115,7 +115,7 @@ export default function ChangePasswordModal({
           <button
             type="button"
             onClick={resetAndClose}
-            className="text-[#94a3b8] hover:text-[#0f172a] p-1"
+            className="text-[#839BB2] hover:text-[#0B2545] p-1"
             aria-label="Tutup"
           >
             <X className="w-4 h-4" />
@@ -138,7 +138,7 @@ export default function ChangePasswordModal({
 
         <form onSubmit={handleSubmit} className="space-y-3 text-xs">
           <div>
-            <label className="text-[11px] text-[#64748b] block mb-1">
+            <label className="text-[11px] text-[#5B7591] block mb-1">
               Password Saat Ini:
             </label>
             <div className="relative">
@@ -148,12 +148,12 @@ export default function ChangePasswordModal({
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Masukkan password lama"
-                className="w-full p-2.5 pr-9 rounded-lg bg-white border border-[#cbd5e1] text-xs"
+                className="w-full p-2.5 pr-9 rounded-lg bg-white border border-[#CBDCEB] text-xs"
               />
               <button
                 type="button"
                 onClick={() => setShowCurrent(!showCurrent)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#0f172a]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#839BB2] hover:text-[#0B2545]"
               >
                 {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -161,7 +161,7 @@ export default function ChangePasswordModal({
           </div>
 
           <div>
-            <label className="text-[11px] text-[#64748b] block mb-1">
+            <label className="text-[11px] text-[#5B7591] block mb-1">
               Password Baru (Minimal 6 karakter):
             </label>
             <div className="relative">
@@ -172,12 +172,12 @@ export default function ChangePasswordModal({
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Masukkan password baru"
-                className="w-full p-2.5 pr-9 rounded-lg bg-white border border-[#cbd5e1] text-xs"
+                className="w-full p-2.5 pr-9 rounded-lg bg-white border border-[#CBDCEB] text-xs"
               />
               <button
                 type="button"
                 onClick={() => setShowNew(!showNew)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#0f172a]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#839BB2] hover:text-[#0B2545]"
               >
                 {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -185,7 +185,7 @@ export default function ChangePasswordModal({
           </div>
 
           <div>
-            <label className="text-[11px] text-[#64748b] block mb-1">
+            <label className="text-[11px] text-[#5B7591] block mb-1">
               Konfirmasi Password Baru:
             </label>
             <div className="relative">
@@ -196,12 +196,12 @@ export default function ChangePasswordModal({
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Ulangi password baru"
-                className="w-full p-2.5 pr-9 rounded-lg bg-white border border-[#cbd5e1] text-xs"
+                className="w-full p-2.5 pr-9 rounded-lg bg-white border border-[#CBDCEB] text-xs"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirm(!showConfirm)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#0f172a]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#839BB2] hover:text-[#0B2545]"
               >
                 {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -212,14 +212,14 @@ export default function ChangePasswordModal({
             <button
               type="button"
               onClick={resetAndClose}
-              className="flex-1 py-2.5 rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f8f8f6] text-[#475569] font-semibold text-xs"
+              className="flex-1 py-2.5 rounded-lg border border-[#CBDCEB] bg-white hover:bg-[#F6FAFD] text-[#415A77] font-semibold text-xs"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="btn-press flex-1 py-2.5 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] disabled:opacity-50 text-white font-semibold text-xs"
+              className="btn-press flex-1 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-50 text-white font-semibold text-xs"
             >
               {isSubmitting ? "Menyimpan..." : "Simpan Password"}
             </button>

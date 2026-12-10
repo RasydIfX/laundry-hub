@@ -30,9 +30,9 @@ export default function Step2OrderDetails() {
     <div className="space-y-6">
       {/* Step Header */}
       <div>
-        <span className="font-mono text-xs uppercase tracking-wider text-[#64748b]">Langkah 2 dari 6</span>
-        <h3 className="text-xl font-bold text-[#0f172a] mt-0.5">Detail Pesanan & Personalisasi</h3>
-        <p className="text-xs text-[#64748b] mt-1">
+        <span className="font-mono text-xs uppercase tracking-wider text-[#5B7591]">Langkah 2 dari 6</span>
+        <h3 className="text-xl font-bold text-[#0B2545] mt-0.5">Detail Pesanan & Personalisasi</h3>
+        <p className="text-xs text-[#5B7591] mt-1">
           Tentukan perkiraan berat/jumlah dan opsi tambahan perawatan pakaian Anda.
         </p>
       </div>
@@ -44,11 +44,11 @@ export default function Step2OrderDetails() {
       )}
 
       {/* 1. Input Estimasi Berat / Jumlah */}
-      <div className="p-5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-4">
-        <div className="flex items-center justify-between border-b border-[#f0f0ec] pb-3">
+      <div className="p-5 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-4">
+        <div className="flex items-center justify-between border-b border-[#EAF2F8] pb-3">
           <div className="flex items-center gap-2">
-            <Scale className="w-4 h-4 text-[#0f172a]" />
-            <strong className="text-xs font-semibold text-[#0f172a]">
+            <Scale className="w-4 h-4 text-[#0B2545]" />
+            <strong className="text-xs font-semibold text-[#0B2545]">
               Perkiraan {isPcs ? "Jumlah Item (Pcs)" : "Berat Laundry (Kg)"}:
             </strong>
           </div>
@@ -62,7 +62,7 @@ export default function Step2OrderDetails() {
             <button
               type="button"
               onClick={() => updateDraft({ quantity: Math.max(1, Math.round((draft.quantity - (isPcs ? 1 : 0.5)) * 10) / 10) })}
-              className="w-10 h-10 rounded-lg bg-[#f0f0ec] hover:bg-[#e2e2dc] font-bold text-base flex items-center justify-center text-[#0f172a]"
+              className="w-10 h-10 rounded-lg bg-[#EAF2F8] hover:bg-[#DCE7F2] font-bold text-base flex items-center justify-center text-[#0B2545]"
             >
               -
             </button>
@@ -73,19 +73,19 @@ export default function Step2OrderDetails() {
               max="100"
               value={draft.quantity}
               onChange={(e) => updateDraft({ quantity: Math.max(1, parseFloat(e.target.value) || 1) })}
-              className="w-24 p-2 text-center font-mono font-bold text-base rounded-lg bg-white border border-[#cbd5e1] text-[#0f172a]"
+              className="w-24 p-2 text-center font-mono font-bold text-base rounded-lg bg-white border border-[#CBDCEB] text-[#0B2545]"
             />
             <button
               type="button"
               onClick={() => updateDraft({ quantity: Math.round((draft.quantity + (isPcs ? 1 : 0.5)) * 10) / 10 })}
-              className="w-10 h-10 rounded-lg bg-[#f0f0ec] hover:bg-[#e2e2dc] font-bold text-base flex items-center justify-center text-[#0f172a]"
+              className="w-10 h-10 rounded-lg bg-[#EAF2F8] hover:bg-[#DCE7F2] font-bold text-base flex items-center justify-center text-[#0B2545]"
             >
               +
             </button>
-            <span className="text-xs font-semibold text-[#64748b] ml-1">{isPcs ? "Pcs" : "Kg"}</span>
+            <span className="text-xs font-semibold text-[#5B7591] ml-1">{isPcs ? "Pcs" : "Kg"}</span>
           </div>
 
-          <div className="flex-1 text-xs text-[#64748b] leading-relaxed">
+          <div className="flex-1 text-xs text-[#5B7591] leading-relaxed">
             <p>
               *Ini adalah estimasi awal. Saat cucian tiba di workshop, tim kasir kami akan menimbang ulang secara presisi dengan timbangan digital terkalibrasi.
             </p>
@@ -94,8 +94,8 @@ export default function Step2OrderDetails() {
 
         {/* Quick select buttons */}
         {!isPcs && (
-          <div className="flex items-center gap-2 pt-2 border-t border-[#f0f0ec] flex-wrap">
-            <span className="text-[11px] text-[#64748b]">Pilihan cepat:</span>
+          <div className="flex items-center gap-2 pt-2 border-t border-[#EAF2F8] flex-wrap">
+            <span className="text-[11px] text-[#5B7591]">Pilihan cepat:</span>
             {[2, 3.5, 5, 7, 10].map((w) => (
               <button
                 key={w}
@@ -103,8 +103,8 @@ export default function Step2OrderDetails() {
                 onClick={() => updateDraft({ quantity: w })}
                 className={`px-2.5 py-1 rounded text-[11px] font-mono font-semibold transition-all ${
                   draft.quantity === w
-                    ? "bg-[#0f172a] text-white"
-                    : "bg-[#f4f4f0] hover:bg-[#e2e2dc] text-[#475569]"
+                    ? "bg-[#0B2545] text-white"
+                    : "bg-[#EAF2F8] hover:bg-[#DCE7F2] text-[#415A77]"
                 }`}
               >
                 {w} kg
@@ -116,7 +116,7 @@ export default function Step2OrderDetails() {
 
       {/* 2. Pilihan Aroma Parfum */}
       <div className="space-y-3">
-        <label className="text-xs font-semibold text-[#0f172a] block">
+        <label className="text-xs font-semibold text-[#0B2545] block">
           2. Pilihan Aroma Parfum Premium (Gratis):
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -129,20 +129,20 @@ export default function Step2OrderDetails() {
                 onClick={() => updateDraft({ parfum: p.id })}
                 className={`p-3 rounded-xl border text-left transition-all flex items-start gap-3 ${
                   isSelected
-                    ? "border-[#0f172a] bg-[#f8fafc] ring-2 ring-[#0f172a]/10"
-                    : "border-[#e2e2dc] hover:border-[#cbd5e1] bg-white"
+                    ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/15"
+                    : "border-[#DCE7F2] hover:border-[#CBDCEB] bg-white"
                 }`}
               >
                 <div
                   className={`w-4 h-4 rounded-full border mt-0.5 shrink-0 flex items-center justify-center ${
-                    isSelected ? "border-[#0f172a] bg-[#0f172a]" : "border-[#cbd5e1]"
+                    isSelected ? "border-[#0284C7] bg-[#0284C7]" : "border-[#CBDCEB]"
                   }`}
                 >
                   {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                 </div>
                 <div>
-                  <strong className="text-xs font-bold text-[#0f172a] block">{p.name}</strong>
-                  <span className="text-[11px] text-[#64748b] leading-tight block mt-0.5">{p.desc}</span>
+                  <strong className="text-xs font-bold text-[#0B2545] block">{p.name}</strong>
+                  <span className="text-[11px] text-[#5B7591] leading-tight block mt-0.5">{p.desc}</span>
                 </div>
               </button>
             );
@@ -151,14 +151,14 @@ export default function Step2OrderDetails() {
       </div>
 
       {/* 3. Opsi Tambahan: Pemisahan Warna & Pengemasan */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#e6e6e2]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#DCE7F2]">
         {/* Pisahkan Baju Putih */}
-        <div className="p-4 rounded-xl bg-white border border-[#e2e2dc] space-y-2">
-          <label className="text-xs font-semibold text-[#0f172a] flex items-center gap-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#DCE7F2] space-y-2">
+          <label className="text-xs font-semibold text-[#0B2545] flex items-center gap-1.5">
             <Shield className="w-4 h-4 text-emerald-600" />
             <span>Pemisahan Pakaian Putih:</span>
           </label>
-          <p className="text-[11px] text-[#64748b]">
+          <p className="text-[11px] text-[#5B7591]">
             Pakaian putih dicuci terpisah dari baju berwarna agar tidak kusam atau terkena luntur.
           </p>
           <div className="flex gap-2 pt-1">
@@ -167,8 +167,8 @@ export default function Step2OrderDetails() {
               onClick={() => updateDraft({ separateWhite: true })}
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-all ${
                 draft.separateWhite
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white text-[#475569] border-[#cbd5e1]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white text-[#415A77] border-[#CBDCEB]"
               }`}
             >
               Ya, Pisahkan (Rekomendasi)
@@ -178,8 +178,8 @@ export default function Step2OrderDetails() {
               onClick={() => updateDraft({ separateWhite: false })}
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-all ${
                 !draft.separateWhite
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white text-[#475569] border-[#cbd5e1]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white text-[#415A77] border-[#CBDCEB]"
               }`}
             >
               Campur Saja
@@ -188,12 +188,12 @@ export default function Step2OrderDetails() {
         </div>
 
         {/* Jenis Pengemasan (Lipat vs Gantung) */}
-        <div className="p-4 rounded-xl bg-white border border-[#e2e2dc] space-y-2">
-          <label className="text-xs font-semibold text-[#0f172a] flex items-center gap-1.5">
+        <div className="p-4 rounded-xl bg-white border border-[#DCE7F2] space-y-2">
+          <label className="text-xs font-semibold text-[#0B2545] flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-sky-600" />
             <span>Metode Pengemasan:</span>
           </label>
-          <p className="text-[11px] text-[#64748b]">
+          <p className="text-[11px] text-[#5B7591]">
             Standar kemasan rapi kedap udara atau gantung dengan hanger khusus kemeja/gaun.
           </p>
           <div className="flex gap-2 pt-1">
@@ -202,8 +202,8 @@ export default function Step2OrderDetails() {
               onClick={() => updateDraft({ packaging: "fold" })}
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-all ${
                 draft.packaging === "fold"
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white text-[#475569] border-[#cbd5e1]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white text-[#415A77] border-[#CBDCEB]"
               }`}
             >
               Lipat Plastik Segel (Free)
@@ -213,8 +213,8 @@ export default function Step2OrderDetails() {
               onClick={() => updateDraft({ packaging: "hanger" })}
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-all ${
                 draft.packaging === "hanger"
-                  ? "bg-[#0f172a] text-white border-[#0f172a]"
-                  : "bg-white text-[#475569] border-[#cbd5e1]"
+                  ? "bg-[#0B2545] text-white border-[#0B2545]"
+                  : "bg-white text-[#415A77] border-[#CBDCEB]"
               }`}
             >
               Gantung Hanger (+Rp 5.000)
@@ -224,8 +224,8 @@ export default function Step2OrderDetails() {
       </div>
 
       {/* 4. Catatan Khusus */}
-      <div className="space-y-1.5 pt-3 border-t border-[#e6e6e2]">
-        <label className="text-xs font-semibold text-[#0f172a] block">
+      <div className="space-y-1.5 pt-3 border-t border-[#DCE7F2]">
+        <label className="text-xs font-semibold text-[#0B2545] block">
           4. Catatan Khusus untuk Tim Workshop (Opsional):
         </label>
         <textarea
@@ -233,25 +233,25 @@ export default function Step2OrderDetails() {
           value={draft.specialNotes}
           onChange={(e) => updateDraft({ specialNotes: e.target.value })}
           placeholder="Contoh: Ada noda kecap di kerah kemeja putih, jangan disetrika terlalu panas celana plisket..."
-          className="w-full p-2.5 rounded-xl bg-white border border-[#cbd5e1] text-xs focus:ring-2 focus:ring-[#0f172a]/20 outline-hidden"
+          className="w-full p-2.5 rounded-xl bg-white border border-[#CBDCEB] text-xs focus:ring-2 focus:ring-[#0B2545]/20 outline-hidden"
         />
       </div>
 
       {/* Estimasi Biaya Berubah Otomatis */}
-      <div className="p-4 rounded-xl bg-[#f8f8f6] border border-[#e2e2dc] space-y-1.5 font-mono text-xs">
-        <div className="flex justify-between text-[#64748b]">
+      <div className="p-4 rounded-xl bg-[#F6FAFD] border border-[#DCE7F2] space-y-1.5 font-mono text-xs">
+        <div className="flex justify-between text-[#5B7591]">
           <span>
             Biaya Layanan ({draft.quantity} {selectedService?.unit || "kg"} × Rp {basePrice.toLocaleString("id-ID")}):
           </span>
-          <strong className="text-[#0f172a]">Rp {itemsSubtotal.toLocaleString("id-ID")}</strong>
+          <strong className="text-[#0B2545]">Rp {itemsSubtotal.toLocaleString("id-ID")}</strong>
         </div>
         {addOnFee > 0 && (
-          <div className="flex justify-between text-[#64748b]">
+          <div className="flex justify-between text-[#5B7591]">
             <span>Biaya Kemasan Hanger:</span>
-            <strong className="text-[#0f172a]">+Rp {addOnFee.toLocaleString("id-ID")}</strong>
+            <strong className="text-[#0B2545]">+Rp {addOnFee.toLocaleString("id-ID")}</strong>
           </div>
         )}
-        <div className="flex justify-between text-sm font-bold text-[#0f172a] pt-2 border-t border-[#e2e2dc]">
+        <div className="flex justify-between text-sm font-bold text-[#0B2545] pt-2 border-t border-[#DCE7F2]">
           <span>Estimasi Subtotal Sementara:</span>
           <span className="text-emerald-700">Rp {(itemsSubtotal + addOnFee).toLocaleString("id-ID")}</span>
         </div>
@@ -262,7 +262,7 @@ export default function Step2OrderDetails() {
         <button
           type="button"
           onClick={() => prevStep()}
-          className="btn-press px-5 py-3 rounded-xl bg-white border border-[#dcdcd6] hover:bg-[#f4f4f0] text-[#0f172a] text-xs font-semibold flex items-center gap-1.5"
+          className="btn-press px-5 py-3 rounded-xl bg-white border border-[#CBDCEB] hover:bg-[#EAF2F8] text-[#0B2545] text-xs font-semibold flex items-center gap-1.5"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali</span>
@@ -270,7 +270,7 @@ export default function Step2OrderDetails() {
         <button
           type="button"
           onClick={() => nextStep()}
-          className="btn-press px-6 py-3 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold flex items-center gap-2 shadow-xs"
+          className="btn-press px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold flex items-center gap-2 shadow-xs"
         >
           <span>Lanjut ke Pengambilan</span>
           <ArrowRight className="w-4 h-4" />

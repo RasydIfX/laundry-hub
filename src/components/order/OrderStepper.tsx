@@ -37,19 +37,19 @@ export default function OrderStepper() {
   return (
     <div className="mb-8">
       {/* Mobile Stepper Header: Compact progress bar & current step title */}
-      <div className="sm:hidden mb-4 p-3.5 rounded-xl bg-white border border-[#e2e2dc] shadow-xs">
+      <div className="sm:hidden mb-4 p-3.5 rounded-2xl bg-white border border-[#DCE7F2] shadow-xs">
         <div className="flex items-center justify-between text-xs mb-2">
-          <span className="font-mono text-[11px] text-[#64748b]">
-            Langkah <strong className="text-[#0f172a] font-bold">{currentStep}</strong> dari 6
+          <span className="font-mono text-[11px] text-[#5B7591]">
+            Langkah <strong className="text-[#0B2545] font-bold">{currentStep}</strong> dari 6
           </span>
-          <span className="font-bold text-[#0f172a] uppercase tracking-wider text-[11px]">
+          <span className="font-bold text-[#0284C7] uppercase tracking-wider text-[11px]">
             {WIZARD_STEPS[currentStep - 1]?.label || "Pemesanan"}
           </span>
         </div>
         {/* Progress bar line */}
-        <div className="w-full h-2 rounded-full bg-[#f1f1ee] overflow-hidden">
+        <div className="w-full h-2 rounded-full bg-[#EAF2F8] overflow-hidden">
           <div
-            className="h-full bg-[#0f172a] transition-all duration-300 rounded-full"
+            className="h-full bg-[#0284C7] transition-all duration-300 rounded-full"
             style={{ width: `${(currentStep / 6) * 100}%` }}
           />
         </div>
@@ -59,7 +59,7 @@ export default function OrderStepper() {
       <div className="hidden sm:block">
         <div className="relative flex items-center justify-between">
           {/* Background Connecting Line */}
-          <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#e2e2dc] -z-0" />
+          <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-[#DCE7F2] -z-0" />
 
           {WIZARD_STEPS.map((s) => {
             const isCompleted = currentStep > s.step;
@@ -75,10 +75,10 @@ export default function OrderStepper() {
                   disabled={!canNavigate}
                   className={`w-10 h-10 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all shadow-xs ${
                     isCurrent
-                      ? "bg-[#0f172a] text-white ring-4 ring-[#0f172a]/15 scale-105"
+                      ? "bg-[#0284C7] text-white ring-4 ring-[#0284C7]/15 scale-105"
                       : isCompleted
-                      ? "bg-emerald-600 text-white cursor-pointer hover:bg-emerald-700"
-                      : "bg-white text-[#94a3b8] border border-[#dcdcd6] cursor-not-allowed"
+                      ? "bg-teal-600 text-white cursor-pointer hover:bg-teal-700"
+                      : "bg-white text-[#839BB2] border border-[#DCE7F2] cursor-not-allowed"
                   }`}
                   title={canNavigate ? `Kembali ke langkah ${s.label}` : s.label}
                 >
@@ -87,10 +87,10 @@ export default function OrderStepper() {
                 <span
                   className={`mt-2 text-xs transition-colors ${
                     isCurrent
-                      ? "font-bold text-[#0f172a]"
+                      ? "font-bold text-[#0B2545]"
                       : isCompleted
-                      ? "font-medium text-emerald-800"
-                      : "text-[#94a3b8]"
+                      ? "font-medium text-teal-800"
+                      : "text-[#839BB2]"
                   }`}
                 >
                   {s.label}

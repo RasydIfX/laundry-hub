@@ -208,23 +208,23 @@ export default function AdminActivityLogSection({
   };
 
   return (
-    <div className="p-5 sm:p-6 rounded-xl bg-white border border-[#e2e2dc] shadow-xs space-y-5">
+    <div className="p-5 sm:p-6 rounded-xl bg-white border border-[#DCE7F2] shadow-xs space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Activity className="w-4 h-4 text-[#0f172a]" />
-            <h3 className="font-semibold text-sm text-[#0f172a]">
+            <Activity className="w-4 h-4 text-[#0B2545]" />
+            <h3 className="font-semibold text-sm text-[#0B2545]">
               Log Aktivitas Lengkap (Khusus Admin)
             </h3>
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#0f172a] text-white font-semibold">
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#0B2545] text-white font-semibold">
               {summaryCounts.total_all} total aktivitas
             </span>
             <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
               {summaryCounts.today_count} hari ini
             </span>
           </div>
-          <p className="text-xs text-[#64748b]">
+          <p className="text-xs text-[#5B7591]">
             Seluruh aktivitas sistem terekam detail: login/logout, registrasi, pesanan, pelacakan, penimbangan, pembayaran, kurir, ulasan, katalog, akun, & export laporan.
           </p>
         </div>
@@ -233,7 +233,7 @@ export default function AdminActivityLogSection({
           type="button"
           onClick={loadLogs}
           disabled={isLoading}
-          className="btn-press px-3 py-1.5 rounded-lg bg-[#f8f8f6] hover:bg-[#f0f0ec] border border-[#e2e2dc] text-xs font-mono text-[#0f172a] flex items-center gap-1.5 self-start sm:self-auto"
+          className="btn-press px-3 py-1.5 rounded-lg bg-[#F6FAFD] hover:bg-[#EAF2F8] border border-[#DCE7F2] text-xs font-mono text-[#0B2545] flex items-center gap-1.5 self-start sm:self-auto"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
           <span>Refresh Log</span>
@@ -252,8 +252,8 @@ export default function AdminActivityLogSection({
             }}
             className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
               category === "all"
-                ? "bg-[#0f172a] text-white shadow-xs"
-                : "bg-[#f8f8f6] text-[#475569] border border-[#e2e2dc] hover:bg-[#f0f0ec]"
+                ? "bg-[#0B2545] text-white shadow-xs"
+                : "bg-[#F6FAFD] text-[#415A77] border border-[#DCE7F2] hover:bg-[#EAF2F8]"
             }`}
           >
             Semua ({summaryCounts.total_all})
@@ -273,8 +273,8 @@ export default function AdminActivityLogSection({
                 }}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
                   category === cat
-                    ? "bg-[#0f172a] text-white shadow-xs"
-                    : "bg-[#f8f8f6] text-[#475569] border border-[#e2e2dc] hover:bg-[#f0f0ec]"
+                    ? "bg-[#0B2545] text-white shadow-xs"
+                    : "bg-[#F6FAFD] text-[#415A77] border border-[#DCE7F2] hover:bg-[#EAF2F8]"
                 }`}
               >
                 <span>{cfg.label}</span>
@@ -295,18 +295,18 @@ export default function AdminActivityLogSection({
             className="flex-1 flex gap-2"
           >
             <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 text-[#94a3b8] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#839BB2] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Cari aktor, #no-order, IP, endpoint, atau isi aktivitas..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs text-[#0f172a] focus:outline-none focus:border-[#0f172a]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#CBDCEB] bg-[#F6FAFD] text-xs text-[#0B2545] focus:outline-none focus:border-[#0B2545]"
               />
             </div>
             <button
               type="submit"
-              className="btn-press px-3.5 py-1.5 rounded-lg bg-[#0f172a] text-white text-xs font-semibold shrink-0"
+              className="btn-press px-3.5 py-1.5 rounded-lg bg-[#0B2545] text-white text-xs font-semibold shrink-0"
             >
               Cari
             </button>
@@ -314,7 +314,7 @@ export default function AdminActivityLogSection({
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1.5 text-xs">
-              <Calendar className="w-3.5 h-3.5 text-[#64748b] hidden sm:inline" />
+              <Calendar className="w-3.5 h-3.5 text-[#5B7591] hidden sm:inline" />
               <input
                 type="date"
                 value={startDate}
@@ -323,9 +323,9 @@ export default function AdminActivityLogSection({
                   setPage(1);
                 }}
                 title="Dari Tanggal"
-                className="px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a]"
+                className="px-2 py-1.5 rounded-lg border border-[#CBDCEB] bg-[#F6FAFD] text-xs font-mono text-[#0B2545]"
               />
-              <span className="text-[#94a3b8] font-mono text-[11px]">s/d</span>
+              <span className="text-[#839BB2] font-mono text-[11px]">s/d</span>
               <input
                 type="date"
                 value={endDate}
@@ -334,7 +334,7 @@ export default function AdminActivityLogSection({
                   setPage(1);
                 }}
                 title="Sampai Tanggal"
-                className="px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a]"
+                className="px-2 py-1.5 rounded-lg border border-[#CBDCEB] bg-[#F6FAFD] text-xs font-mono text-[#0B2545]"
               />
             </div>
 
@@ -344,7 +344,7 @@ export default function AdminActivityLogSection({
                 setRole(e.target.value);
                 setPage(1);
               }}
-              className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8f8f6] text-xs font-mono text-[#0f172a] cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg border border-[#CBDCEB] bg-[#F6FAFD] text-xs font-mono text-[#0B2545] cursor-pointer"
             >
               <option value="all">Semua Role</option>
               <option value="admin">Admin</option>
@@ -367,7 +367,7 @@ export default function AdminActivityLogSection({
                   setRole("all");
                   setPage(1);
                 }}
-                className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f8f8f6] text-xs text-[#64748b] hover:text-[#0f172a]"
+                className="px-2.5 py-1.5 rounded-lg border border-[#CBDCEB] bg-white hover:bg-[#F6FAFD] text-xs text-[#5B7591] hover:text-[#0B2545]"
               >
                 Reset Filter
               </button>
@@ -378,16 +378,16 @@ export default function AdminActivityLogSection({
 
       {/* Activity Feed */}
       {isLoading && logs.length === 0 ? (
-        <div className="p-8 text-center text-xs font-mono text-[#64748b] bg-[#f8f8f6] rounded-xl border border-[#e6e6e2]">
+        <div className="p-8 text-center text-xs font-mono text-[#5B7591] bg-[#F6FAFD] rounded-xl border border-[#DCE7F2]">
           Memuat catatan log aktivitas...
         </div>
       ) : logs.length === 0 ? (
-        <div className="p-8 text-center text-xs text-[#64748b] bg-[#f8f8f6] rounded-xl border border-dashed border-[#cbd5e1] space-y-1">
-          <p className="font-semibold text-[#0f172a]">Belum ada log aktivitas yang cocok.</p>
+        <div className="p-8 text-center text-xs text-[#5B7591] bg-[#F6FAFD] rounded-xl border border-dashed border-[#CBDCEB] space-y-1">
+          <p className="font-semibold text-[#0B2545]">Belum ada log aktivitas yang cocok.</p>
           <p>Semua aktivitas baru (login, order, penimbangan, pembayaran, kurir, ulasan, export) akan otomatis muncul di sini.</p>
         </div>
       ) : (
-        <div className="divide-y divide-[#e6e6e2] border border-[#e6e6e2] rounded-xl overflow-hidden">
+        <div className="divide-y divide-[#DCE7F2] border border-[#DCE7F2] rounded-xl overflow-hidden">
           {logs.map((log) => {
             const cfg = CATEGORY_CONFIG[log.category] || CATEGORY_CONFIG.system;
             const IconComp = cfg.Icon;
@@ -414,8 +414,8 @@ export default function AdminActivityLogSection({
                     </div>
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                        <span className="font-mono text-[10px] text-[#94a3b8]">#{log.id}</span>
-                        <strong className="text-[#0f172a] font-semibold">
+                        <span className="font-mono text-[10px] text-[#839BB2]">#{log.id}</span>
+                        <strong className="text-[#0B2545] font-semibold">
                           {log.actor_name}
                         </strong>
                         <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 uppercase">
@@ -427,7 +427,7 @@ export default function AdminActivityLogSection({
                           {log.action}
                         </span>
                         {log.entity_id && (
-                          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#0f172a] text-white">
+                          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#0B2545] text-white">
                             {log.entity_type ? `${log.entity_type.toUpperCase()}: ` : ""}
                             {log.entity_id}
                           </span>
@@ -439,32 +439,32 @@ export default function AdminActivityLogSection({
                       </p>
 
                       {/* Quick technical tags */}
-                      <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#64748b]">
+                      <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#5B7591]">
                         {deviceInfo && (
                           <span className="inline-flex items-center gap-1">
-                            <Monitor className="w-3 h-3 text-[#94a3b8]" />
+                            <Monitor className="w-3 h-3 text-[#839BB2]" />
                             {deviceInfo}
                           </span>
                         )}
                         {log.ip_address && (
                           <span className="inline-flex items-center gap-1">
-                            <Globe className="w-3 h-3 text-[#94a3b8]" />
+                            <Globe className="w-3 h-3 text-[#839BB2]" />
                             IP: {log.ip_address}
                           </span>
                         )}
                         {endpointInfo && (
-                          <span className="text-[#94a3b8]">{endpointInfo}</span>
+                          <span className="text-[#839BB2]">{endpointInfo}</span>
                         )}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0 pl-11 sm:pl-0 text-[11px] font-mono text-[#64748b]">
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0 pl-11 sm:pl-0 text-[11px] font-mono text-[#5B7591]">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {formatTimestampWib(log.created_at)} WIB
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10px] text-[#0f172a] font-semibold bg-[#f1f5f9] px-2 py-0.5 rounded">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-[#0B2545] font-semibold bg-[#f1f5f9] px-2 py-0.5 rounded">
                       {isExpanded ? (
                         <>
                           <ChevronUp className="w-3 h-3" />
@@ -483,30 +483,30 @@ export default function AdminActivityLogSection({
                 {/* Expandable Full Detail Inspector */}
                 {isExpanded && (
                   <div className="px-4 pb-4 pt-1 sm:pl-14">
-                    <div className="p-3.5 rounded-xl bg-[#f8f8f6] border border-[#e2e2dc] space-y-3 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e6e6e2] font-mono text-[11px]">
-                        <span className="font-bold text-[#0f172a]">
+                    <div className="p-3.5 rounded-xl bg-[#F6FAFD] border border-[#DCE7F2] space-y-3 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DCE7F2] font-mono text-[11px]">
+                        <span className="font-bold text-[#0B2545]">
                           INSPEKTOR DETAIL AKTIVITAS (LOG #{log.id})
                         </span>
-                        <span className="text-[#64748b]">
+                        <span className="text-[#5B7591]">
                           User ID: {log.user_id ?? "Guest/Anon"} • Kategori: {cfg.label}
                         </span>
                       </div>
 
                       {/* Account Info if available */}
                       {log.user && (
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono bg-white p-2.5 rounded-lg border border-[#e6e6e2]">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono bg-white p-2.5 rounded-lg border border-[#DCE7F2]">
                           <div>
-                            <span className="text-[#94a3b8] block text-[10px]">AKUN TERDAFTAR</span>
-                            <strong className="text-[#0f172a]">{log.user.name}</strong>
+                            <span className="text-[#839BB2] block text-[10px]">AKUN TERDAFTAR</span>
+                            <strong className="text-[#0B2545]">{log.user.name}</strong>
                           </div>
                           <div>
-                            <span className="text-[#94a3b8] block text-[10px]">WHATSAPP / HP</span>
-                            <span className="text-[#0f172a]">{log.user.phone}</span>
+                            <span className="text-[#839BB2] block text-[10px]">WHATSAPP / HP</span>
+                            <span className="text-[#0B2545]">{log.user.phone}</span>
                           </div>
                           <div>
-                            <span className="text-[#94a3b8] block text-[10px]">EMAIL</span>
-                            <span className="text-[#0f172a]">{log.user.email || "-"}</span>
+                            <span className="text-[#839BB2] block text-[10px]">EMAIL</span>
+                            <span className="text-[#0B2545]">{log.user.email || "-"}</span>
                           </div>
                         </div>
                       )}
@@ -514,19 +514,19 @@ export default function AdminActivityLogSection({
                       {/* Structured Metadata Breakdown */}
                       {detailEntries.length > 0 && (
                         <div className="space-y-1.5">
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#64748b] block">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#5B7591] block">
                             DATA RINCIAN AKTIVITAS (PAYLOAD / PERUBAHAN)
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                             {detailEntries.map(([k, v]) => (
                               <div
                                 key={k}
-                                className="p-2 rounded-lg bg-white border border-[#e6e6e2] text-[11px]"
+                                className="p-2 rounded-lg bg-white border border-[#DCE7F2] text-[11px]"
                               >
-                                <span className="font-mono text-[10px] text-[#64748b] block">
+                                <span className="font-mono text-[10px] text-[#5B7591] block">
                                   {formatMetaKey(k)}
                                 </span>
-                                <span className="font-mono font-semibold text-[#0f172a] break-all">
+                                <span className="font-mono font-semibold text-[#0B2545] break-all">
                                   {formatMetaValue(v)}
                                 </span>
                               </div>
@@ -536,18 +536,18 @@ export default function AdminActivityLogSection({
                       )}
 
                       {/* Technical Context (IP, User-Agent, Endpoint) */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono text-[#64748b] pt-1">
-                        <div className="p-2 rounded bg-white border border-[#e6e6e2]">
-                          <span className="text-[#94a3b8] block">ALAMAT IP</span>
-                          <span className="text-[#0f172a]">{log.ip_address || "Tidak tersedia (Lokal)"}</span>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono text-[#5B7591] pt-1">
+                        <div className="p-2 rounded bg-white border border-[#DCE7F2]">
+                          <span className="text-[#839BB2] block">ALAMAT IP</span>
+                          <span className="text-[#0B2545]">{log.ip_address || "Tidak tersedia (Lokal)"}</span>
                         </div>
-                        <div className="p-2 rounded bg-white border border-[#e6e6e2]">
-                          <span className="text-[#94a3b8] block">API ENDPOINT</span>
-                          <span className="text-[#0f172a]">{endpointInfo || "-"}</span>
+                        <div className="p-2 rounded bg-white border border-[#DCE7F2]">
+                          <span className="text-[#839BB2] block">API ENDPOINT</span>
+                          <span className="text-[#0B2545]">{endpointInfo || "-"}</span>
                         </div>
-                        <div className="p-2 rounded bg-white border border-[#e6e6e2]">
-                          <span className="text-[#94a3b8] block">PERANGKAT / USER-AGENT</span>
-                          <span className="text-[#0f172a] break-all">
+                        <div className="p-2 rounded bg-white border border-[#DCE7F2]">
+                          <span className="text-[#839BB2] block">PERANGKAT / USER-AGENT</span>
+                          <span className="text-[#0B2545] break-all">
                             {meta?.user_agent ? String(meta.user_agent) : deviceInfo || "-"}
                           </span>
                         </div>
@@ -563,7 +563,7 @@ export default function AdminActivityLogSection({
 
       {/* Pagination */}
       {totalItems > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs font-mono text-[#64748b]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs font-mono text-[#5B7591]">
           <span>
             Halaman {page} dari {totalPages} ({totalItems} log sesuai filter)
           </span>
@@ -572,7 +572,7 @@ export default function AdminActivityLogSection({
               type="button"
               disabled={page <= 1 || isLoading}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f8f8f6] disabled:opacity-40 text-[#0f172a] flex items-center gap-1"
+              className="px-2.5 py-1.5 rounded-lg border border-[#CBDCEB] bg-white hover:bg-[#F6FAFD] disabled:opacity-40 text-[#0B2545] flex items-center gap-1"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Sebelumnya</span>
@@ -581,7 +581,7 @@ export default function AdminActivityLogSection({
               type="button"
               disabled={page >= totalPages || isLoading}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="px-2.5 py-1.5 rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f8f8f6] disabled:opacity-40 text-[#0f172a] flex items-center gap-1"
+              className="px-2.5 py-1.5 rounded-lg border border-[#CBDCEB] bg-white hover:bg-[#F6FAFD] disabled:opacity-40 text-[#0B2545] flex items-center gap-1"
             >
               <span>Berikutnya</span>
               <ChevronRight className="w-3.5 h-3.5" />

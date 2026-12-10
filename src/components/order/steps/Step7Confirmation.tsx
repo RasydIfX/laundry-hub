@@ -32,28 +32,28 @@ export default function Step7Confirmation({
         <span className="font-mono text-xs uppercase tracking-wider text-emerald-700 font-bold">
           TERIMA KASIH, PESANAN BERHASIL DIDAFTARKAN!
         </span>
-        <h3 className="text-2xl font-bold tracking-tight text-[#0f172a]">
+        <h3 className="text-2xl font-bold tracking-tight text-[#0B2545]">
           Pesanan Laundry Anda Sedang Disiapkan
         </h3>
-        <p className="text-xs text-[#64748b] max-w-md mx-auto">
+        <p className="text-xs text-[#5B7591] max-w-md mx-auto">
           Rincian pesanan dan tautan pelacakan langsung telah dikirimkan ke WhatsApp{" "}
-          <strong className="text-[#0f172a]">{draft.customerPhone}</strong>.
+          <strong className="text-[#0B2545]">{draft.customerPhone}</strong>.
         </p>
       </div>
 
       {/* Tiket Nomor Pesanan Digital */}
-      <div className="p-6 rounded-2xl bg-white border border-[#e2e2dc] shadow-md text-left space-y-4">
-        <div className="flex items-center justify-between border-b border-[#f0f0ec] pb-3">
+      <div className="p-6 rounded-2xl bg-white border border-[#DCE7F2] shadow-md text-left space-y-4">
+        <div className="flex items-center justify-between border-b border-[#EAF2F8] pb-3">
           <div>
-            <span className="text-[10px] font-mono text-[#64748b] uppercase tracking-wider block">
+            <span className="text-[10px] font-mono text-[#5B7591] uppercase tracking-wider block">
               NOMOR NOTA RESMI
             </span>
-            <strong className="text-lg font-bold font-mono text-[#0f172a]">{orderNo}</strong>
+            <strong className="text-lg font-bold font-mono text-[#0B2545]">{orderNo}</strong>
           </div>
           <button
             type="button"
             onClick={handleCopyOrderNo}
-            className="btn-press px-3 py-1.5 rounded-lg bg-[#f0f0ec] hover:bg-[#e2e2dc] text-xs font-mono font-semibold flex items-center gap-1.5 text-[#0f172a]"
+            className="btn-press px-3 py-1.5 rounded-lg bg-[#EAF2F8] hover:bg-[#DCE7F2] text-xs font-mono font-semibold flex items-center gap-1.5 text-[#0B2545]"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? "Tersalin!" : "Salin Nota"}</span>
@@ -63,11 +63,11 @@ export default function Step7Confirmation({
         {/* Ringkasan Tiket */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div>
-            <span className="text-[10px] text-[#64748b] block">Pemesan:</span>
-            <strong className="text-[#0f172a]">{draft.customerName} ({draft.customerPhone})</strong>
+            <span className="text-[10px] text-[#5B7591] block">Pemesan:</span>
+            <strong className="text-[#0B2545]">{draft.customerName} ({draft.customerPhone})</strong>
           </div>
           <div>
-            <span className="text-[10px] text-[#64748b] block">Estimasi Total Bayar:</span>
+            <span className="text-[10px] text-[#5B7591] block">Estimasi Total Bayar:</span>
             <strong className="text-emerald-700 font-mono text-sm">
               Rp {total.toLocaleString("id-ID")} ({draft.paymentMethod.toUpperCase()})
             </strong>
@@ -75,9 +75,9 @@ export default function Step7Confirmation({
         </div>
 
         {/* Jadwal & Rincian Pengambilan */}
-        <div className="p-3.5 rounded-xl bg-[#f8f8f6] border border-[#e6e6e2] text-xs space-y-1.5 font-mono">
+        <div className="p-3.5 rounded-xl bg-[#F6FAFD] border border-[#DCE7F2] text-xs space-y-1.5 font-mono">
           <div className="flex items-center gap-2 text-[#334155]">
-            <Calendar className="w-4 h-4 text-[#0f172a]" />
+            <Calendar className="w-4 h-4 text-[#0B2545]" />
             <span>
               {draft.fulfillment === "pickup_delivery"
                 ? `Jadwal Jemput: ${draft.pickupDate} (${draft.pickupTimeSlot})`
@@ -85,12 +85,12 @@ export default function Step7Confirmation({
             </span>
           </div>
           {draft.fulfillment === "pickup_delivery" && draft.address && (
-            <div className="flex items-start gap-2 text-[#64748b]">
+            <div className="flex items-start gap-2 text-[#5B7591]">
               <MapPin className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
               <span>{draft.address}</span>
             </div>
           )}
-          <div className="flex items-center gap-2 text-[#64748b]">
+          <div className="flex items-center gap-2 text-[#5B7591]">
             <Truck className="w-4 h-4 text-blue-600" />
             <span>Estimasi Pengerjaan: {estCompletionText}</span>
           </div>
@@ -110,7 +110,7 @@ export default function Step7Confirmation({
         <button
           type="button"
           onClick={() => onViewTracking(orderNo, draft.customerPhone)}
-          className="btn-press w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm"
+          className="btn-press w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm"
         >
           <Search className="w-4 h-4" />
           <span>Buka Pelacakan Langsung Nota Ini</span>
@@ -120,7 +120,7 @@ export default function Step7Confirmation({
         <button
           type="button"
           onClick={() => resetDraft()}
-          className="btn-press w-full sm:w-auto px-5 py-3 rounded-xl bg-white border border-[#cbd5e1] hover:bg-[#f4f4f0] text-[#0f172a] text-xs font-semibold flex items-center justify-center gap-1.5"
+          className="btn-press w-full sm:w-auto px-5 py-3 rounded-xl bg-white border border-[#CBDCEB] hover:bg-[#EAF2F8] text-[#0B2545] text-xs font-semibold flex items-center justify-center gap-1.5"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Buat Pesanan Laundry Baru</span>
