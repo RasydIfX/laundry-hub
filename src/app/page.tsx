@@ -18,10 +18,13 @@ export default function Home() {
   if (!mounted) {
     return (
       <div
-        className="min-h-screen bg-[#fbfbfa] flex items-center justify-center font-mono text-xs text-[#64748b]"
+        className="min-h-screen bg-[#F4F8FB] flex flex-col items-center justify-center gap-2 text-xs font-medium text-[#5B7591]"
         suppressHydrationWarning
       >
-        Inisialisasi sistem LaundryHub Bandar Lampung...
+        <span className="w-8 h-8 rounded-xl bg-[#0284C7] text-white font-bold text-xs flex items-center justify-center shadow-xs">
+          LH
+        </span>
+        <span>Memuat LaundryHub Bandar Lampung...</span>
       </div>
     );
   }
